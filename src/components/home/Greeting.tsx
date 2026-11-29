@@ -27,69 +27,54 @@ export default function Greeting() {
 
   return (
     <Section centeredContent className="Greeting">
-      <p className="Greeting-Text Greeting-One Title">
+      <p className="Greeting-Text Greeting-Hello Title">
         {t(`home.hi.${getDayTime()}`)}
         !<wbr />
-        <span className="Greeting-IconWrapper Greeting-Two">
+        <span className="Greeting-IconWrapper">
           <HelloIcon className="Greeting-Icon" />
         </span>
       </p>
-      <h1 className="Greeting-Text Title">
-        <span className="Greeting-Part Greeting-Text Greeting-Three Title">
-          {t('home.iam')}
-        </span>{' '}
-        <span className="Greeting-Part Greeting-Four">
-          <span className="Greeting-Main">Michael</span>
-        </span>{' '}
-        <span className="Greeting-Part Greeting-Five">
-          <span className="Greeting-Main">Any</span>
-          <span className="Greeting-Part Greeting-Six">,</span>
-        </span>
+      <h1 className="Greeting-Text Greeting-Name Title">
+        <span className="Greeting-Neutral">{t('home.iam')}</span>{' '}
+        <strong>{firstName}</strong> <strong>{lastName}</strong>
+        <span className="Greeting-Neutral">,</span>
       </h1>
-      <p className="Greeting-Text Title">
-        <span className="Greeting-Part Greeting-Seven">
-          <strong className="Greeting-Word">
-            {t('home.occupation.part1')}
-            <Link
-              className="Greeting-Badge Greeting-Badge_first"
-              to={ROUTE.skills}
-            >
-              <img
-                className="Greeting-BadgeImg"
-                width={60}
-                height={68}
-                src={frontendImg}
-                alt="Frontend"
-              />
-            </Link>
-          </strong>
-          <br />
-          <strong>{t('home.occupation.part2')}</strong>{' '}
-          <span className="Greeting-Part Greeting-Subtext Greeting-Eight">
-            &&
-          </span>
-        </span>
+      <p className="Greeting-Text Greeting-Occupation Title">
+        <strong className="Greeting-Word">
+          {t('home.occupation.part1')}
+          <Link
+            className="Greeting-Badge Greeting-Badge_first"
+            to={ROUTE.skills}
+          >
+            <img
+              className="Greeting-BadgeImg"
+              width={60}
+              height={68}
+              src={frontendImg}
+              alt="Frontend"
+            />
+          </Link>
+        </strong>
         <br />
-        <span className="Greeting-Part Greeting-Nine">
-          <strong>
-            <span className="Greeting-Word">
-              {t('home.occupation.part3')}
-              <a
-                {...BLANK_LINK_PROPS}
-                className="Greeting-Badge Greeting-Badge_second"
-                href={CONTACT_LINK.youTube.href}
-              >
-                <img
-                  className="Greeting-BadgeImg"
-                  width={65}
-                  height={46}
-                  src={youtubeImg}
-                  alt={CONTACT_LINK.youTube.title}
-                />
-              </a>
-            </span>
-          </strong>
-        </span>
+        <strong>{t('home.occupation.part2')}</strong>{' '}
+        <span className="Greeting-Subtext">&&</span>
+        <br />
+        <strong className="Greeting-Word">
+          {t('home.occupation.part3')}
+          <a
+            {...BLANK_LINK_PROPS}
+            className="Greeting-Badge Greeting-Badge_second"
+            href={CONTACT_LINK.youTube.href}
+          >
+            <img
+              className="Greeting-BadgeImg"
+              width={65}
+              height={46}
+              src={youtubeImg}
+              alt={CONTACT_LINK.youTube.title}
+            />
+          </a>
+        </strong>
       </p>
       <div className="Greeting-Actions Actions">
         {links.map(({Icon, ...link}) => (
@@ -136,6 +121,8 @@ const getDayTime = (): 'night' | 'morning' | 'afternoon' | 'evening' => {
   if (hours >= 12 && hours < 18) return 'afternoon'
   return 'evening'
 }
+
+const [firstName, lastName] = MY_NAME.split(' ')
 
 const links = [
   {key: 'portfolio', color: 'blue', Icon: WidgetsIcon},

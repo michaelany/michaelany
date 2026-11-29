@@ -1,3 +1,10 @@
+$greeting-step: 230ms;
+$content-start: 500ms;
+
+@function content-delay($step) {
+  @return $content-start + $greeting-step * $step;
+}
+
 .Greeting {
   padding-bottom: f.spacing(20);
   @include m.lg {
@@ -11,17 +18,43 @@
 }
 
 .Greeting-Text {
+  animation: none;
   font-weight: normal;
   margin-bottom: 0;
 }
 
+.Greeting-Hello {
+  @include m.animation(fadeInZoomInSm);
+}
+
+.Greeting-Name > * {
+  display: inline-block;
+  @for $part from 1 through 4 {
+    &:nth-child(#{$part}) {
+      @include m.animation(fadeInBottom, content-delay($part - 1));
+    }
+  }
+}
+
+.Greeting-Occupation > strong {
+  @include m.animation(fadeInRight, content-delay(4));
+  &:last-child {
+    animation-delay: content-delay(6);
+  }
+  &:not(.Greeting-Word) {
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+
 p.Greeting-Text,
-.Greeting-Three,
-.Greeting-Six {
+.Greeting-Neutral {
   color: var(--mui-palette-text-primary);
 }
 
 .Greeting-Subtext {
+  @include m.animation(fadeInRight, content-delay(5));
+  display: inline-block;
   font-size: 3rem;
   @include m.lg {
     font-size: 2.25rem;
@@ -32,6 +65,7 @@ p.Greeting-Text,
 }
 
 .Greeting-IconWrapper {
+  @include m.animation(fadeIn, 100ms);
   position: relative;
   display: inline-block;
   top: 0.25rem;
@@ -57,15 +91,6 @@ p.Greeting-Text,
   @include m.xs {
     width: 1em;
   }
-}
-
-.Greeting-Part {
-  display: inline-block;
-  max-width: 100%;
-}
-
-.Greeting-Main {
-  font-weight: bold;
 }
 
 .Greeting-Word {
@@ -119,7 +144,7 @@ p.Greeting-Text,
 
 .Greeting-BadgeImg {
   .Greeting-Badge_first > & {
-    @include m.animation(fadeInZoomOut, 2450ms);
+    @include m.animation(fadeInZoomOut, content-delay(4.5));
     width: 3.75rem;
     height: 4.25rem;
     @include m.lg {
@@ -132,7 +157,7 @@ p.Greeting-Text,
     }
   }
   .Greeting-Badge_second > & {
-    @include m.animation(fadeInZoomIn, 3050ms);
+    @include m.animation(fadeInZoomIn, content-delay(6.5));
     width: f.toRem(66);
     height: f.toRem(46);
     @include m.lg {
@@ -161,28 +186,28 @@ p.Greeting-Text,
 }
 
 .Greeting-Button {
+  @include m.animation(fadeInBottom, content-delay(8));
   margin-bottom: f.spacing(2);
-  &:nth-child(1) {
-    @include m.animation(fadeInBottom, 3250ms);
+  &:first-child {
+    animation-delay: content-delay(7);
   }
-  &:nth-child(2) {
-    @include m.animation(fadeInBottom, 3350ms);
-  }
-  &:nth-child(3) {
-    @include m.animation(fadeInBottom, 3450ms);
+  &:last-child {
+    animation-delay: content-delay(9);
   }
   @include m.xs {
+    animation-delay: content-delay(9);
     &:first-child {
       order: -1;
     }
     &:last-child {
       order: -1;
+      animation-delay: content-delay(8);
     }
   }
 }
 
 .Greeting-Photo {
-  @include m.animation(fadeInLeft, 2s);
+  @include m.animation(fadeInLeft, content-delay(6));
   position: absolute;
   z-index: -1;
   right: 10%;
@@ -202,47 +227,11 @@ p.Greeting-Text,
     right: min(f.spacing(3), 7.5vw);
   }
   @include m.xs {
-    @include m.animation(fadeInBottom, 3900ms);
+    @include m.animation(fadeInBottom, content-delay(10));
     position: static;
     right: auto;
     bottom: auto;
     width: min(11.25rem, 100%);
     margin: auto;
   }
-}
-
-.Greeting-One {
-  @include m.animation(fadeInZoomInSm);
-}
-
-.Greeting-Two {
-  @include m.animation(fadeInLeft, 300ms);
-}
-
-.Greeting-Three {
-  @include m.animation(fadeInBottom, 1s);
-}
-
-.Greeting-Four {
-  @include m.animation(fadeInBottom, 1250ms);
-}
-
-.Greeting-Five {
-  @include m.animation(fadeInBottom, 1500ms);
-}
-
-.Greeting-Six {
-  @include m.animation(fadeInBottom, 1750ms);
-}
-
-.Greeting-Seven {
-  @include m.animation(fadeInRight, 2250ms);
-}
-
-.Greeting-Eight {
-  @include m.animation(fadeInRight, 2650ms);
-}
-
-.Greeting-Nine {
-  @include m.animation(fadeInRight, 2850ms);
 }
