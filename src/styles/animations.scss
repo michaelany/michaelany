@@ -9,101 +9,53 @@ $alternate-colors: (
   to: blue,
 );
 
-@keyframes fadeIn {
+@mixin fadeIn($from: null, $to: null) {
   from {
+    transform: $from;
     opacity: 0;
+    filter: var(--fade-in-filter, blur(2px));
   }
   to {
+    transform: $to;
     opacity: 1;
+    filter: none;
   }
+}
+
+@keyframes fadeIn {
+  @include fadeIn;
 }
 
 @keyframes fadeInTop {
-  from {
-    transform: translate3d(0, -$effect_delta, 0);
-    opacity: 0;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
+  @include fadeIn(translate3d(0, -$effect_delta, 0), translate3d(0, 0, 0));
 }
 
 @keyframes fadeInRight {
-  from {
-    transform: translate3d($effect_delta, 0, 0);
-    opacity: 0;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
+  @include fadeIn(translate3d($effect_delta, 0, 0), translate3d(0, 0, 0));
 }
 
 @keyframes fadeInBottom {
-  from {
-    transform: translate3d(0, $effect_delta, 0);
-    opacity: 0;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
+  @include fadeIn(translate3d(0, $effect_delta, 0), translate3d(0, 0, 0));
 }
 
 @keyframes fadeInLeft {
-  from {
-    transform: translate3d(-$effect_delta, 0, 0);
-    opacity: 0;
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-    opacity: 1;
-  }
+  @include fadeIn(translate3d(-$effect_delta, 0, 0), translate3d(0, 0, 0));
 }
 
 @keyframes fadeInZoomIn {
-  from {
-    transform: scale(0.75);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  @include fadeIn(scale(0.75), scale(1));
 }
 
 @keyframes fadeInZoomInSm {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  @include fadeIn(scale(0.95), scale(1));
 }
 
 @keyframes fadeInZoomOut {
-  from {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  @include fadeIn(scale(1.25), scale(1));
 }
 
 @keyframes fadeInZoomOutSm {
-  from {
-    transform: scale(1.05);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  @include fadeIn(scale(1.05), scale(1));
 }
 
 @keyframes alternateColor {
@@ -115,29 +67,25 @@ $alternate-colors: (
 }
 
 @keyframes hello {
-  from {
-    transform: rotate(8deg) translate3d(0.125rem, 0, 0);
-  }
-  12% {
-    transform: rotate(-12deg) translate3d(-0.1875rem, 0, 0);
-  }
-  24% {
-    transform: rotate(16deg) translate3d(0.25rem, 0, 0);
-  }
-  36% {
-    transform: rotate(-16deg) translate3d(-0.25rem, 0, 0);
-  }
-  48% {
-    transform: rotate(12deg) translate3d(0.1875rem, 0, 0);
-  }
-  60% {
-    transform: rotate(-12deg) translate3d(-0.1875rem, 0, 0);
-  }
-  72% {
-    transform: rotate(8deg) translate3d(0.125rem, 0, 0);
-  }
+  from,
+  60%,
   to {
-    transform: rotate(8deg) translate3d(0.125rem, 0, 0);
+    transform: rotate(0deg);
+  }
+  10% {
+    transform: rotate(-20deg);
+  }
+  20% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-6deg);
   }
 }
 

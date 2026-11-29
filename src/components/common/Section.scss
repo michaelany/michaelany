@@ -4,6 +4,10 @@ $max-content-width: 62.5rem;
   position: relative;
   padding: f.spacing(10) 10% f.spacing(18);
   height: 100%;
+  .App_stacked .App-Main > &,
+  .App_stacked .Sections-Section:first-child > & {
+    padding-top: f.spacing(6);
+  }
   &_wide {
     padding-inline: 5%;
   }

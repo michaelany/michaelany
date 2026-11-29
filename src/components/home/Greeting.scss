@@ -96,6 +96,7 @@ p.Greeting-Text,
 .Greeting-Icon {
   width: calc(60em / 72);
   height: auto;
+  transform-origin: 45% 90%;
   animation: hello var(--mui-duration-lingering) var(--mui-easing-inOut)
     infinite;
   @include m.lg {
