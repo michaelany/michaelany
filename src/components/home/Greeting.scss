@@ -27,12 +27,25 @@ $content-start: 500ms;
   @include m.animation(fadeInZoomInSm);
 }
 
-.Greeting-Name > * {
+.Greeting-Name > .Greeting-Neutral,
+.Greeting-Name > strong,
+.Greeting-Surname > * {
+  @include m.animation(fadeInBottom, content-delay(0));
   display: inline-block;
-  @for $part from 1 through 4 {
-    &:nth-child(#{$part}) {
-      @include m.animation(fadeInBottom, content-delay($part - 1));
-    }
+}
+
+.Greeting-Name > strong {
+  animation-delay: content-delay(1);
+}
+
+.Greeting-Surname {
+  display: inline-block;
+  white-space: nowrap;
+  > strong {
+    animation-delay: content-delay(2);
+  }
+  > .Greeting-Neutral {
+    animation-delay: content-delay(3);
   }
 }
 
@@ -193,16 +206,6 @@ p.Greeting-Text,
   }
   &:last-child {
     animation-delay: content-delay(9);
-  }
-  @include m.xs {
-    animation-delay: content-delay(9);
-    &:first-child {
-      order: -1;
-    }
-    &:last-child {
-      order: -1;
-      animation-delay: content-delay(8);
-    }
   }
 }
 

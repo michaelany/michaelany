@@ -6,10 +6,12 @@ and **20 × 16** or **16 × 20** for rectangles as starting points. Compare icon
 at 100% zoom, then export the entire Graphic as SVG with `viewBox="0 0 24 24"`.
 [Material Design icon grid](https://m2.material.io/design/iconography/system-icons.html)
 
-At the default root size, regular buttons and 48 px FABs use **24 px** icons.
-Large buttons and 56 px FABs use **32 px** icons. The theme sets standalone MUI
-`SvgIcon` sizes `small` and `medium` to **24 px** and **32 px**. Regular and large
-text buttons have minimum heights of **3rem** and **4rem**.
+The [MUI theme](../src/styles/theme.ts) sets these sizes at the default 16 px root.
+
+| Icon size | Button (minimum height) | FAB   | Standalone `SvgIcon` |
+| --------- | ----------------------- | ----- | -------------------- |
+| 24 px     | Medium (3rem)           | 48 px | `small`              |
+| 32 px     | Large (4rem)            | 56 px | `medium`             |
 
 Sizes follow the original vector outlines and are rounded to two decimal places.
 

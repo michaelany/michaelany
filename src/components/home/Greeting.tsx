@@ -1,7 +1,7 @@
 import {Link} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {getHours} from 'date-fns'
-import {Button} from '@mui/material'
+import {Button, useMediaQuery} from '@mui/material'
 import {
   WidgetsRounded as WidgetsIcon,
   MailRounded as MailIcon,
@@ -24,6 +24,8 @@ import {ROUTE, QUERY_BREAKPOINT, BLANK_LINK_PROPS} from '#utils/constants'
 
 export default function Greeting() {
   const {t} = useTranslation()
+  const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
+  const links = xs ? mobileLinks : desktopLinks
 
   return (
     <Section centeredContent className="Greeting">
@@ -36,8 +38,11 @@ export default function Greeting() {
       </p>
       <h1 className="Greeting-Text Greeting-Name Title">
         <span className="Greeting-Neutral">{t('home.iam')}</span>{' '}
-        <strong>{firstName}</strong> <strong>{lastName}</strong>
-        <span className="Greeting-Neutral">,</span>
+        <strong>{firstName}</strong>{' '}
+        <span className="Greeting-Surname">
+          <strong>{lastName}</strong>
+          <span className="Greeting-Neutral">,</span>
+        </span>
       </h1>
       <p className="Greeting-Text Greeting-Occupation Title">
         <strong className="Greeting-Word">
@@ -124,8 +129,8 @@ const getDayTime = (): 'night' | 'morning' | 'afternoon' | 'evening' => {
 
 const [firstName, lastName] = MY_NAME.split(' ')
 
-const links = [
-  {key: 'portfolio', color: 'blue', Icon: WidgetsIcon},
-  {key: 'contact', color: 'green', Icon: MailIcon},
-  {key: 'blog', color: 'red', Icon: SmartDisplayIcon},
-]
+const portfolio = {key: 'portfolio', color: 'blue', Icon: WidgetsIcon}
+const contact = {key: 'contact', color: 'green', Icon: MailIcon}
+const blog = {key: 'blog', color: 'red', Icon: SmartDisplayIcon}
+const desktopLinks = [portfolio, contact, blog]
+const mobileLinks = [portfolio, blog, contact]

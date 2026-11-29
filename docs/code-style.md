@@ -6,12 +6,10 @@ Apply these conventions to new and changed code.
 
 - Derive values from props and state during render when possible. Use
   `memo`, `useMemo` and `useCallback` for a concrete performance or identity need.
-- Keep hooks unconditional. Return early when a condition determines the
-  whole output. Share markup and transitions across branches when only the
-  content changes.
-- Group JSX elements with the same condition. Use a ternary for short
-  alternatives and `&&` for independent optional content. Extract expressions
-  that are hard to scan or used more than once.
+- Keep hooks unconditional. Return early for whole-component branches. When
+  only the content changes, share markup and transitions. Group elements
+  under the same condition, use ternaries for short alternatives and `&&` for
+  optional content. Extract complex or repeated expressions.
 - Preserve semantic HTML, using MUI's `component` prop where appropriate.
   Keep keyboard navigation, focus states and responsive behaviour intact.
 - Pass `t: TFunction` to presentational children when the parent already
@@ -19,23 +17,23 @@ Apply these conventions to new and changed code.
 
 ## Component Files
 
-- Group third-party imports first, then project imports after a blank line.
-  Start the project group with the component's SCSS import, if present.
+- List third-party imports first. After a blank line, start project imports
+  with the component's SCSS file, if present.
 - Within a file, order imports, local types, the main component, local helpers
   and module constants. Declare dependencies before use at module initialisation.
 - Export components with an inline function declaration. Assign wrapped
   components to a `const` and export them at the bottom. Define JSX helpers
   as arrow functions below the main component when they belong in the same file.
   Give independently useful or shared components their own files.
-- Inside a component, group hooks, state and refs first, then effects, then
-  functions and handlers, then render values. Declare a value earlier if a
-  hook needs it. Put state hooks before refs unless a ref initialises state.
+- Inside a component, put state, refs and other hooks before effects, followed
+  by handlers and render values. Move dependencies before the hooks that use
+  them, including refs that initialise state.
 - Use blank lines between groups and between adjacent functions and handlers.
 - Put common props such as `children`, `ref` and `className` near the start of
   prop interfaces and destructuring. Group related props and put callbacks and
   event handlers last.
 - Order JSX props as `key`, `ref`, `id`, `className`, shorthand booleans, other
-  props and handlers. Preserve override and evaluation order around spreads.
+  props and handlers.
 
 ## Naming
 
@@ -67,8 +65,8 @@ Apply these conventions to new and changed code.
   CSS pixels at the default `16px` root. Define responsive sizes in typography
   styles. Use unitless `line-height` in custom styles, allowing fractional results.
 - For gaps, margins and padding, use `theme.spacing()` or MUI spacing props in
-  React and `f.spacing()` in SCSS. At the default root, a full `0.5rem` step
-  is `8px` and a half step is `4px`. Let wide gutters adapt to available width.
+  React and `f.spacing()` in SCSS. One step is `0.5rem` (`8px` at the default
+  root). Let wide gutters adapt to available width.
 - Use `rem` for interface sizes, corner radii and layout breakpoints so they
   follow the browser's base font size. Let text controls grow with their
   content and wrap rows when the available space is too small.
@@ -79,22 +77,19 @@ Apply these conventions to new and changed code.
   at `1em`. Use percentages and viewport units to constrain elements to the
   available space. Use `px` for thin strokes, SVG coordinates and APIs that
   require pixel values.
-  Flexible layouts, image proportions and user font scaling can produce
-  fractional CSS pixels.
 - Use component-based block names with `.Block-Element` and
   `.Block_modifier` for elements and modifiers.
 - Give each styled child its own component class. For library elements, assign
   a slot class through the public API when possible. Otherwise scope descendant
   selectors to the component and prefer documented library classes.
-- Put file-level variables after `@use` and `@import`, before mixins and rules.
+- Put file-level variables after Sass imports, then functions, mixins and rules.
   Keep related declarations and nested rules together. Separate top-level
   blocks with a blank line.
 - Group modifiers that share a descendant rule. Use `&` for suffixes and
   same-element selectors. Write descendant selectors directly.
-- Declare shared design tokens in the MUI theme and component-specific CSS
-  variables in the styles of the component that owns them.
-- Read theme values from MUI CSS variables. Vite provides `v` for Sass tokens
-  (including breakpoints), `f` for functions and `m` for mixins.
+- Read theme values from MUI CSS variables. Define component-specific variables
+  in the owning stylesheet. Vite provides `v` for Sass tokens and breakpoints,
+  `f` for functions and `m` for mixins.
 - Put mixin calls first in a rule, with `m.hover` and breakpoint mixins last.
 - Use range syntax for custom width media queries, such as `(width <= 37.4375rem)`.
 - Follow existing responsive and retina image patterns. Use `m.retinaImg`
@@ -111,7 +106,7 @@ Apply these conventions to new and changed code.
 - Group related module constants and order them from shared configuration to
   component-specific values.
 - Put shorthand object properties first, preserving evaluation and override
-  order around spreads and computed keys.
+  order around spreads and computed keys. This also applies to JSX spreads.
 - Prefer `const`, clear inferred types and arrow functions for helpers and
   callbacks. Use an expression body for a single operation when it preserves
   the intended return value.
