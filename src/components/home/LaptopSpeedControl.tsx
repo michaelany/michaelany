@@ -1,4 +1,4 @@
-import {useEffect, useRef, type RefObject} from 'react'
+import {useEffect, useRef, useState, type RefObject} from 'react'
 import type {TFunction} from 'i18next'
 import {
   Button,
@@ -42,6 +42,7 @@ export default function LaptopSpeedControl({
   onOpenChange,
   onSpeedChange,
 }: ILaptopSpeedControlProps) {
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
   const speedPanelRef = useRef<HTMLDivElement>(null)
   const speedButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -50,6 +51,7 @@ export default function LaptopSpeedControl({
 
     const handleSpeedPanelKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
+      setIsTooltipOpen(false)
       onOpenChange(false)
       if (speedPanelRef.current?.contains(document.activeElement))
         speedButtonRef.current?.focus()
@@ -59,16 +61,33 @@ export default function LaptopSpeedControl({
       document.removeEventListener('keydown', handleSpeedPanelKeyDown)
   }, [isOpen, onOpenChange])
 
-  const handleSpeedToggle = () => onOpenChange(!isOpen)
+  const handleSpeedToggle = () => {
+    setIsTooltipOpen(false)
+    onOpenChange(!isOpen)
+  }
 
-  const handleSpeedClose = () => onOpenChange(false)
+  const handleSpeedClose = () => {
+    setIsTooltipOpen(false)
+    onOpenChange(false)
+  }
+
+  const canShowTooltip = isReady && !isOpen
+
+  const handleTooltipOpen = () => setIsTooltipOpen(canShowTooltip)
+
+  const handleTooltipClose = () => setIsTooltipOpen(false)
 
   const speedLabel = t('home.laptop.animationSpeed')
 
   return (
     <ClickAwayListener onClickAway={handleSpeedClose}>
       <div className="LaptopSpeedControl">
-        <Tooltip title={isOpen ? '' : speedLabel}>
+        <Tooltip
+          title={speedLabel}
+          open={canShowTooltip && isTooltipOpen}
+          onOpen={handleTooltipOpen}
+          onClose={handleTooltipClose}
+        >
           <Fab
             ref={speedButtonRef}
             className={triggerClassName}

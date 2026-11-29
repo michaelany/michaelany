@@ -194,9 +194,18 @@
   border: 2px solid white;
   color: white;
   background-color: transparent;
-  &[aria-pressed='true'] {
+  &[aria-pressed]::after {
+    @include m.pseudo;
+    inset: -2px;
+    border-radius: inherit;
     outline: 2px solid white;
     outline-offset: 0.1875rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--mui-duration-short) var(--mui-easing-inOut);
+  }
+  &[aria-pressed='true']::after {
+    opacity: 1;
   }
   &.Mui-disabled {
     opacity: 0.35;
