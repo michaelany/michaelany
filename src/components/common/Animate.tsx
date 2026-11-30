@@ -21,7 +21,7 @@ export default function Animate({
   className,
   el: Element = 'div',
   effect = 'bottom',
-  duration = 'long',
+  duration = 'medium',
   delay = 0,
   easing = 'inOut',
   isAnimatedOnMount = false,

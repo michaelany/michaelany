@@ -68,6 +68,6 @@
 }
 
 @mixin animation($animation, $delay: 0ms) {
-  animation: $animation var(--mui-duration-long) var(--mui-easing-inOut) $delay
-    both;
+  animation: $animation var(--mui-duration-medium) var(--mui-easing-inOut)
+    $delay both;
 }

@@ -33,7 +33,7 @@ export default function ProjectAssets({project}: IProjectAssetsProps) {
           el="figure"
           className="ProjectAssets-LogoWrapper"
           effect={md ? undefined : 'zoomOut'}
-          duration={md ? undefined : 'longer'}
+          duration={md ? undefined : 'long'}
         >
           <img
             className="ProjectAssets-Logo"

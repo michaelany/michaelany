@@ -37,7 +37,7 @@ export default function Carousel(props: ICarouselProps) {
     <Animate
       className="Carousel Carousel_type_desktop"
       effect={props.md ? 'bottom' : 'right'}
-      duration={props.md ? undefined : 'longer'}
+      duration={props.md ? undefined : 'long'}
     >
       <Panel>
         <div className="Carousel-Block">

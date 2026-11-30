@@ -53,7 +53,7 @@ export default function Timeline() {
     >
       <Animate
         effect={md ? undefined : 'right'}
-        duration={md ? undefined : 'longer'}
+        duration={md ? undefined : 'long'}
       >
         <Paper>
           <h2 className="Timeline-Title">{t('experience.subtitle')}</h2>

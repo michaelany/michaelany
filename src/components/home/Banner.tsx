@@ -19,7 +19,7 @@ export default function Banner({isStacked}: IBannerProps) {
         className="Banner-Content"
         isAnimatedOnMount={!isStacked}
         effect={isStacked ? undefined : 'plain'}
-        duration={isStacked ? undefined : 'longer'}
+        duration={isStacked ? undefined : 'long'}
       >
         <Laptop />
       </Animate>

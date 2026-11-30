@@ -13,12 +13,10 @@ $alternate-colors: (
   from {
     transform: $from;
     opacity: 0;
-    filter: var(--fade-in-filter, blur(2px));
   }
   to {
     transform: $to;
     opacity: 1;
-    filter: none;
   }
 }
 
@@ -73,19 +71,19 @@ $alternate-colors: (
     transform: rotate(0deg);
   }
   10% {
-    transform: rotate(-20deg);
+    transform: rotate(20deg);
   }
   20% {
-    transform: rotate(16deg);
+    transform: rotate(-16deg);
   }
   30% {
-    transform: rotate(-14deg);
+    transform: rotate(14deg);
   }
   40% {
-    transform: rotate(10deg);
+    transform: rotate(-10deg);
   }
   50% {
-    transform: rotate(-6deg);
+    transform: rotate(6deg);
   }
 }
 

@@ -17,7 +17,7 @@
       0
     );
     transition:
-      transform var(--mui-duration-mediumPlus) var(--mui-easing-out),
+      transform var(--mui-duration-medium) var(--mui-easing-out),
       color var(--mui-duration-short) var(--mui-easing-inOut);
     .App_color_alternate & {
       transition-property: transform;

@@ -52,7 +52,7 @@ const Photo = () => {
         hovered && 'Social-PhotoWrapper_hovered'
       )}
       effect={md ? undefined : 'zoomOut'}
-      duration={md ? undefined : 'longer'}
+      duration={md ? undefined : 'long'}
     >
       <Tilt
         el="figure"

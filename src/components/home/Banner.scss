@@ -1,7 +1,3 @@
-.Sections-Section:has(> .Banner) {
-  --fade-in-filter: none;
-}
-
 .Banner {
   @include m.md {
     padding-top: 7.5%;

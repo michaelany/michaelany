@@ -62,7 +62,7 @@ export default function Technologies({
       <div>
         <Animate
           effect={md ? undefined : 'right'}
-          duration={md ? undefined : 'longer'}
+          duration={md ? undefined : 'long'}
         >
           <ul className="Technologies-Groups">
             {TECHNOLOGY_GROUPS.map((group, index) => (

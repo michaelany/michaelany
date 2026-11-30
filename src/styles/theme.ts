@@ -510,7 +510,7 @@ const THEME: ThemeOptions = {
           backgroundColor: COLOR.white,
           height: toRem(4),
           borderRadius: borderRadiusQuarter,
-          transition: `all ${DURATION.mediumPlus}ms ${EASING.out}`,
+          transition: `all ${DURATION.medium}ms ${EASING.out}`,
         },
       },
     },

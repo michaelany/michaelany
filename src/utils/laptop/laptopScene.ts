@@ -38,11 +38,13 @@ export type TLaptopScene = Awaited<ReturnType<typeof createLaptopScene>>
 const maxRenderPixels = 2_000_000
 const minRenderScale = 0.5
 const targetFrameTime = 1000 / 60
+const screenFrameTime = 1000 / 30
 const touchDragDistance = 8
 const controlsDamping = 0.16
 const maxFrameDelta = 100
 const screenWidth = 1024
 const screenLogoSize = 420
+const screenFadeStart = DURATION.longest - DURATION.medium
 const idleDelay = DURATION.longest * 3
 const logoReflectionColors = [
   [0, '#11151c'],
@@ -140,10 +142,7 @@ const createScreen = () => {
     const count = images.length
     const current = Math.floor(elapsed / DURATION.longest) % count
     const phase = elapsed % DURATION.longest
-    const progress = Math.max(
-      0,
-      (phase - (DURATION.longest - DURATION.long)) / DURATION.long
-    )
+    const progress = Math.max(0, (phase - screenFadeStart) / DURATION.medium)
     const mix = isReducedMotion || count < 2 ? 0 : smoothStep(progress)
     const screenKey = `${count}:${current}:${mix.toFixed(3)}`
     if (screenKey === lastScreen) return false
@@ -490,7 +489,7 @@ export const createLaptopScene = async ({
         !isPlaying &&
         images.length > 1 &&
         !reducedMotionQuery.matches &&
-        phase > DURATION.longest - DURATION.long
+        phase > screenFadeStart
           ? elapsed + DURATION.longest - phase
           : null
       onPlayingChange(isPlaying)
@@ -940,7 +939,7 @@ export const createLaptopScene = async ({
       updateIdle(isPlaying ? animationDelta : 0)
       if (
         (!isPlaying && slidesPauseAt === null) ||
-        time - previousScreenTime >= DURATION.longer / 30
+        time - previousScreenTime >= screenFrameTime
       ) {
         drawScreen()
         previousScreenTime = time
