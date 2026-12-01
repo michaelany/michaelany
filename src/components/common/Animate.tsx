@@ -1,15 +1,16 @@
-import type {ReactNode, AllHTMLAttributes} from 'react'
+import {useMemo, type ReactNode, type AllHTMLAttributes} from 'react'
 import cn from 'clsx'
 import {useInView} from 'react-intersection-observer'
 
 import './Animate.scss'
 import {DURATION, EASING} from '#styles/tokens'
+import {RANDOM_EFFECTS} from '#utils/constants'
 import type {TEffect} from '#utils/types'
 
 interface IAnimateProps extends AllHTMLAttributes<HTMLElement> {
   children: ReactNode
   el?: any
-  effect?: TEffect
+  effect?: TEffect | 'random'
   duration?: keyof typeof DURATION
   delay?: number
   easing?: keyof typeof EASING
@@ -33,11 +34,18 @@ export default function Animate({
     rootMargin: '0px 0px -24px 0px',
     skip: isAnimatedOnMount,
   })
+  const resolvedEffect = useMemo(
+    () =>
+      effect === 'random'
+        ? RANDOM_EFFECTS[Math.floor(Math.random() * RANDOM_EFFECTS.length)]
+        : effect,
+    [effect]
+  )
 
   const animationName =
-    effect === 'plain'
+    resolvedEffect === 'plain'
       ? 'fadeIn'
-      : `fadeIn${effect.charAt(0).toUpperCase()}${effect.slice(1)}`
+      : `fadeIn${resolvedEffect.charAt(0).toUpperCase()}${resolvedEffect.slice(1)}`
 
   const style =
     isAnimatedOnMount || isInView

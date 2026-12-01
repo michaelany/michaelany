@@ -6,6 +6,7 @@ import type {TFunction} from 'i18next'
 import './Features.scss'
 import {Animate} from '#components/common'
 import {QUERY_BREAKPOINT} from '#utils/constants'
+import {getListDelay} from '#utils/helpers'
 import {DURATION} from '#styles/tokens'
 import type {IFeature} from '#utils/types'
 
@@ -34,7 +35,10 @@ const Features = memo(({t, type, extra, items}: IFeaturesProps) => {
           className="Features-Item"
           size={{xs: 12, sm: 6}}
         >
-          <Animate effect={xs ? 'bottom' : index % 2 ? 'left' : 'right'}>
+          <Animate
+            effect={xs ? undefined : 'random'}
+            delay={xs ? undefined : getListDelay(index % 2)}
+          >
             <Icon className="Features-Icon Colorful Colorful_dark" />
             <p className="Features-Label">
               {t(

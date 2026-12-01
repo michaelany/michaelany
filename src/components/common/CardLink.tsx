@@ -1,4 +1,4 @@
-import {useMemo, type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 import {Link} from 'react-router-dom'
 import {ButtonBase} from '@mui/material'
 
@@ -6,7 +6,7 @@ import './CardLink.scss'
 import Animate from './Animate'
 import Panel from './Panel'
 import Tilt from './Tilt'
-import {IS_MOBILE_DEVICE, RANDOM_EFFECTS} from '#utils/constants'
+import {IS_MOBILE_DEVICE} from '#utils/constants'
 import {getGridAnimationDelay} from '#utils/helpers'
 import type {IWidth, TColor} from '#utils/types'
 
@@ -31,17 +31,11 @@ export default function CardLink({
   viewClassName,
   logo,
 }: ICardLinkProps) {
-  const effect = useMemo(
-    () =>
-      width.sm ? undefined : RANDOM_EFFECTS[Math.floor(Math.random() * 4)],
-    [width.sm]
-  )
-
   return (
     <li>
       <Animate
         className={IS_MOBILE_DEVICE ? 'CardLink-Tilt' : undefined}
-        effect={effect}
+        effect={width.sm ? undefined : 'random'}
         delay={getGridAnimationDelay(index, width)}
       >
         <Tilt className="CardLink-Tilt">
