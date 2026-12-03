@@ -69,9 +69,13 @@
         opacity: 0;
         pointer-events: none;
         background-color: #62dafc;
-        transform: scale(5);
-        transition: var(--mui-duration-long, 800ms) cubic-bezier(0.4, 0, 0.2, 1);
+        transform: scale(4);
         transition-property: transform, opacity;
+        transition-duration: var(--mui-duration-medium, 500ms);
+        transition-timing-function: var(
+          --mui-easing-inOut,
+          cubic-bezier(0.4, 0, 0.2, 1)
+        );
       }
       .Preloader::before {
         content: '';
@@ -91,18 +95,14 @@
         position: absolute;
         top: 50%;
         left: 50%;
-        opacity: 0.01;
         transform: translate(-50%, -50%);
-        animation-play-state: paused;
-        transition: opacity 800ms cubic-bezier(0.4, 0, 0.2, 1);
-        animation: pulse 2s infinite;
+        animation: pulse 2s infinite paused;
       }
       .Preloader_show {
         opacity: 1;
         transform: scale(1);
       }
       .Preloader_show .Preloader-Logo {
-        opacity: 1;
         animation-play-state: running;
       }
     </style>

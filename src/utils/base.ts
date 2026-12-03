@@ -6,7 +6,7 @@ export const handleAppLoaded = () => {
   // keep the document as the scroll container for sticky sections
   document.body.style.overflow = 'visible'
   preloader.classList.remove('Preloader_show')
-  setTimeout(() => preloader.remove(), DURATION.long)
+  setTimeout(() => preloader.remove(), DURATION.medium)
 }
 
 export const logConsoleWelcomeMessage = () => {

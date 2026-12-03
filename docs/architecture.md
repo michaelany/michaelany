@@ -35,6 +35,8 @@ the import aliases in `tsconfig.json`.
 
 ## Styles
 
+- Use the shared `medium` duration and `inOut` easing for the preloader exit
+  and content reveal animations.
 - Balance line breaks on `h1`–`h4` headings in `base.scss`.
 - Keep native link and image interactions in the base styles. Disable image
   dragging on carousel slides so it does not compete with swiping.
