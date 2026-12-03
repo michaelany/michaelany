@@ -35,6 +35,9 @@ the import aliases in `tsconfig.json`.
 
 ## Styles
 
+- Balance line breaks on `h1`–`h4` headings in `base.scss`.
+- Keep native link and image interactions in the base styles. Disable image
+  dragging on carousel slides so it does not compete with swiping.
 - Use `partials.scss` for reusable opt-in classes that style a single element.
   Give repeated markup with styled children its own component. Keep component
   and child styles in a matching SCSS file beside the component and import it there.

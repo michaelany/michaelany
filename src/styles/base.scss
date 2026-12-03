@@ -10,36 +10,30 @@
   }
 }
 
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-ul {
+p {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
 a {
-  user-select: none;
   text-decoration: none;
-  -webkit-user-drag: none;
-  -khtml-user-drag: none;
-  -moz-user-drag: none;
-  -o-user-drag: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 ul {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 img {
   display: block;
-  pointer-events: none;
-  user-select: none;
 }
 
 figure {
