@@ -77,7 +77,7 @@ const THEME: ThemeOptions = {
   fontSize: fontSizes,
   typography: {
     htmlFontSize: HTML_FONT_SIZE,
-    fontFamily: '"Neutra Text", sans-serif',
+    fontFamily: '"Any Sans", sans-serif',
     fontSize: FONT_SIZE.base,
     body1: {
       fontSize: 'var(--mui-fontSize-body)',

@@ -1,11 +1,15 @@
-$fonts: ('regular' normal, 'bold' bold);
+@font-face {
+  font-family: 'Any Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/src/assets/fonts/any-sans-regular.woff2') format('woff2');
+}
 
-@each $type, $value in $fonts {
-  @font-face {
-    font-family: 'Neutra Text';
-    font-weight: $value;
-    font-style: normal;
-    font-display: swap;
-    src: url('/src/assets/fonts/neutra-text_#{$type}.woff2') format('woff2');
-  }
+@font-face {
+  font-family: 'Any Sans';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/src/assets/fonts/any-sans-bold.woff2') format('woff2');
 }
