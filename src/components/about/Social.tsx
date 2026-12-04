@@ -1,7 +1,5 @@
-import {useState} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useMediaQuery} from '@mui/material'
-import cn from 'clsx'
 
 import './Social.scss'
 import meNormalImg from '#assets/images/me-normal.webp'
@@ -9,6 +7,7 @@ import meNormal2xImg from '#assets/images/me-normal@2x.webp'
 import meExcitedImg from '#assets/images/me-excited.webp'
 import meExcited2xImg from '#assets/images/me-excited@2x.webp'
 import {Section, Animate, SocialLinks, Tilt} from '#components/common'
+import {DURATION} from '#styles/tokens'
 import {ROUTE, QUERY_BREAKPOINT} from '#utils/constants'
 import {MY_NAME, CONTACT_LINK} from '#data/common'
 import type {ISocialLink} from '#utils/types'
@@ -17,13 +16,7 @@ export default function Social() {
   const {t} = useTranslation()
 
   return (
-    <Section
-      aside
-      colorful
-      className="FadeInRight"
-      prevTo={ROUTE.home}
-      nextTo={ROUTE.skills}
-    >
+    <Section aside colorful prevTo={ROUTE.home} nextTo={ROUTE.skills}>
       <h2 className="VisuallyHidden">{t('about.subtitle')}</h2>
       <div className="Social-Content">
         <Photo />
@@ -34,32 +27,15 @@ export default function Social() {
 }
 
 const Photo = () => {
-  const [hovered, setHovered] = useState(false)
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
-
-  const handlePhotoOver = () => {
-    setHovered(true)
-  }
-
-  const handlePhotoOut = () => {
-    setHovered(false)
-  }
 
   return (
     <Animate
-      className={cn(
-        'Social-PhotoWrapper',
-        hovered && 'Social-PhotoWrapper_hovered'
-      )}
+      className="Social-PhotoWrapper"
       effect={md ? undefined : 'zoomOut'}
       duration={md ? undefined : 'long'}
     >
-      <Tilt
-        el="figure"
-        className="Social-Photo"
-        onMouseOver={handlePhotoOver}
-        onMouseOut={handlePhotoOut}
-      >
+      <Tilt className="Social-Photo" el="figure" speed={DURATION.medium}>
         <>
           <img
             className="Social-Image"
