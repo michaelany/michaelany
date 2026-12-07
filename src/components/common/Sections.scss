@@ -9,7 +9,7 @@
 }
 
 .Sections-Animated {
-  @include m.animation(fadeInRight);
+  @include m.animation(fadeInSectionRight);
   .App_stacked & {
     animation: none;
   }

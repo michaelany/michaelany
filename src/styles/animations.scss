@@ -1,4 +1,4 @@
-$effect_delta: 1rem;
+$effect_delta: 0.75rem;
 $alternate-colors: (
   from: blue,
   16.66%: green,
@@ -30,6 +30,10 @@ $alternate-colors: (
 
 @keyframes fadeInRight {
   @include fadeIn(translate3d($effect_delta, 0, 0), translate3d(0, 0, 0));
+}
+
+@keyframes fadeInSectionRight {
+  @include fadeIn(translate3d($effect_delta * 2, 0, 0), translate3d(0, 0, 0));
 }
 
 @keyframes fadeInBottom {
