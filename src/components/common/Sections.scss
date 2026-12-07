@@ -8,6 +8,10 @@
   }
 }
 
+.Sections-Section {
+  container: section-column / inline-size;
+}
+
 .Sections-Animated {
   @include m.animation(fadeInSectionRight);
   .App_stacked & {

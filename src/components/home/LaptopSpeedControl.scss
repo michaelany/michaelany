@@ -15,7 +15,7 @@ $control-size: 2.75rem;
   padding: min(f.spacing(2), 5vw);
   overflow: auto;
   border: 1px solid var(--mui-palette-text-primary);
-  border-radius: calc(var(--mui-shape-borderRadius) * 2);
+  border-radius: var(--section-panel-radius);
 }
 
 .LaptopSpeedControl-Value {

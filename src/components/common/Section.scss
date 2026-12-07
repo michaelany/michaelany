@@ -1,6 +1,8 @@
 $max-content-width: 62.5rem;
 
 .Section {
+  --section-panel-radius: calc(var(--mui-shape-borderRadius) * 2);
+
   position: relative;
   padding: f.spacing(10) 10% f.spacing(18);
   height: 100%;
@@ -30,7 +32,13 @@ $max-content-width: 62.5rem;
     }
   }
   @include m.sm {
-    padding-inline: min(f.spacing(3), 7.5vw);
+    --section-panel-radius: var(--mui-shape-borderRadius);
+    --section-padding-inline: min(#{f.spacing(3)}, 7.5vw);
+
+    padding-inline: var(--section-padding-inline);
+  }
+  @container section-column (width <= #{v.$breakpoint_sm}) {
+    --section-panel-radius: var(--mui-shape-borderRadius);
   }
 }
 

@@ -1,5 +1,9 @@
 $timeline-padding-inline: min(f.spacing(3), 12%);
 
+.Timeline {
+  border-radius: var(--section-panel-radius);
+}
+
 .Timeline-Title {
   font-size: var(--mui-fontSize-large);
   padding-top: f.spacing(2.5);
@@ -12,7 +16,6 @@ $timeline-padding-inline: min(f.spacing(3), 12%);
   --timeline-marker-radius: calc(var(--timeline-marker-size) / 2);
 
   padding: f.spacing(3) $timeline-padding-inline;
-  border-radius: var(--mui-shape-borderRadius);
   .MuiStepLabel-root {
     padding-block: f.spacing(1);
   }

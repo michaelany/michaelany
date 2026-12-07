@@ -3,6 +3,7 @@ $dialog-margin: min(f.spacing(4), 10vw);
 .SuccessDialog-Paper.MuiPaper-root {
   margin: $dialog-margin;
   max-width: min(60rem, 100% - 2 * $dialog-margin);
+  border-radius: calc(var(--mui-shape-borderRadius) * 2);
 }
 
 .SuccessDialog {
@@ -13,14 +14,16 @@ $dialog-margin: min(f.spacing(4), 10vw);
   }
 }
 
-.SuccessDialog-Image {
-  width: 5rem;
+.SuccessDialog-Icon {
+  display: block;
+  color: var(--mui-palette-grass-main);
+  width: 4rem;
   max-width: 100%;
   height: auto;
   margin-inline: auto;
   margin-bottom: f.spacing(2);
   @include m.sm {
-    width: 3.75rem;
+    width: 3rem;
   }
 }
 

@@ -687,7 +687,6 @@ const EN = {
     },
     success: {
       thank: 'Message sent. Thank you',
-      sent: 'Message sent',
       callback: 'I will contact you shortly',
       ok: 'Good',
     },

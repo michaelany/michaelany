@@ -5,11 +5,15 @@
 .Video-Player {
   @include m.animation(fadeInZoomOutSm);
   background-color: black;
-  border-radius: var(--mui-shape-borderRadius);
+  border-radius: var(--section-panel-radius);
   overflow: hidden;
   margin-bottom: f.spacing(5);
   @include m.md {
     @include m.animation(fadeIn);
+  }
+  @include m.xs {
+    margin-inline: calc(-1 * var(--section-padding-inline));
+    border-radius: 0;
   }
 }
 

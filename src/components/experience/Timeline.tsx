@@ -55,7 +55,7 @@ export default function Timeline() {
         effect={md ? undefined : 'right'}
         duration={md ? undefined : 'long'}
       >
-        <Paper>
+        <Paper className="Timeline">
           <h2 className="Timeline-Title">{t('experience.subtitle')}</h2>
           <Stepper
             className="Timeline-Stepper"

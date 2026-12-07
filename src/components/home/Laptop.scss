@@ -7,8 +7,10 @@
 
 .Laptop-Stage {
   position: relative;
-  width: 100%;
   aspect-ratio: 1;
+  @include m.xs {
+    margin-inline: calc(-1 * var(--section-padding-inline));
+  }
 }
 
 .Laptop-Poster {
@@ -46,7 +48,10 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  border-radius: calc(var(--mui-shape-borderRadius) * 2);
+  border-radius: var(--section-panel-radius);
+  @include m.xs {
+    border-radius: 0;
+  }
 }
 
 .Laptop-Interaction {
@@ -62,6 +67,11 @@
   }
   &:focus-visible {
     outline: none;
+    @include m.xs {
+      outline: 2px solid white;
+      outline-offset: -4px;
+      box-shadow: inset 0 0 0 4px var(--mui-palette-text-primary);
+    }
   }
 }
 
@@ -76,11 +86,21 @@
   .Laptop_interactive & {
     opacity: 1;
   }
+  @include m.xs {
+    display: none;
+  }
 }
 
 .Laptop-FrameCorner {
   position: absolute;
+  // the 34-unit SVG contains a 15-unit corner arc
+  width: calc(var(--section-panel-radius) * 34 / 15);
+  height: auto;
+  overflow: visible;
   transition: stroke-width var(--mui-duration-short) var(--mui-easing-inOut);
+  path {
+    vector-effect: non-scaling-stroke;
+  }
   &:nth-child(1) {
     top: 0;
     left: 0;

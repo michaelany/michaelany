@@ -1,11 +1,13 @@
 import {forwardRef} from 'react'
 import {Dialog, Button, Grow} from '@mui/material'
-import {ThumbUpRounded as ThumbUpIcon} from '@mui/icons-material'
+import {
+  MarkEmailReadRounded as MessageSentIcon,
+  ThumbUpRounded as ThumbUpIcon,
+} from '@mui/icons-material'
 import type {TFunction} from 'i18next'
 import type {TransitionProps} from '@mui/material/transitions'
 
 import './SuccessDialog.scss'
-import messageSentImg from '#assets/images/message-sent.svg'
 
 interface ISuccessDialogProps {
   t: TFunction
@@ -23,13 +25,7 @@ export default function SuccessDialog({t, open, onClose}: ISuccessDialogProps) {
       onClose={onClose}
     >
       <div className="SuccessDialog">
-        <img
-          className="SuccessDialog-Image"
-          width={80}
-          height={80}
-          src={messageSentImg}
-          alt={t('contact.success.sent')}
-        />
+        <MessageSentIcon className="SuccessDialog-Icon" />
         <h2 className="SuccessDialog-Title">{t('contact.success.thank')}!</h2>
         <p className="MainText MainText_noAnimation">
           {t('contact.success.callback')}.

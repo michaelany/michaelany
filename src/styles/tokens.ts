@@ -55,7 +55,7 @@ export const FONT_SIZE = {
   small: 16,
 }
 
-export const BORDER_RADIUS = 8
+export const BORDER_RADIUS = 12
 
 export const SIDEBAR_WIDTH = 100
 

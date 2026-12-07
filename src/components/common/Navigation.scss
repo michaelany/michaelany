@@ -9,6 +9,7 @@
     width: 0.5rem;
     height: v.$navigation_row-height;
     border-radius: calc(var(--mui-shape-borderRadius) / 2);
+    pointer-events: none;
     color: var(--page-accent-color);
     background-color: currentColor;
     transform: translate3d(

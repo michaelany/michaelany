@@ -1,17 +1,22 @@
 .Carousel {
-  border-radius: var(--mui-shape-borderRadius);
   overflow: hidden;
   &:not(:last-child) {
     margin-bottom: f.spacing(5);
   }
   &_type_desktop {
+    border-radius: var(--section-panel-radius);
     background-color: white;
+    @include m.xs {
+      margin-inline: calc(-1 * var(--section-padding-inline));
+      border-radius: 0;
+    }
   }
   &_type_mobile {
     position: relative;
     width: min(f.toRem(219), 100%);
     aspect-ratio: 219 / 462;
     margin: auto;
+    border-radius: var(--mui-shape-borderRadius);
   }
 }
 
