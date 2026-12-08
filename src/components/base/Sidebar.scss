@@ -4,9 +4,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  width: var(--mui-sidebarWidth);
   height: 100%;
-  padding-top: f.spacing(1);
-  padding-bottom: f.spacing(1.5);
+  padding: f.spacing(1) f.spacing(1) f.spacing(1.5);
   overflow-y: auto;
   overflow-x: hidden;
 }

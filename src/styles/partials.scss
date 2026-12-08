@@ -190,11 +190,11 @@
   padding: 0;
   color: var(--mui-palette-text-primary);
   font-size: 2rem;
-  height: v.$navigation_row-height;
+  height: f.toRem(54);
   &.active {
     @extend .Colorful;
     .App_color_alternate & {
-      transition-property: background-color, box-shadow, border-color;
+      transition-property: background-color;
     }
   }
   .App_color_white &:not(.active) {

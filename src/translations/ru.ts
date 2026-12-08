@@ -1,5 +1,6 @@
 const common = {
   title: {
+    navigation: 'Основная навигация',
     home: 'Главная',
     about: 'Обо мне',
     skills: 'Навыки',

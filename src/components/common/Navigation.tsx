@@ -1,7 +1,6 @@
 import {useTranslation} from 'react-i18next'
 import {matchPath, NavLink, useLocation} from 'react-router-dom'
-import type {CSSProperties} from 'react'
-import {Button, SvgIcon} from '@mui/material'
+import {SvgIcon, Tab, Tabs} from '@mui/material'
 import {
   HomeRounded as HomeIcon,
   PersonRounded as PersonIcon,
@@ -11,7 +10,6 @@ import {
   SmartDisplayRounded as SmartDisplayIcon,
   MailRounded as MailIcon,
 } from '@mui/icons-material'
-import type {TFunction} from 'i18next'
 
 import './Navigation.scss'
 import {ROUTE} from '#utils/constants'
@@ -28,51 +26,57 @@ interface INavLink {
   Icon: typeof SvgIcon
 }
 
-interface IItemProps extends INavigationProps, INavLink {
-  t: TFunction
+interface INavigationTabProps {
+  value: TRoute
+  title: string
+  Icon: typeof SvgIcon
+  onClick?: () => void
 }
 
 export default function Navigation({onClose}: INavigationProps) {
   const {t} = useTranslation()
   const {pathname} = useLocation()
 
-  const activeIndex = navLinks.findIndex(({to}) =>
+  const activeLink = navLinks.find(({to}) =>
     matchPath({path: to, end: to === ROUTE.home}, pathname)
   )
-  const style = {'--nav-index': Math.max(activeIndex, 0)} as CSSProperties
 
   return (
-    <nav className="Navigation" style={style}>
-      <ul>
-        {navLinks.map(link => (
-          <Item key={link.tKey} {...link} t={t} onClose={onClose} />
-        ))}
-      </ul>
-    </nav>
-  )
-}
-
-const Item = ({tKey, to, Icon, t, onClose}: IItemProps) => {
-  const title = t(`title.${tKey}`)
-
-  return (
-    <li>
-      <Tooltip title={title} placement="right">
-        <Button
-          fullWidth
-          component={NavLink}
-          className="NavigationButton"
-          to={to}
-          color="inherit"
-          aria-label={title}
+    <Tabs
+      className="Navigation"
+      component="nav"
+      orientation="vertical"
+      variant="standard"
+      value={activeLink?.to ?? false}
+      aria-label={t('title.navigation')}
+      slotProps={{indicator: {className: 'Navigation-Indicator'}}}
+    >
+      {navLinks.map(({to, tKey, Icon}) => (
+        <NavigationTab
+          key={to}
+          value={to}
+          title={t(`title.${tKey}`)}
+          Icon={Icon}
           onClick={onClose}
-        >
-          <Icon fontSize="inherit" />
-        </Button>
-      </Tooltip>
-    </li>
+        />
+      ))}
+    </Tabs>
   )
 }
+
+const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
+  <Tooltip title={title} placement="right">
+    <Tab
+      {...props}
+      className="NavigationButton"
+      component={NavLink}
+      nativeButton={false}
+      to={props.value}
+      icon={<Icon fontSize="inherit" />}
+      aria-label={title}
+    />
+  </Tooltip>
+)
 
 const navLinks: INavLink[] = [
   {tKey: 'home', to: ROUTE.home, Icon: HomeIcon},
