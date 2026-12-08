@@ -89,7 +89,6 @@ export default function Technologies({
             ))}
           </ul>
           <ExpandAction
-            isWhite
             type="second"
             expanded={isAllExpanded}
             onToggle={handleExpandAll}

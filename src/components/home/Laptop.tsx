@@ -176,7 +176,7 @@ export default function Laptop() {
           }
         >
           <Fab
-            className="Laptop-Control"
+            className="Laptop-Control OutlinedButton"
             disabled={!isReady}
             aria-label={t('home.laptop.control')}
             aria-pressed={isManualControlEnabled}
@@ -193,7 +193,7 @@ export default function Laptop() {
           }
         >
           <Fab
-            className="Laptop-Control"
+            className="Laptop-Control OutlinedButton"
             disabled={!isReady}
             aria-label={t(
               isPlaying
@@ -207,7 +207,7 @@ export default function Laptop() {
         </Tooltip>
         <LaptopSpeedControl
           anchorRef={controlsRef}
-          triggerClassName="Laptop-Control"
+          triggerClassName="Laptop-Control OutlinedButton"
           t={t}
           animationSpeed={animationSpeed}
           isReady={isReady}

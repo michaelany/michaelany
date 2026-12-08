@@ -10,6 +10,7 @@ import {
   SmartDisplayRounded as SmartDisplayIcon,
   MailRounded as MailIcon,
 } from '@mui/icons-material'
+import type {ComponentProps} from 'react'
 
 import './Navigation.scss'
 import {ROUTE} from '#utils/constants'
@@ -49,7 +50,7 @@ export default function Navigation({onClose}: INavigationProps) {
         variant="standard"
         value={activeLink?.to ?? false}
         aria-label={t('title.navigation')}
-        slotProps={{indicator: {className: 'Navigation-Indicator'}}}
+        slots={{indicator: NavigationIndicator}}
       >
         {navLinks.map(({to, tKey, Icon}) => (
           <NavigationTab
@@ -80,6 +81,32 @@ const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
     />
   </Tooltip>
 )
+
+const NavigationIndicator = ({style}: ComponentProps<'span'>) => {
+  const {top, height} = style ?? {}
+
+  if (typeof top !== 'number' || typeof height !== 'number' || height <= 0) {
+    return null
+  }
+
+  const radius = height / 2
+
+  return (
+    <span
+      className="Navigation-Indicator"
+      aria-hidden="true"
+      style={{clipPath: `circle(${radius}px at 50% ${top + radius}px)`}}
+    >
+      {navLinks.map(({to, Icon}) => (
+        <Icon
+          key={to}
+          className="Navigation-IndicatorIcon"
+          fontSize="inherit"
+        />
+      ))}
+    </span>
+  )
+}
 
 const navLinks: INavLink[] = [
   {tKey: 'home', to: ROUTE.home, Icon: HomeIcon},

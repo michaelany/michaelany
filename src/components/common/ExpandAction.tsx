@@ -10,7 +10,6 @@ import Animate from './Animate'
 
 interface IExpandActionProps {
   type?: 'first' | 'second'
-  isWhite?: boolean
   animated?: boolean
   expanded: boolean
   onToggle: () => void
@@ -18,7 +17,6 @@ interface IExpandActionProps {
 
 export default function ExpandAction({
   type = 'first',
-  isWhite = false,
   animated = false,
   expanded,
   onToggle,
@@ -33,10 +31,7 @@ export default function ExpandAction({
 
   const button = (
     <Button
-      className={cn(
-        'Button ExpandAction-Button',
-        isWhite && 'ExpandAction-Button_white'
-      )}
+      className="Button OutlinedButton"
       variant="outlined"
       endIcon={
         isFirstType ? (

@@ -211,14 +211,11 @@
 .Laptop-Control.MuiFab-root {
   z-index: auto;
   flex-shrink: 0;
-  border: 2px solid white;
-  color: white;
-  background-color: transparent;
   &[aria-pressed]::after {
     @include m.pseudo;
-    inset: -2px;
+    inset: -1px;
     border-radius: inherit;
-    outline: 2px solid white;
+    outline: 1px solid white;
     outline-offset: 0.1875rem;
     opacity: 0;
     pointer-events: none;
@@ -231,10 +228,5 @@
     opacity: 0.35;
     color: white;
     background-color: transparent;
-  }
-  @include m.hover {
-    &:not(.Mui-disabled) {
-      background-color: rgba(white, 0.12);
-    }
   }
 }

@@ -1,4 +1,6 @@
 $button-size: 3.5rem;
+$button-gap: f.spacing(0.5);
+$icon-size: 2rem;
 
 .Navigation {
   --navigation-border-color: color-mix(
@@ -8,57 +10,67 @@ $button-size: 3.5rem;
   );
 
   isolation: isolate;
-  width: min(100%, calc(#{$button-size} + #{f.spacing(1)}));
+  width: min(100%, calc(#{$button-size} + #{f.spacing(1)} + 4px));
   margin-inline: auto;
-  padding: calc(#{f.spacing(0.5)} - 2px);
+  padding: f.spacing(0.5);
   border: 2px solid var(--navigation-border-color);
   border-radius: $button-size;
-  .Navigation-Button {
-    display: flex;
-    min-width: 0;
-    max-width: 100%;
-    height: $button-size;
-    padding: 0;
-    color: var(--mui-palette-text-primary);
-    font-size: 2rem;
-    opacity: 1;
-    border-radius: 50%;
-    transition:
-      background-color var(--mui-duration-short) var(--mui-easing-inOut),
-      color var(--mui-duration-short) var(--mui-easing-inOut);
-    & + .Navigation-Button {
-      margin-top: f.spacing(0.5);
-    }
-    &.Mui-selected {
-      color: var(--page-background-color, white);
-    }
-    &:not(.Mui-selected) {
-      .App_color_white & {
-        color: rgba(white, v.$dark-alfa);
-      }
-      @include m.hover {
-        background-color: rgb(
-          var(--mui-palette-text-primaryChannel) /
-            var(--mui-palette-action-hoverOpacity)
-        );
-      }
+}
+
+.Navigation-Button {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  height: $button-size;
+  padding: 0;
+  color: var(--mui-palette-text-primary);
+  font-size: $icon-size;
+  opacity: 1;
+  border-radius: 50%;
+  transition:
+    background-color var(--mui-duration-short) var(--mui-easing-inOut),
+    color var(--mui-duration-short) var(--mui-easing-inOut);
+  & + .Navigation-Button {
+    margin-top: $button-gap;
+  }
+  .App_color_white & {
+    color: rgba(white, v.$dark-alfa);
+  }
+  & > .MuiTouchRipple-root {
+    z-index: 1;
+  }
+  &:not(.Mui-selected) {
+    @include m.hover {
+      background-color: rgb(
+        var(--mui-palette-text-primaryChannel) /
+          var(--mui-palette-action-hoverOpacity)
+      );
     }
   }
-  .Navigation-Indicator {
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    pointer-events: none;
-    color: var(--page-accent-color);
-    background-color: currentColor;
-    transition:
-      top var(--mui-duration-medium) var(--mui-easing-out),
-      color var(--mui-duration-short) var(--mui-easing-inOut);
-    .App_color_alternate & {
-      transition-property: top;
-    }
+}
+
+.Navigation-Indicator {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: $button-size;
+  gap: $button-gap;
+  place-items: center;
+  pointer-events: none;
+  color: var(--page-accent-color);
+  font-size: $icon-size;
+  background-color: currentColor;
+  transition:
+    clip-path var(--mui-duration-medium) var(--mui-easing-out),
+    color var(--mui-duration-short) var(--mui-easing-inOut);
+  .App_color_alternate & {
+    transition-property: clip-path;
   }
+}
+
+.Navigation-Button.Mui-selected > .MuiTouchRipple-root,
+.Navigation-IndicatorIcon {
+  color: var(--page-background-color, white);
 }
 
 .Navigation-Divider {

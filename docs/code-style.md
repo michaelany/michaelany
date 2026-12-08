@@ -29,6 +29,7 @@ Apply these conventions to new and changed code.
   by handlers and render values. Move dependencies before the hooks that use
   them, including refs that initialise state.
 - Use blank lines between groups and between adjacent functions and handlers.
+  Leave a blank line between local declarations and the component's JSX return.
 - Put common props such as `children`, `ref` and `className` near the start of
   prop interfaces and destructuring. Group related props and put callbacks and
   event handlers last.
@@ -79,7 +80,8 @@ Apply these conventions to new and changed code.
   require pixel values.
 - Use component-based block names with `.Block-Element` and
   `.Block_modifier` for elements and modifiers.
-- Give each styled child its own component class. For library elements, assign
+- Give each styled child its own component class and declare it at the top
+  level of the stylesheet. For library elements, assign
   a slot class through the public API when possible. Otherwise scope descendant
   selectors to the component and prefer documented library classes.
 - Put file-level variables after Sass imports, then functions, mixins and rules.

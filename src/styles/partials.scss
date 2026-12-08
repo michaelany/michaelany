@@ -165,20 +165,34 @@
       );
     }
   }
-  :where(.App_color_accent) &.MuiButton-outlined {
-    color: var(--page-accent-dark-color);
-    border-color: rgb(var(--page-accent-dark-channel) / 0.5);
-    @include m.hover {
-      border-color: var(--page-accent-dark-color);
-      background-color: rgb(var(--page-accent-dark-channel) / 0.04);
-    }
-  }
   @include m.xs {
     &:where(.MuiButton-root) {
       width: 100%;
       margin-right: 0;
       &:not(:last-child) {
         margin-bottom: f.spacing(2);
+      }
+    }
+  }
+}
+
+.OutlinedButton {
+  &.MuiButtonBase-root {
+    --outlined-button-channel: var(--page-accent-dark-channel, 255 255 255);
+
+    color: rgb(var(--outlined-button-channel));
+    border: 1px solid rgb(var(--outlined-button-channel) / 0.5);
+    background-color: transparent;
+    .Section_colorful & {
+      --outlined-button-channel: 255 255 255;
+    }
+    &:enabled {
+      @include m.hover {
+        border-color: currentColor;
+        background-color: rgb(
+          var(--outlined-button-channel) /
+            var(--mui-palette-action-hoverOpacity)
+        );
       }
     }
   }
