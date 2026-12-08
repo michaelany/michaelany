@@ -184,24 +184,6 @@
   }
 }
 
-.NavigationButton {
-  display: flex;
-  min-width: 0;
-  padding: 0;
-  color: var(--mui-palette-text-primary);
-  font-size: 2rem;
-  height: f.toRem(54);
-  &.active {
-    @extend .Colorful;
-    .App_color_alternate & {
-      transition-property: background-color;
-    }
-  }
-  .App_color_white &:not(.active) {
-    color: rgba(white, 0.7);
-  }
-}
-
 .Link {
   font-weight: bold;
   transition: text-decoration-color var(--mui-duration-shortest)

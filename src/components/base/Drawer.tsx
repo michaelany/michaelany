@@ -4,7 +4,6 @@ import {ArrowBackRounded as ArrowBackIcon} from '@mui/icons-material'
 
 import './Drawer.scss'
 import {Navigation} from '#components/common'
-import Settings from './Settings'
 
 interface IDrawerProps {
   open: boolean
@@ -39,19 +38,16 @@ export default function Drawer({open, onClose, onExited}: IDrawerProps) {
       onClose={handleClose}
     >
       <div className="Drawer-Content">
-        <div>
-          <div className="Drawer-Block">
-            <IconButton
-              className="Colorful"
-              aria-label="Hide"
-              onClick={handleClose}
-            >
-              <ArrowBackIcon className="ButtonIcon" />
-            </IconButton>
-          </div>
-          <Navigation onClose={handleClose} />
+        <div className="Drawer-Block">
+          <IconButton
+            className="Colorful"
+            aria-label="Hide"
+            onClick={handleClose}
+          >
+            <ArrowBackIcon className="ButtonIcon" />
+          </IconButton>
         </div>
-        <Settings />
+        <Navigation onClose={handleClose} />
       </div>
     </MuiDrawer>
   )

@@ -13,6 +13,7 @@ import {
 
 import './Navigation.scss'
 import {ROUTE} from '#utils/constants'
+import LanguageButton from './LanguageButton'
 import Tooltip from './Tooltip'
 import type {TRoute} from '#utils/types'
 
@@ -42,25 +43,27 @@ export default function Navigation({onClose}: INavigationProps) {
   )
 
   return (
-    <Tabs
-      className="Navigation"
-      component="nav"
-      orientation="vertical"
-      variant="standard"
-      value={activeLink?.to ?? false}
-      aria-label={t('title.navigation')}
-      slotProps={{indicator: {className: 'Navigation-Indicator'}}}
-    >
-      {navLinks.map(({to, tKey, Icon}) => (
-        <NavigationTab
-          key={to}
-          value={to}
-          title={t(`title.${tKey}`)}
-          Icon={Icon}
-          onClick={onClose}
-        />
-      ))}
-    </Tabs>
+    <nav className="Navigation">
+      <Tabs
+        orientation="vertical"
+        variant="standard"
+        value={activeLink?.to ?? false}
+        aria-label={t('title.navigation')}
+        slotProps={{indicator: {className: 'Navigation-Indicator'}}}
+      >
+        {navLinks.map(({to, tKey, Icon}) => (
+          <NavigationTab
+            key={to}
+            value={to}
+            title={t(`title.${tKey}`)}
+            Icon={Icon}
+            onClick={onClose}
+          />
+        ))}
+      </Tabs>
+      <hr className="Navigation-Divider" />
+      <LanguageButton />
+    </nav>
   )
 }
 
@@ -68,7 +71,7 @@ const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
   <Tooltip title={title} placement="right">
     <Tab
       {...props}
-      className="NavigationButton"
+      className="Navigation-Button"
       component={NavLink}
       nativeButton={false}
       to={props.value}

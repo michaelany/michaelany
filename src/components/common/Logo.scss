@@ -5,6 +5,11 @@
   display: flex;
   justify-content: center;
   transition: transform var(--mui-duration-standard) var(--mui-easing-out);
+  @media (height <= 44rem) {
+    .Sidebar & {
+      margin-bottom: f.spacing(4);
+    }
+  }
   @include m.hover {
     transform: scale(1.15) rotate(-10deg);
   }
