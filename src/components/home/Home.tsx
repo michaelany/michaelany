@@ -4,13 +4,14 @@ import Banner from './Banner'
 
 interface IHomeProps {
   isStacked: boolean
+  deferLaptop: boolean
 }
 
-export default function Home({isStacked}: IHomeProps) {
+export default function Home({isStacked, deferLaptop}: IHomeProps) {
   return (
     <Sections
       firstSection={<Greeting />}
-      secondSection={<Banner isStacked={isStacked} />}
+      secondSection={<Banner isStacked={isStacked} deferLaptop={deferLaptop} />}
     />
   )
 }

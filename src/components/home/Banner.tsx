@@ -7,9 +7,10 @@ import Laptop from './Laptop'
 
 interface IBannerProps {
   isStacked: boolean
+  deferLaptop: boolean
 }
 
-export default function Banner({isStacked}: IBannerProps) {
+export default function Banner({isStacked, deferLaptop}: IBannerProps) {
   const {t} = useTranslation()
 
   return (
@@ -21,7 +22,7 @@ export default function Banner({isStacked}: IBannerProps) {
         effect={isStacked ? undefined : 'plain'}
         duration={isStacked ? undefined : 'long'}
       >
-        <Laptop />
+        <Laptop deferScene={deferLaptop} />
       </Animate>
     </Section>
   )

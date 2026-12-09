@@ -211,6 +211,7 @@
 .Laptop-Control.MuiFab-root {
   z-index: auto;
   flex-shrink: 0;
+  transition-property: background-color, box-shadow, border-color, opacity;
   &[aria-pressed]::after {
     @include m.pseudo;
     inset: -1px;

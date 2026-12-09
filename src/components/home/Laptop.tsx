@@ -25,6 +25,10 @@ import LaptopSpeedControl from './LaptopSpeedControl'
 
 type TLaptopStatus = 'loading' | 'ready' | 'failed'
 
+interface ILaptopProps {
+  deferScene: boolean
+}
+
 interface IStageProps {
   t: TFunction
   status: TLaptopStatus
@@ -38,15 +42,17 @@ interface IStageProps {
   onLidToggle: () => void
 }
 
-export default function Laptop() {
+export default function Laptop({deferScene}: ILaptopProps) {
   const {t} = useTranslation()
   const [status, setStatus] = useState<TLaptopStatus>('loading')
+  const [canLoadScene, setCanLoadScene] = useState(!deferScene)
   const [isLidOpen, setIsLidOpen] = useState(true)
   const [isManualControlEnabled, setIsManualControlEnabled] = useState(false)
   const [isPlaying, setIsPlaying] = useState(true)
   const [animationSpeed, setAnimationSpeed] = useState(1)
   const [isSpeedPanelOpen, setIsSpeedPanelOpen] = useState(false)
   const {ref: containerRef, inView: isInView} = useInView({
+    skip: !canLoadScene,
     triggerOnce: true,
     rootMargin: '150px',
   })
@@ -55,6 +61,16 @@ export default function Laptop() {
   const lidHotspotRef = useRef<HTMLButtonElement>(null)
   const controlsRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<TLaptopScene | null>(null)
+
+  useEffect(() => {
+    if (!deferScene) return
+    
+    const timer = window.setTimeout(
+      () => setCanLoadScene(true),
+      DURATION.medium
+    )
+    return () => window.clearTimeout(timer)
+  }, [deferScene])
 
   useEffect(() => {
     if (!isInView) return

@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect} from 'react'
+import {lazy, Suspense, useEffect, useState} from 'react'
 import {Routes, Route, Navigate, useLocation} from 'react-router-dom'
 import cn from 'clsx'
 import {useMediaQuery} from '@mui/material'
@@ -30,10 +30,11 @@ const Contact = lazy(() => import('./contact/Contact'))
 const stackedLayoutQuery = `(width < calc(56rem + ${toRem(SIDEBAR_WIDTH)}))`
 
 export default function App() {
-  const {pathname} = useLocation()
+  const location = useLocation()
+  const [initialLocation] = useState(location)
   const isStacked = useMediaQuery(stackedLayoutQuery)
 
-  const path = getPagePath(pathname)
+  const path = getPagePath(location.pathname)
   const color = PATH_COLOR[path] ?? 'white'
   const backgroundColor = PATH_BACKGROUND_COLOR[path]
   const appClassName = cn(
@@ -54,7 +55,12 @@ export default function App() {
             <Routes>
               <Route
                 path={ROUTE.home}
-                element={<Home isStacked={isStacked} />}
+                element={
+                  <Home
+                    isStacked={isStacked}
+                    deferLaptop={location !== initialLocation}
+                  />
+                }
               />
               <Route path={ROUTE.about} element={<About />} />
               <Route path={ROUTE.skills} element={<Skills />} />
