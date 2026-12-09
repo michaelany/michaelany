@@ -18,7 +18,7 @@
 
 @mixin retinaImg($path, $file, $basePath: '/src') {
   background-image: url('#{$basePath}/#{$path}.#{$file}');
-  @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
+  @media (min-resolution: 2dppx) {
     background-image: url('#{$basePath}/#{$path}@2x.#{$file}');
   }
 }

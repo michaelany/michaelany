@@ -15,7 +15,7 @@
   }
   .Header & {
     padding: 0;
-    margin-inline: 0.5em;
+    margin-inline: 0.5em f.spacing(2);
     margin-bottom: 0;
     @include m.hover {
       transform: scale(1.15) rotate(10deg);

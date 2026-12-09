@@ -2,6 +2,18 @@ $button-size: 3.5rem;
 $button-gap: f.spacing(0.5);
 $icon-size: 2rem;
 
+@property --navigation-head {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --navigation-tail {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 .Navigation {
   --navigation-border-color: color-mix(
     in srgb,
@@ -15,6 +27,12 @@ $icon-size: 2rem;
   padding: f.spacing(0.5);
   border: 2px solid var(--navigation-border-color);
   border-radius: $button-size;
+  .Drawer-Paper & {
+    pointer-events: auto;
+    background-color: var(--page-background-color, white);
+    transition: background-color var(--mui-duration-standard)
+      var(--mui-easing-inOut);
+  }
 }
 
 .Navigation-Button {
@@ -33,6 +51,9 @@ $icon-size: 2rem;
   & + .Navigation-Button {
     margin-top: $button-gap;
   }
+  .App_color_alternate &.Colorful {
+    transition-property: background-color;
+  }
   .App_color_white & {
     color: rgba(white, v.$dark-alfa);
   }
@@ -50,6 +71,11 @@ $icon-size: 2rem;
 }
 
 .Navigation-Indicator {
+  --navigation-head: var(--navigation-target);
+  --navigation-tail: var(--navigation-target);
+  --navigation-start: min(var(--navigation-head), var(--navigation-tail));
+  --navigation-end: max(var(--navigation-head), var(--navigation-tail));
+
   position: absolute;
   inset: 0;
   display: grid;
@@ -60,11 +86,16 @@ $icon-size: 2rem;
   color: var(--page-accent-color);
   font-size: $icon-size;
   background-color: currentColor;
+  clip-path: inset(
+    var(--navigation-start) 0
+      calc(100% - var(--navigation-end) - #{$button-size}) round $button-size
+  );
   transition:
-    clip-path var(--mui-duration-medium) var(--mui-easing-out),
+    --navigation-head var(--mui-duration-standard) var(--mui-easing-out),
+    --navigation-tail var(--mui-duration-medium) var(--mui-easing-out),
     color var(--mui-duration-short) var(--mui-easing-inOut);
   .App_color_alternate & {
-    transition-property: clip-path;
+    transition-property: --navigation-head, --navigation-tail;
   }
 }
 

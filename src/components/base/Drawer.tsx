@@ -1,6 +1,5 @@
 import {useEffect, useRef} from 'react'
-import {Drawer as MuiDrawer, IconButton} from '@mui/material'
-import {ArrowBackRounded as ArrowBackIcon} from '@mui/icons-material'
+import {Drawer as MuiDrawer} from '@mui/material'
 
 import './Drawer.scss'
 import {Navigation} from '#components/common'
@@ -34,21 +33,13 @@ export default function Drawer({open, onClose, onExited}: IDrawerProps) {
       disableAutoFocus
       disableRestoreFocus
       open={open}
-      slotProps={{paper: {ref: paperRef}, transition: {onExited}}}
+      slotProps={{
+        paper: {ref: paperRef, className: 'Drawer-Paper'},
+        transition: {onExited},
+      }}
       onClose={handleClose}
     >
-      <div className="Drawer-Content">
-        <div className="Drawer-Block">
-          <IconButton
-            className="Colorful"
-            aria-label="Hide"
-            onClick={handleClose}
-          >
-            <ArrowBackIcon className="ButtonIcon" />
-          </IconButton>
-        </div>
-        <Navigation onClose={handleClose} />
-      </div>
+      <Navigation onClose={handleClose} />
     </MuiDrawer>
   )
 }

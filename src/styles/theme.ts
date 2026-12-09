@@ -429,7 +429,7 @@ const THEME: ThemeOptions = {
       },
     },
     MuiDrawer: {
-      defaultProps: {keepMounted: true, disablePortal: true, elevation: 0},
+      defaultProps: {disablePortal: true, elevation: 0},
       styleOverrides: {
         paper: {
           overflow: 'visible',

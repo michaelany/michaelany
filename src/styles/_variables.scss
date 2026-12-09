@@ -4,8 +4,14 @@ $accent-colors: 'neutral', 'blue', 'green', 'grass', 'yellow', 'red', 'violet';
 
 $dark-alfa: 0.7;
 $backdrop-opacity: 0.33;
-$header_height: f.toRem(62);
+$header_padding: f.spacing(0.5);
 $header_border-width: 2px;
+$header_height: calc(
+  3.5rem + 2 * #{$header_padding} + 2 * #{$header_border-width}
+);
+$header_inset: f.spacing(1);
+$header_inline-inset: f.spacing(1.5);
+$header_offset: calc(#{$header_inset} + #{$header_height});
 
 $breakpoint_xs: f.toRem(399);
 $breakpoint_sm: f.toRem(599);

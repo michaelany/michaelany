@@ -10,7 +10,7 @@
   }
   .App_stacked & {
     position: relative;
-    height: calc(100vh - #{v.$header_height});
+    height: calc(100vh - #{v.$header_offset});
     animation: none;
   }
 }

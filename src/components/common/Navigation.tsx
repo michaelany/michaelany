@@ -1,7 +1,8 @@
 import {useTranslation} from 'react-i18next'
 import {matchPath, NavLink, useLocation} from 'react-router-dom'
-import {SvgIcon, Tab, Tabs} from '@mui/material'
+import {Button, SvgIcon, Tab, Tabs} from '@mui/material'
 import {
+  ArrowBackRounded as ArrowBackIcon,
   HomeRounded as HomeIcon,
   PersonRounded as PersonIcon,
   BuildRounded as BuildIcon,
@@ -10,7 +11,7 @@ import {
   SmartDisplayRounded as SmartDisplayIcon,
   MailRounded as MailIcon,
 } from '@mui/icons-material'
-import type {ComponentProps} from 'react'
+import type {ComponentProps, CSSProperties} from 'react'
 
 import './Navigation.scss'
 import {ROUTE} from '#utils/constants'
@@ -45,6 +46,19 @@ export default function Navigation({onClose}: INavigationProps) {
 
   return (
     <nav className="Navigation">
+      {onClose && (
+        <>
+          <Button
+            className="Navigation-Button Colorful"
+            fullWidth
+            aria-label="Hide"
+            onClick={onClose}
+          >
+            <ArrowBackIcon fontSize="inherit" />
+          </Button>
+          <hr className="Navigation-Divider" />
+        </>
+      )}
       <Tabs
         orientation="vertical"
         variant="standard"
@@ -89,13 +103,11 @@ const NavigationIndicator = ({style}: ComponentProps<'span'>) => {
     return null
   }
 
-  const radius = height / 2
-
   return (
     <span
       className="Navigation-Indicator"
       aria-hidden="true"
-      style={{clipPath: `circle(${radius}px at 50% ${top + radius}px)`}}
+      style={{'--navigation-target': `${top}px`} as CSSProperties}
     >
       {navLinks.map(({to, Icon}) => (
         <Icon
