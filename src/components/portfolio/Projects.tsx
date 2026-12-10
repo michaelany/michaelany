@@ -1,23 +1,19 @@
-import {useState} from 'react'
-import {useLocation} from 'react-router-dom'
+import {useEffect} from 'react'
+import {useLocation, useNavigate} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {useMediaQuery} from '@mui/material'
 
 import {QUERY_BREAKPOINT, PROJECT_FILTERS} from '#utils/constants'
 import {FilterTabs} from '#components/common'
+import {useStore} from '#components/base/StoreProvider'
 import PROJECTS from '#data/projects'
 import ProjectLink from './ProjectLink'
 import type {TProjectFilter, IWidth} from '#utils/types'
 
 export default function Projects() {
-  const {hash} = useLocation()
-  const [filter, setFilter] = useState(() => {
-    const hashFilter = PROJECT_FILTERS.find(option => option === hash.slice(1))
-    if (hashFilter) return hashFilter
-
-    const saved = localStorage.getItem(storageProp)
-    return PROJECT_FILTERS.find(option => option === saved) ?? 'all'
-  })
+  const {pathname, search, hash} = useLocation()
+  const navigate = useNavigate()
+  const [savedFilter, setFilter] = useStore().projectFilter
   const {t} = useTranslation()
   const width: IWidth = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
@@ -25,9 +21,16 @@ export default function Projects() {
     sm: useMediaQuery(QUERY_BREAKPOINT.sm),
   }
 
+  const hashFilter = PROJECT_FILTERS.find(option => option === hash.slice(1))
+  const filter = hashFilter ?? savedFilter
+
+  useEffect(() => {
+    if (hashFilter) setFilter(hashFilter)
+  }, [hashFilter, setFilter])
+
   const handleChange = (value: TProjectFilter) => {
-    localStorage.setItem(storageProp, value)
     setFilter(value)
+    if (hashFilter) navigate({pathname, search}, {replace: true})
   }
 
   const filteredProjects =
@@ -58,5 +61,3 @@ export default function Projects() {
     </>
   )
 }
-
-const storageProp = 'filter'

@@ -1,4 +1,3 @@
-import {useState, useEffect} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink} from '@mui/material'
@@ -10,6 +9,7 @@ import {
 } from '@mui/icons-material'
 
 import './Work.scss'
+import {useStore} from '#components/base/StoreProvider'
 import {Animate, Section, ExpandAction} from '#components/common'
 import {
   FIRST_WEBSITE_AGE,
@@ -28,20 +28,13 @@ import type {IJob, TCompanyName} from '#utils/types'
 
 export default function Work() {
   const {t} = useTranslation()
-  const [expanded, setExpanded] = useState<TCompanyName[]>(() => {
-    const storedExpanded = localStorage.getItem('expanded')
-    return storedExpanded ? JSON.parse(storedExpanded) : [jobs[0].name]
-  })
-
-  useEffect(() => {
-    localStorage.setItem('expanded', JSON.stringify(expanded))
-  }, [expanded])
+  const [expanded = [jobs[0].name], setExpanded] = useStore().expandedCompanies
 
   const handleExpand = (companyName: TCompanyName) =>
-    setExpanded(state =>
-      state.includes(companyName)
-        ? state.filter(name => name !== companyName)
-        : [...state, companyName]
+    setExpanded(
+      expanded.includes(companyName)
+        ? expanded.filter(name => name !== companyName)
+        : [...expanded, companyName]
     )
 
   const isAllExpanded = jobs.every(job => expanded.includes(job.name))

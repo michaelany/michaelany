@@ -30,8 +30,16 @@ the import aliases in `tsconfig.json`.
   SCSS for custom elements and layouts.
 - Render repeated UI from data with `map`. Use local state and explicit
   props until a feature needs shared state.
-- Use the same WebP poster while the home page 3D laptop loads and when the
-  scene is unavailable.
+- Keep project filters, video sorting, expanded sections and the timeline step
+  in `StoreProvider` so they survive route changes until the tab reloads.
+  A portfolio link with a valid filter hash takes precedence over the stored
+  filter. Keep form drafts and the 3D model's controls local to their pages.
+- The sidebar and mobile drawer share the vertical `Navigation` tabs.
+  Project filters and video sorting use the horizontal `FilterTabs` component.
+  Both use MUI Tabs with their own animated indicator.
+- Defer laptop scene setup when navigating back to Home so the navigation
+  animation can finish. Use the same WebP poster while the laptop loads and
+  when the scene is unavailable.
 
 ## Styles
 

@@ -1,4 +1,4 @@
-import {useState, useRef} from 'react'
+import {useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink, type ButtonBaseActions} from '@mui/material'
 import {
@@ -25,15 +25,16 @@ import {
 } from '@mui/icons-material'
 
 import {Sections, Info} from '#components/common'
+import {useStore} from '#components/base/StoreProvider'
 import {scrollToView} from '#utils/helpers'
 import {BLANK_LINK_PROPS, PROJECT_FILTERS, ROUTE} from '#utils/constants'
 import {CONTACT_LINK, FEATURE} from '#data/common'
 import {TECHNOLOGY_TITLE, TECHNOLOGY_GROUPS} from '#data/technologies'
 import Technologies from './Technologies'
-import type {IFeature, ITechnologyGroup, TKey} from '#utils/types'
+import type {IFeature, ITechnologyGroup} from '#utils/types'
 
 export default function Skills() {
-  const [expanded, setExpanded] = useState<TKey[]>(initialExpanded)
+  const [expanded, setExpanded] = useStore().expandedSkills
   const sectionRef = useRef<HTMLElement | null>(null)
   const firstTechnologyActionRef = useRef<ButtonBaseActions | null>(null)
   const featuresRef = useRef<IFeature[]>([
@@ -259,10 +260,4 @@ const textValues = [
   TECHNOLOGY_TITLE.claudecode,
   CONTACT_LINK.youTube.title,
   TECHNOLOGY_TITLE.finalcut,
-]
-
-const initialExpanded = [
-  TECHNOLOGY_GROUPS[0].tKey,
-  TECHNOLOGY_GROUPS[3].tKey,
-  TECHNOLOGY_GROUPS.at(-1)!.tKey,
 ]

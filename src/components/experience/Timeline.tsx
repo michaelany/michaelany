@@ -1,4 +1,4 @@
-import {useRef, useState} from 'react'
+import {useRef} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {
   useMediaQuery,
@@ -17,6 +17,7 @@ import {
 } from '@mui/icons-material'
 
 import './Timeline.scss'
+import {useStore} from '#components/base/StoreProvider'
 import {Animate, Section} from '#components/common'
 import {getPeriodDateTime, scrollToView, tPeriodPart} from '#utils/helpers'
 import {CAREER_START_PARTS, QUERY_BREAKPOINT, ROUTE} from '#utils/constants'
@@ -32,7 +33,7 @@ export default function Timeline() {
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
   const sectionRef = useRef<HTMLElement | null>(null)
-  const [step, changeStep] = useState<number>(steps.length - 1)
+  const [step = steps.length - 1, changeStep] = useStore().timelineStep
 
   const handleNext = () => changeStep(step + 1)
 

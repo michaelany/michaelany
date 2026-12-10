@@ -114,7 +114,7 @@ Do you need my **help**? Have a **suggestion** for me? Send a mail to michaelany
 - 🎞 &nbsp;Uses my own scroll animation component `Animate` for the `CSS` animations
 - 🇺🇸 &nbsp;Supports English & Russian languages, used `react-i18next`
 - 📨 &nbsp;Uses `EmailJS` & `reCAPTCHA` to send contact form emails
-- 🗄 &nbsp;Some UI data stores in the `localStorage`
+- 🗄 &nbsp;Filters, video sorting and expanded sections keep their state across pages until you reload the tab
 - 🧹 &nbsp;Clean & unified code style, also use `prettier` & `eslint`
 - 🌄 &nbsp;All images optimized & ready for retina
 - 🔨 &nbsp;Base tools used: `Visual Studio Code`, `Chrome DevTools`, `Sketch`, `ImageOptim`, `macOS Sequoia`

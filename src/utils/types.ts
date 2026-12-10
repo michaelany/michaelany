@@ -37,6 +37,8 @@ export type TProjectType = 'app' | 'site' | 'landing' | 'admin'
 
 export type TProjectFilter = 'all' | TProjectType
 
+export type TVideoSort = 'new' | 'old'
+
 export type TKey = string | TKeyObject
 
 export interface TKeyObject {

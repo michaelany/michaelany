@@ -11,6 +11,7 @@ import {CssBaseline} from '@mui/material'
 import '#styles/index.scss'
 import '#utils/i18n'
 import App from '#components/App'
+import StoreProvider from '#components/base/StoreProvider'
 import ScrollToTop from '#components/base/ScrollToTop'
 import {logConsoleWelcomeMessage} from '#utils/base'
 import {ROOT} from '#utils/constants'
@@ -24,7 +25,9 @@ createRoot(ROOT).render(
       <Router>
         <CssBaseline />
         <ScrollToTop />
-        <App />
+        <StoreProvider>
+          <App />
+        </StoreProvider>
       </Router>
     </ThemeProvider>
   </StyledEngineProvider>

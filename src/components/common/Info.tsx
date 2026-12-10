@@ -1,7 +1,8 @@
-import {useState, memo} from 'react'
+import {memo} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 
 import {Section} from '#components/common'
+import {useStore} from '#components/base/StoreProvider'
 import {scrollToView} from '#utils/helpers'
 import {ROOT} from '#utils/constants'
 import Features from './Features'
@@ -9,7 +10,7 @@ import ExpandAction from './ExpandAction'
 import type {IFeature} from '#utils/types'
 
 interface IInfoProps {
-  type: string
+  type: 'about' | 'skills'
   features: IFeature[]
   transComponents: any[]
   textValues?: (string | number)[]
@@ -18,17 +19,11 @@ interface IInfoProps {
 const Info = memo(
   ({type, textValues, transComponents, features}: IInfoProps) => {
     const {t} = useTranslation()
-    const storageProp = `${type}Extra`
-    const [open, toggleOpen] = useState<boolean>(() => {
-      const storedOpen = localStorage.getItem(storageProp)
-      return storedOpen ? JSON.parse(storedOpen) : false
-    })
+    const [isExpanded, setExpanded] = useStore().expandedDetails[type]
 
     const handleToggle = () => {
-      const value = !open
-      localStorage.setItem(storageProp, JSON.stringify(value))
-      toggleOpen(value)
-      if (open) return
+      setExpanded(!isExpanded)
+      if (isExpanded) return
       scrollToView(ROOT)
     }
 
@@ -43,8 +38,8 @@ const Info = memo(
           />
           .
         </p>
-        <Features t={t} type={type} extra={open} items={features} />
-        <ExpandAction animated expanded={open} onToggle={handleToggle} />
+        <Features t={t} type={type} extra={isExpanded} items={features} />
+        <ExpandAction animated expanded={isExpanded} onToggle={handleToggle} />
       </Section>
     )
   }
