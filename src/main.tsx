@@ -18,8 +18,6 @@ import THEME from '#styles/theme'
 
 const theme: Theme = createTheme(THEME as object)
 
-logConsoleWelcomeMessage()
-
 createRoot(ROOT).render(
   <StyledEngineProvider injectFirst>
     <ThemeProvider theme={theme}>
@@ -31,3 +29,5 @@ createRoot(ROOT).render(
     </ThemeProvider>
   </StyledEngineProvider>
 )
+
+logConsoleWelcomeMessage()

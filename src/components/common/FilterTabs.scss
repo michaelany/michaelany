@@ -1,0 +1,106 @@
+@property --tabs-head {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tabs-tail {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tabs-width {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.FilterTabs {
+  @include m.animation(fadeIn);
+  --tabs-gap: #{f.spacing(0.25)};
+  --tabs-inset: calc(1px + var(--tabs-gap));
+  --tabs-gutter: var(--section-padding-inline, 0px);
+  --tabs-content-offset: calc(var(--tabs-gutter) + var(--tabs-inset));
+  --tabs-radius: 3rem;
+  --tabs-selected-color: var(
+    --page-background-color,
+    var(--mui-palette-text-primary)
+  );
+
+  margin-inline: calc(-1 * var(--tabs-gutter));
+  margin-bottom: f.spacing(3);
+  .MuiTabs-scroller {
+    isolation: isolate;
+    padding-inline: var(--tabs-gutter);
+    scroll-padding-inline: var(--tabs-content-offset);
+  }
+  .MuiTabs-list {
+    width: max-content;
+    gap: var(--tabs-gap);
+    padding: var(--tabs-gap);
+    border: 1px solid rgba(white, 0.5);
+    border-radius: var(--tabs-radius);
+  }
+  .MuiTab-root {
+    color: rgba(white, v.$dark-alfa);
+    border-radius: var(--tabs-radius);
+    transition: background-color var(--mui-duration-short)
+      var(--mui-easing-inOut);
+    &:enabled {
+      opacity: 1;
+    }
+    &:not(.Mui-selected) {
+      @include m.hover {
+        background-color: rgb(
+          var(--mui-palette-text-primaryChannel) /
+            var(--mui-palette-action-hoverOpacity)
+        );
+      }
+    }
+    > .MuiTouchRipple-root {
+      z-index: 1;
+    }
+    &.Mui-selected > .MuiTouchRipple-root {
+      color: var(--tabs-selected-color);
+    }
+  }
+}
+
+.FilterTabs-Label {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 2.5rem;
+  max-width: min(22.5rem, 80vw);
+  min-height: 2.5rem;
+  padding: f.spacing(0.5) f.spacing(1.5);
+  font-size: var(--mui-fontSize-small);
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+}
+
+.FilterTabs-Indicator {
+  --tabs-head: var(--tabs-target);
+  --tabs-tail: var(--tabs-target);
+  --tabs-start: min(var(--tabs-head), var(--tabs-tail));
+  --tabs-end: calc(max(var(--tabs-head), var(--tabs-tail)) + var(--tabs-width));
+
+  position: absolute;
+  inset: var(--tabs-inset) auto var(--tabs-inset) 0;
+  display: flex;
+  gap: var(--tabs-gap);
+  width: max-content;
+  padding-inline-start: var(--tabs-content-offset);
+  pointer-events: none;
+  color: var(--tabs-selected-color);
+  background-color: white;
+  clip-path: inset(
+    0 calc(100% - var(--tabs-end)) 0 var(--tabs-start) round var(--tabs-radius)
+  );
+  transition:
+    --tabs-head var(--mui-duration-standard) var(--mui-easing-out),
+    --tabs-tail var(--mui-duration-medium) var(--mui-easing-out),
+    --tabs-width var(--mui-duration-medium) var(--mui-easing-out);
+}

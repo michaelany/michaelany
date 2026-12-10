@@ -1,8 +1,9 @@
-import {useState, type ChangeEvent} from 'react'
+import {useState} from 'react'
 import {useTranslation} from 'react-i18next'
-import {useMediaQuery, Tabs, Tab} from '@mui/material'
+import {useMediaQuery} from '@mui/material'
 
 import VIDEOS from '#data/videos'
+import {FilterTabs} from '#components/common'
 import {QUERY_BREAKPOINT} from '#utils/constants'
 import VideoLink from './VideoLink'
 import type {IWidth, TLng, IVideo} from '#utils/types'
@@ -11,8 +12,8 @@ type TSort = 'new' | 'old'
 
 export default function Videos() {
   const {t, i18n} = useTranslation()
-  const [sort, setSort] = useState<TSort>(
-    (localStorage.getItem(storageProp) as TSort) ?? 'new'
+  const [sort, setSort] = useState<TSort>(() =>
+    localStorage.getItem(storageProp) === 'old' ? 'old' : 'new'
   )
   const width: IWidth = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
@@ -20,20 +21,24 @@ export default function Videos() {
     sm: useMediaQuery(QUERY_BREAKPOINT.sm),
   }
 
-  const handleChange = (_: ChangeEvent<object>, value: TSort) => {
+  const handleChange = (value: TSort) => {
     localStorage.setItem(storageProp, value)
     setSort(value)
   }
 
+  const sortedVideos = getSortedVideos(VIDEOS, sort)
+
   return (
     <>
-      <Tabs className="Tabs" value={sort} onChange={handleChange}>
-        {sorts.map(type => (
-          <Tab key={type} value={type} label={t(`blog.sort.${type}`)} />
-        ))}
-      </Tabs>
+      <FilterTabs
+        ariaLabel={t('blog.sortLabel')}
+        values={sorts}
+        value={sort}
+        getLabel={option => t(`blog.sort.${option}`)}
+        onChange={handleChange}
+      />
       <ul className="Cards">
-        {getSortedVideos(VIDEOS, sort).map((video, index) => (
+        {sortedVideos.map((video, index) => (
           <VideoLink
             key={`${video.name}-${sort}`}
             t={t}

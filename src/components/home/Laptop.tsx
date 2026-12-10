@@ -64,7 +64,7 @@ export default function Laptop({deferScene}: ILaptopProps) {
 
   useEffect(() => {
     if (!deferScene) return
-    
+
     const timer = window.setTimeout(
       () => setCanLoadScene(true),
       DURATION.medium

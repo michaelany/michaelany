@@ -1,25 +1,23 @@
-import {useState, type ChangeEvent} from 'react'
+import {useState} from 'react'
 import {useLocation} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
-import {useMediaQuery, Tabs, Tab} from '@mui/material'
+import {useMediaQuery} from '@mui/material'
 
 import {QUERY_BREAKPOINT, PROJECT_FILTERS} from '#utils/constants'
+import {FilterTabs} from '#components/common'
 import PROJECTS from '#data/projects'
 import ProjectLink from './ProjectLink'
-import type {IProject, TProjectType, TProjectFilter, IWidth} from '#utils/types'
+import type {TProjectFilter, IWidth} from '#utils/types'
 
 export default function Projects() {
-  const location = useLocation()
-  const hashValue = location.hash ? location.hash.slice(1) : null
-  const hashFilter =
-    hashValue && PROJECT_FILTERS.includes(hashValue as TProjectFilter)
-      ? (hashValue as TProjectFilter)
-      : null
-  const [filter, setFilter] = useState<TProjectFilter>(
-    hashFilter
-      ? hashFilter
-      : ((localStorage.getItem(storageProp) as TProjectFilter) ?? 'all')
-  )
+  const {hash} = useLocation()
+  const [filter, setFilter] = useState(() => {
+    const hashFilter = PROJECT_FILTERS.find(option => option === hash.slice(1))
+    if (hashFilter) return hashFilter
+
+    const saved = localStorage.getItem(storageProp)
+    return PROJECT_FILTERS.find(option => option === saved) ?? 'all'
+  })
   const {t} = useTranslation()
   const width: IWidth = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
@@ -27,29 +25,25 @@ export default function Projects() {
     sm: useMediaQuery(QUERY_BREAKPOINT.sm),
   }
 
-  const handleChange = (_: ChangeEvent<object>, value: TProjectFilter) => {
+  const handleChange = (value: TProjectFilter) => {
     localStorage.setItem(storageProp, value)
     setFilter(value)
   }
 
-  const filteredProjects: IProject[] =
+  const filteredProjects =
     filter === 'all'
       ? PROJECTS
-      : PROJECTS.filter((project: IProject): boolean =>
-          project.types.includes(filter as TProjectType)
-        )
+      : PROJECTS.filter(project => project.types.includes(filter))
 
   return (
     <>
-      <Tabs className="Tabs" value={filter} onChange={handleChange}>
-        {PROJECT_FILTERS.map(filter => (
-          <Tab
-            key={filter}
-            value={filter}
-            label={t(`portfolio.filter.${filter}`)}
-          />
-        ))}
-      </Tabs>
+      <FilterTabs
+        ariaLabel={t('portfolio.filterLabel')}
+        values={PROJECT_FILTERS}
+        value={filter}
+        getLabel={option => t(`portfolio.filter.${option}`)}
+        onChange={handleChange}
+      />
       <ul className="Cards">
         {filteredProjects.map((project, index) => (
           <ProjectLink

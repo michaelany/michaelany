@@ -43,7 +43,6 @@ const fontSizes = {
 }
 
 const borderRadius = toRem(BORDER_RADIUS)
-const borderRadiusQuarter = toRem(BORDER_RADIUS / 4)
 
 const charcoalAlpha = alpha(COLOR.charcoal, 0.12)
 
@@ -504,32 +503,17 @@ const THEME: ThemeOptions = {
       },
       styleOverrides: {
         root: {
-          minHeight: toRem(48),
-        },
-        indicator: {
-          backgroundColor: COLOR.white,
-          height: toRem(4),
-          borderRadius: borderRadiusQuarter,
-          transition: `all ${DURATION.medium}ms ${EASING.out}`,
+          minHeight: 0,
         },
       },
     },
     MuiTab: {
       styleOverrides: {
         root: {
-          minWidth: toRem(90),
+          minWidth: 0,
           maxWidth: 'min(22.5rem, 80vw)',
-          minHeight: toRem(48),
-          padding: '0.75rem 1rem',
-          fontSize: toRem(FONT_SIZE.base),
-          color: COLOR.white,
-          borderTopLeftRadius: borderRadius,
-          borderTopRightRadius: borderRadius,
-          borderBottomLeftRadius: borderRadiusQuarter,
-          borderBottomRightRadius: borderRadiusQuarter,
-          [`@media (width <= ${toRem(BREAKPOINT.sm)})`]: {
-            fontSize: 'var(--mui-fontSize-small)',
-          },
+          minHeight: 0,
+          padding: 0,
         },
       },
     },

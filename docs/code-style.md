@@ -9,7 +9,11 @@ Apply these conventions to new and changed code.
 - Keep hooks unconditional. Return early for whole-component branches. When
   only the content changes, share markup and transitions. Group elements
   under the same condition, use ternaries for short alternatives and `&&` for
-  optional content. Extract complex or repeated expressions.
+  optional content.
+- Keep JSX focused on the rendered structure. Define named event handlers and
+  prepare derived lists or multi-line style objects before the return. Keep
+  short prop expressions and straightforward list rendering inline when they
+  are easy to read at the call site.
 - Preserve semantic HTML, using MUI's `component` prop where appropriate.
   Keep keyboard navigation, focus states and responsive behaviour intact.
 - Pass `t: TFunction` to presentational children when the parent already

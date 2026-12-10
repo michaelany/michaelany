@@ -352,11 +352,6 @@
   font-size: 2rem;
 }
 
-.Tabs {
-  @include m.animation(fadeIn);
-  margin-bottom: f.spacing(3);
-}
-
 .Lowercase {
   text-transform: lowercase;
 }
