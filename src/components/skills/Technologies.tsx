@@ -5,6 +5,7 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
+  Stack,
   type ButtonBaseActions,
 } from '@mui/material'
 import {ExpandMoreRounded as ExpandMoreIcon} from '@mui/icons-material'
@@ -65,21 +66,22 @@ export default function Technologies({
           duration={md ? undefined : 'long'}
         >
           <ul className="Technologies-Groups">
-            {TECHNOLOGY_GROUPS.map((group, index) => (
+            {TECHNOLOGY_GROUPS.map(({tKey, Icon, technologies}, index) => (
               <Accordion
-                key={group.tKey as string}
+                key={tKey as string}
                 component="li"
-                expanded={expanded.includes(group.tKey)}
-                onChange={handleExpand(group.tKey)}
+                expanded={expanded.includes(tKey)}
+                onChange={handleExpand(tKey)}
               >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                  <h3 className="Technologies-Title">
-                    {t(`skills.technologyGroup.${group.tKey}`)}
-                  </h3>
+                  <Stack className="Technologies-Title" component="h3">
+                    <Icon className="DarkAccentColor" fontSize="small" />
+                    {t(`skills.technologyGroup.${tKey}`)}
+                  </Stack>
                 </AccordionSummary>
                 <AccordionDetails>
                   <TechnologyList
-                    technologies={group.technologies}
+                    technologies={technologies}
                     firstTechnologyActionRef={
                       index === 0 ? firstTechnologyActionRef : undefined
                     }

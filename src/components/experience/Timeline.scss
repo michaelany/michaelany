@@ -5,6 +5,7 @@ $timeline-padding-inline: min(f.spacing(3), 12%);
 }
 
 .Timeline-Title {
+  flex-wrap: nowrap;
   font-size: var(--mui-fontSize-large);
   padding-top: f.spacing(2.5);
   padding-inline: $timeline-padding-inline;

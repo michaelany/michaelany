@@ -24,9 +24,4 @@ export default function StoreProvider({children}: {children: ReactNode}) {
   return <StoreContext value={state}>{children}</StoreContext>
 }
 
-export const useStore = () => {
-  const state = useContext(StoreContext)
-  if (!state) throw new Error('useStore requires StoreProvider')
-
-  return state
-}
+export const useStore = () => useContext(StoreContext)!

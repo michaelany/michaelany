@@ -1,3 +1,17 @@
+import {
+  DataObjectRounded as DataObjectIcon,
+  CodeRounded as CodeIcon,
+  PaletteRounded as PaletteIcon,
+  SmartToyRounded as SmartToyIcon,
+  ConstructionRounded as ConstructionIcon,
+  TerminalRounded as TerminalIcon,
+  HubRounded as HubIcon,
+  CloudUploadRounded as CloudUploadIcon,
+  CategoryRounded as CategoryIcon,
+  AppsRounded as AppsIcon,
+  DevicesRounded as DevicesIcon,
+} from '@mui/icons-material'
+
 import {publicImg} from '#utils/helpers'
 import type {ITechnologyGroup, ITechnology} from '#utils/types'
 
@@ -155,6 +169,7 @@ const commonTechnologyImages = {
 export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   {
     tKey: 'logic',
+    Icon: DataObjectIcon,
     technologies: [
       {
         name: 'js',
@@ -307,6 +322,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'markup',
+    Icon: CodeIcon,
     technologies: [
       {
         name: 'html',
@@ -376,6 +392,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'styles',
+    Icon: PaletteIcon,
     technologies: [
       {
         name: 'css',
@@ -561,6 +578,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'ai',
+    Icon: SmartToyIcon,
     technologies: [
       {
         name: 'claude',
@@ -646,6 +664,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'utils',
+    Icon: ConstructionIcon,
     technologies: [
       {
         name: 'git',
@@ -791,6 +810,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'build',
+    Icon: TerminalIcon,
     technologies: [
       {
         name: 'npm',
@@ -876,6 +896,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'services',
+    Icon: HubIcon,
     technologies: [
       {
         name: 'strapi',
@@ -991,6 +1012,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'deploy',
+    Icon: CloudUploadIcon,
     technologies: [
       {
         name: 'github',
@@ -1066,6 +1088,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'misc',
+    Icon: CategoryIcon,
     technologies: [
       {
         name: 'node',
@@ -1175,6 +1198,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'software',
+    Icon: AppsIcon,
     technologies: [
       {
         name: 'vscode',
@@ -1360,6 +1384,7 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
   },
   {
     tKey: 'hardware',
+    Icon: DevicesIcon,
     technologies: [
       {
         name: 'mac',

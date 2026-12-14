@@ -11,6 +11,7 @@ import {
   Stack,
 } from '@mui/material'
 import {
+  WorkHistoryRounded as WorkHistoryIcon,
   ArrowForwardRounded as ArrowForwardIcon,
   ArrowBackRounded as ArrowBackIcon,
   RefreshRounded as RefreshIcon,
@@ -57,7 +58,10 @@ export default function Timeline() {
         duration={md ? undefined : 'long'}
       >
         <Paper className="Timeline">
-          <h2 className="Timeline-Title">{t('experience.subtitle')}</h2>
+          <Stack className="Timeline-Title" component="h2">
+            <WorkHistoryIcon className="DarkAccentColor" fontSize="small" />
+            {t('experience.subtitle')}
+          </Stack>
           <Stepper
             className="Timeline-Stepper"
             activeStep={step}

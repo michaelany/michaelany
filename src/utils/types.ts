@@ -71,6 +71,7 @@ export interface ITechnology {
 
 export interface ITechnologyGroup {
   tKey: TKey
+  Icon: TSvgIcon
   technologies: ITechnology[]
 }
 

@@ -37,6 +37,10 @@
   }
 }
 
+.DarkAccentColor {
+  color: var(--page-accent-dark-color);
+}
+
 .Title {
   @include m.animation(fadeIn);
   font-size: 4.5rem;
