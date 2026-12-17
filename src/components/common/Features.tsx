@@ -27,7 +27,7 @@ const Features = memo(({t, type, extra, items}: IFeaturesProps) => {
   const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
 
   return (
-    <Grid container component="ul" spacing={xs ? 4 : 6}>
+    <Grid component="ul" container spacing={xs ? 4 : 6}>
       {items.map(({Icon, ...item}, index) => (
         <Grid
           key={index}
@@ -39,7 +39,7 @@ const Features = memo(({t, type, extra, items}: IFeaturesProps) => {
             effect={xs ? undefined : 'random'}
             delay={xs ? undefined : getListDelay(index % 2)}
           >
-            <Icon className="Features-Icon Colorful Colorful_dark" />
+            <Icon className="Features-Icon Colorful Colorful_muted" />
             <p className="Features-Label">
               {t(
                 `${type}.feature.${item.tKey}.label`,

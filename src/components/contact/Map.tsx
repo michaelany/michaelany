@@ -1,17 +1,24 @@
 import {useNavigate} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {GoogleMap, LoadScript, Marker} from '@react-google-maps/api'
+import {useColorScheme} from '@mui/material/styles'
 
 import './Map.scss'
-import markerIcon from '#assets/images/marker.svg'
+import markerIconUrl from '#assets/images/marker.svg'
 import {ROUTE} from '#utils/constants'
-import MAP_STYLES from '#styles/map'
+import MAP_STYLES, {DARK_MAP_STYLES} from '#styles/map'
 
 export default function Map() {
   const {t, i18n} = useTranslation()
   const navigate = useNavigate()
+  const {colorScheme} = useColorScheme()
 
   const handleMarkerClick = () => navigate(ROUTE.about)
+
+  const mapOptions = {
+    disableDefaultUI: true,
+    styles: colorScheme === 'dark' ? DARK_MAP_STYLES : MAP_STYLES,
+  }
 
   return (
     <div className="Map">
@@ -20,18 +27,13 @@ export default function Map() {
           mapContainerStyle={containerStyle}
           center={initialCenter}
           zoom={11}
-          options={{
-            disableDefaultUI: true,
-            styles: MAP_STYLES,
-          }}
+          options={mapOptions}
         >
           <Marker
             key={i18n.language}
             position={initialCenter}
             title={`${t('contact.marker')} 🏠`}
-            icon={{
-              url: markerIcon,
-            }}
+            icon={markerIcon}
             onClick={handleMarkerClick}
           />
         </GoogleMap>
@@ -49,3 +51,5 @@ const initialCenter = {
   lat: -36.792836,
   lng: 174.6605093,
 }
+
+const markerIcon = {url: markerIconUrl}

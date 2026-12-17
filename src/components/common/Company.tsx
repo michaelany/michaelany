@@ -22,13 +22,13 @@ export default function Company({
     <Tooltip title={title}>
       <ButtonBase
         {...BLANK_LINK_PROPS}
-        focusRipple
         component="a"
         className={cn(
           'Company',
           animated && 'Company_animated',
-          `ColorInteract ColorInteract_color_${color}`
+          `ColorInteract ColorInteract_highlight ColorInteract_color_${color}`
         )}
+        focusRipple
         href={href}
         onClick={handleLinkClick}
       >

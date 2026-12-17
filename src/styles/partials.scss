@@ -15,7 +15,7 @@
 
 .Colorful {
   .App_color_alternate &,
-  .App_color_white &,
+  .App_hasBackground &,
   .App_color_accent & {
     color: var(--page-accent-color);
     outline-color: var(--page-accent-color);
@@ -32,13 +32,9 @@
   .App_color_alternate & > .MuiSvgIcon-root {
     transition-property: none;
   }
-  .App_color_accent &_dark {
-    color: rgb(var(--page-accent-dark-channel) / v.$dark-alfa);
+  .App_color_accent &_muted {
+    color: rgb(var(--page-ink-channel) / v.$content-icon-opacity);
   }
-}
-
-.DarkAccentColor {
-  color: var(--page-accent-dark-color);
 }
 
 .Title {
@@ -60,7 +56,7 @@
   &_fadeInBottom {
     @include m.animation(fadeInBottom);
   }
-  .App_color_white &,
+  .App_hasBackground &,
   .App_color_accent & {
     color: var(--page-accent-color);
   }
@@ -111,8 +107,8 @@
   @include m.animation(fadeInBottom);
   margin-bottom: f.spacing(7.5);
   color: var(--mui-palette-text-secondary);
-  &_dark {
-    color: var(--mui-palette-text-primary);
+  &_inherit {
+    color: inherit;
   }
   &_noAnimation {
     animation: none;
@@ -134,40 +130,32 @@
   }
 }
 
-.Button {
-  color: white;
-  @each $color in 'blue', 'green', 'red' {
-    &_color_#{$color} {
-      --button-accent-dark-color: var(--mui-palette-#{$color}-dark);
-      --button-accent-channel: var(--mui-palette-#{$color}-mainChannel);
-    }
+@each $color in v.$accent-colors {
+  .Button_color_#{$color},
+  .Chip_color_#{$color} {
+    --control-accent: var(--mui-palette-#{$color}-main);
+    --control-ink-channel: var(--accent-#{$color}-ink-channel);
   }
-  &_color_white,
-  .App_color_white & {
+}
+
+.Button {
+  &.Button_contrast {
     color: var(--mui-palette-text-primary);
     &,
     &:hover {
-      background-color: white;
+      background-color: var(--mui-palette-section-contrastText);
     }
     @include m.hover {
-      background-color: var(--mui-palette-neutral-light);
+      background-color: var(--mui-palette-divider);
     }
   }
-  &:is(
-      .Button_color_blue,
-      .Button_color_green,
-      .Button_color_red
-    ).MuiButton-text,
-  .App_color_accent &.MuiButton-text:not(.Button_color_white) {
-    color: var(--button-accent-dark-color, var(--page-accent-dark-color));
-    background-color: rgb(
-      var(--button-accent-channel, var(--page-accent-channel)) / 0.2
+  &.MuiButton-text:not(.Button_contrast) {
+    @include m.accentControl(
+      var(--control-accent, var(--page-accent-color)),
+      var(--control-ink-channel, var(--page-ink-channel))
     );
-    @include m.hover {
-      background-color: rgb(
-        var(--button-accent-channel, var(--page-accent-channel)) / 0.4
-      );
-    }
+    --accent-fill-weight: 24%;
+    --accent-hover-weight: 32%;
   }
   @include m.xs {
     &:where(.MuiButton-root) {
@@ -182,20 +170,14 @@
 
 .OutlinedButton {
   &.MuiButtonBase-root {
-    --outlined-button-channel: var(--page-accent-dark-channel, 255 255 255);
-
-    color: rgb(var(--outlined-button-channel));
-    border: 1px solid rgb(var(--outlined-button-channel) / 0.5);
+    color: rgb(var(--section-ink-channel));
+    border: 1px solid rgb(var(--section-ink-channel) / 0.5);
     background-color: transparent;
-    .Section_colorful & {
-      --outlined-button-channel: 255 255 255;
-    }
     &:enabled {
       @include m.hover {
         border-color: currentColor;
         background-color: rgb(
-          var(--outlined-button-channel) /
-            var(--mui-palette-action-hoverOpacity)
+          var(--section-ink-channel) / var(--mui-palette-action-hoverOpacity)
         );
       }
     }
@@ -206,22 +188,11 @@
   font-weight: bold;
   transition: text-decoration-color var(--mui-duration-shortest)
     var(--mui-easing-out);
-  &_white,
-  .App_color_white & {
-    color: white;
-    outline-color: white;
-    text-decoration-color: rgba(white, 0.3);
-    @include m.hover {
-      text-decoration-color: white;
-    }
-  }
-  .App_color_accent &:not(.Link_white) {
-    color: var(--page-accent-dark-color);
-    outline-color: var(--page-accent-dark-color);
-    text-decoration-color: rgb(var(--page-accent-dark-channel) / 0.3);
-    @include m.hover {
-      text-decoration-color: var(--page-accent-dark-color);
-    }
+  color: rgb(var(--section-ink-channel));
+  outline-color: currentColor;
+  text-decoration-color: rgb(var(--section-ink-channel) / 0.3);
+  @include m.hover {
+    text-decoration-color: currentColor;
   }
 }
 
@@ -255,48 +226,28 @@
   background-color: transparent;
   color: var(--mui-palette-text-primary);
   &.MuiChip-filled {
+    @include m.accentControl(var(--control-accent), var(--control-ink-channel));
     font-weight: bold;
-  }
-  @each $color in v.$accent-colors {
-    &_color_#{$color} {
-      --chip-accent-dark-color: var(--mui-palette-#{$color}-dark);
-      --chip-accent-channel: var(--mui-palette-#{$color}-mainChannel);
-      --chip-accent-dark-channel: var(--mui-palette-#{$color}-darkChannel);
-    }
-  }
-}
-
-:is(
-  .Chip_color_neutral,
-  .Chip_color_blue,
-  .Chip_color_green,
-  .Chip_color_grass,
-  .Chip_color_yellow,
-  .Chip_color_red,
-  .Chip_color_violet
-) {
-  &.MuiChip-filled {
-    color: var(--chip-accent-dark-color);
-    background-color: rgb(var(--chip-accent-channel) / 0.2);
-    .MuiChip-icon {
-      color: var(--chip-accent-dark-color);
-    }
-    &.Mui-focusVisible {
-      background-color: rgb(var(--chip-accent-channel) / 0.4);
-    }
-    &.MuiChip-clickable {
-      @include m.hover {
-        background-color: rgb(var(--chip-accent-channel) / 0.4);
+    .MuiAvatar-root {
+      background-color: var(--mui-palette-background-default);
+      :root.dark & {
+        background-color: var(--mui-palette-background-paper);
       }
+    }
+    .MuiChip-icon {
+      color: inherit;
     }
   }
   &.MuiChip-outlined {
-    border-color: rgb(var(--chip-accent-dark-channel) / v.$dark-alfa);
+    border-color: rgb(var(--control-ink-channel) / 0.7);
     .MuiChip-icon {
-      color: rgb(var(--chip-accent-dark-channel) / v.$dark-alfa);
+      color: rgb(var(--control-ink-channel) / v.$content-icon-opacity);
     }
     .MuiAvatar-root {
-      background-color: rgb(var(--chip-accent-dark-channel) / 0.1);
+      background-color: var(
+        --chip-avatar-background,
+        rgb(var(--control-ink-channel) / 0.1)
+      );
     }
   }
 }
@@ -322,18 +273,20 @@
   border-radius: var(--mui-shape-borderRadius);
   @each $color in v.$accent-colors {
     &_color_#{$color} {
-      --card-accent-dark-color: var(--mui-palette-#{$color}-dark);
       color: var(--mui-palette-#{$color}-main);
-      &::before {
-        background-color: rgb(var(--mui-palette-#{$color}-mainChannel) / 0.12);
-      }
     }
   }
+  & > .MuiTouchRipple-root {
+    z-index: 1;
+  }
+}
+
+.ColorInteract_highlight {
   &::before {
     @include m.pseudo;
-    border-radius: var(--mui-shape-borderRadius);
-    width: 100%;
-    height: 100%;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentColor;
     opacity: 0;
     z-index: 1;
     transform: scale(0.8);
@@ -341,13 +294,10 @@
       transform var(--mui-duration-short) var(--mui-easing-inOut),
       opacity var(--mui-duration-short) var(--mui-easing-inOut);
   }
-  & > .MuiTouchRipple-root {
-    z-index: 1;
-  }
   @include m.hover {
     &::before {
       transform: scale(1);
-      opacity: 1;
+      opacity: 0.12;
     }
   }
 }

@@ -1,10 +1,11 @@
 import type {ThemeOptions, Shadows} from '@mui/material'
-import {alpha, type SimplePaletteColorOptions} from '@mui/material/styles'
+import type {SimplePaletteColorOptions} from '@mui/material/styles'
 
+import type {TColor} from '#utils/types'
+import COLOR from './colors'
 import {
   BORDER_RADIUS,
   BREAKPOINT,
-  COLOR,
   DURATION,
   EASING,
   FONT_SIZE,
@@ -17,25 +18,26 @@ declare module '@mui/material/styles' {
   interface ThemeOptions {
     duration?: Record<string, string>
     easing?: typeof EASING
-    fontSize?: typeof fontSizes
+    fontSize?: typeof fontSize
     sidebarWidth?: string
   }
 
-  interface PaletteOptions {
-    neutral?: SimplePaletteColorOptions
-    blue?: SimplePaletteColorOptions
-    green?: SimplePaletteColorOptions
-    grass?: SimplePaletteColorOptions
-    yellow?: SimplePaletteColorOptions
-    red?: SimplePaletteColorOptions
-    violet?: SimplePaletteColorOptions
+  interface TypeText {
+    tertiary: string
+  }
+
+  interface PaletteOptions extends Partial<
+    Record<TColor, SimplePaletteColorOptions>
+  > {
+    border?: typeof COLOR.palette.light.border
+    section?: typeof COLOR.palette.light.section
   }
 }
 
 const toResponsiveRem = (basePx: number, compactPx: number) =>
   `calc(${toRem(basePx)} + ${toRem(compactPx - basePx)} * var(--font-size-compact))`
 
-const fontSizes = {
+const fontSize = {
   small: toRem(FONT_SIZE.small),
   body: toResponsiveRem(FONT_SIZE.base, FONT_SIZE.small),
   medium: toResponsiveRem(21, 18),
@@ -44,7 +46,8 @@ const fontSizes = {
 
 const borderRadius = toRem(BORDER_RADIUS)
 
-const charcoalAlpha = alpha(COLOR.charcoal, 0.12)
+const strongBorder = 'var(--mui-palette-border-strong)'
+const sliderHalo = 'rgb(var(--mui-palette-text-primaryChannel) / 0.12)'
 
 const fabSize = toRem(56)
 const fabCompactSize = toRem(48)
@@ -62,18 +65,27 @@ const compactFabStyles = {
   '& > svg': {fontSize: smallIconSize},
 }
 
-const iconButtonInteractionBackground =
+const subtleControlBackground =
   'rgb(var(--mui-palette-text-primaryChannel) / 0.04)'
 
+const getPalette = (palette: typeof COLOR.palette.light) => ({
+  ...palette,
+  primary: {...palette.blue, contrastText: palette.section.contrastText},
+  secondary: {...palette.green, contrastText: palette.section.contrastText},
+  Chip: {defaultBorder: strongBorder},
+  StepConnector: {border: strongBorder},
+  StepContent: {border: strongBorder},
+})
+
 const THEME: ThemeOptions = {
-  cssVariables: true,
+  fontSize,
+  cssVariables: {colorSchemeSelector: 'class'},
   spacing: toRem(8),
   sidebarWidth: toRem(SIDEBAR_WIDTH),
   duration: Object.fromEntries(
     Object.entries(DURATION).map(([name, value]) => [name, `${value}ms`])
   ),
   easing: EASING,
-  fontSize: fontSizes,
   typography: {
     htmlFontSize: HTML_FONT_SIZE,
     fontFamily: '"Any Sans", sans-serif',
@@ -103,59 +115,9 @@ const THEME: ThemeOptions = {
       xl: (BREAKPOINT.lg + 1) / HTML_FONT_SIZE,
     },
   },
-  palette: {
-    neutral: {
-      main: COLOR.neutral,
-      dark: COLOR.neutralDark,
-      light: COLOR.neutralLight,
-    },
-    blue: {
-      main: COLOR.blue,
-      dark: COLOR.blueDark,
-      light: COLOR.blueLight,
-    },
-    green: {
-      main: COLOR.green,
-      dark: COLOR.greenDark,
-      light: COLOR.greenLight,
-    },
-    grass: {
-      main: COLOR.grass,
-      dark: COLOR.grassDark,
-    },
-    yellow: {
-      main: COLOR.yellow,
-      dark: COLOR.yellowDark,
-      light: COLOR.yellowLight,
-    },
-    red: {
-      main: COLOR.red,
-      dark: COLOR.redDark,
-      light: COLOR.redLight,
-    },
-    violet: {
-      main: COLOR.violet,
-      dark: COLOR.violetDark,
-    },
-    text: {
-      primary: COLOR.charcoal,
-      secondary: COLOR.grey,
-    },
-    primary: {
-      main: COLOR.blue,
-      dark: COLOR.blueDark,
-      light: COLOR.blue,
-    },
-    secondary: {
-      main: COLOR.green,
-      dark: COLOR.greenDark,
-      light: COLOR.green,
-    },
-    error: {
-      light: COLOR.scarlet,
-      main: COLOR.scarlet,
-      dark: COLOR.scarlet,
-    },
+  colorSchemes: {
+    light: {palette: getPalette(COLOR.palette.light)},
+    dark: {palette: getPalette(COLOR.palette.dark)},
   },
   transitions: {
     easing: {
@@ -174,6 +136,9 @@ const THEME: ThemeOptions = {
     borderRadius,
   },
   components: {
+    MuiPaper: {
+      defaultProps: {elevation: 0},
+    },
     MuiSvgIcon: {
       styleOverrides: {
         fontSizeSmall: {fontSize: smallIconSize},
@@ -223,7 +188,8 @@ const THEME: ThemeOptions = {
           '& > svg': {...buttonIconStyles, fontSize: mediumIconSize},
           '&.MuiFab-sizeMedium': compactFabStyles,
           '&.Mui-disabled': {
-            backgroundColor: 'rgba(0, 0, 0, 0.04)',
+            color: 'rgb(var(--mui-palette-text-primaryChannel) / 0.3)',
+            backgroundColor: subtleControlBackground,
           },
           [`@media (width <= ${toRem(BREAKPOINT.sm)}), (${toRem(BREAKPOINT.md)} < width <= ${toRem(BREAKPOINT.lg)})`]:
             compactFabStyles,
@@ -240,9 +206,9 @@ const THEME: ThemeOptions = {
           maxWidth: 'min(18.75rem, 90vw)',
           fontSize: 'var(--mui-fontSize-small)',
           fontWeight: 'normal',
-          color: COLOR.charcoal,
-          backgroundColor: COLOR.white,
-          border: `1px solid ${COLOR.charcoal}`,
+          color: 'var(--mui-palette-text-primary)',
+          backgroundColor: 'var(--mui-palette-background-paper)',
+          border: 'var(--popup-border)',
           padding: theme.spacing(1, 1.5),
         }),
       },
@@ -250,15 +216,15 @@ const THEME: ThemeOptions = {
     MuiIconButton: {
       styleOverrides: {
         root: {
-          color: COLOR.grey,
+          color: 'var(--mui-palette-text-secondary)',
           '@media (hover: hover)': {
             '&:hover': {
-              backgroundColor: iconButtonInteractionBackground,
+              backgroundColor: subtleControlBackground,
             },
           },
           '@media (hover: none)': {
             '&:active': {
-              backgroundColor: iconButtonInteractionBackground,
+              backgroundColor: subtleControlBackground,
             },
           },
         },
@@ -278,7 +244,8 @@ const THEME: ThemeOptions = {
           height: toRem(4),
         },
         rail: {
-          opacity: 0.15,
+          backgroundColor: strongBorder,
+          opacity: 1,
         },
         track: {
           boxSizing: 'border-box',
@@ -288,19 +255,19 @@ const THEME: ThemeOptions = {
           height: toRem(16),
           '@media (hover: hover)': {
             '&:hover': {
-              boxShadow: `0 0 0 0.5rem ${charcoalAlpha}`,
+              boxShadow: `0 0 0 0.5rem ${sliderHalo}`,
             },
           },
           '@media (hover: none)': {
             '&:active': {
-              boxShadow: `0 0 0 0.5rem ${charcoalAlpha}`,
+              boxShadow: `0 0 0 0.5rem ${sliderHalo}`,
             },
           },
           '&.Mui-focusVisible': {
-            boxShadow: `0 0 0 0.5rem ${charcoalAlpha}`,
+            boxShadow: `0 0 0 0.5rem ${sliderHalo}`,
           },
           '&.Mui-active': {
-            boxShadow: `0 0 0 0.875rem ${charcoalAlpha}`,
+            boxShadow: `0 0 0 0.875rem ${sliderHalo}`,
           },
         },
       },
@@ -320,14 +287,13 @@ const THEME: ThemeOptions = {
     MuiStepIcon: {
       styleOverrides: {
         root: {
-          color: COLOR.neutral,
+          color: 'var(--mui-palette-neutral-main)',
           '&.Mui-completed': {
-            fill: COLOR.grass,
+            color: 'var(--mui-palette-grass-main)',
           },
         },
         text: {
           fontWeight: 'bold',
-          fill: COLOR.white,
         },
       },
     },
@@ -382,7 +348,6 @@ const THEME: ThemeOptions = {
           },
         }),
         avatar: ({theme}) => ({
-          backgroundColor: COLOR.white,
           padding: theme.spacing(0.5),
           '.MuiAvatar-img': {
             objectFit: 'contain',
@@ -399,6 +364,9 @@ const THEME: ThemeOptions = {
       },
       styleOverrides: {
         root: {
+          '&::before': {
+            backgroundColor: 'var(--mui-palette-border-onPaper)',
+          },
           '&.Mui-expanded + .MuiAccordion-root::before': {
             opacity: 0,
           },
@@ -407,6 +375,9 @@ const THEME: ThemeOptions = {
     },
     MuiAccordionSummary: {
       styleOverrides: {
+        expandIconWrapper: {
+          color: 'var(--mui-palette-text-secondary)',
+        },
         root: {
           minHeight: toRem(48),
           variants: [
@@ -440,11 +411,14 @@ const THEME: ThemeOptions = {
         scroll: 'body',
         slotProps: {paper: {elevation: 0}},
       },
+      styleOverrides: {
+        paper: {border: 'var(--popup-border)'},
+      },
     },
     MuiTextField: {
       styleOverrides: {
         root: {
-          backgroundColor: COLOR.white,
+          backgroundColor: 'var(--mui-palette-background-paper)',
           borderRadius,
         },
       },
@@ -455,9 +429,9 @@ const THEME: ThemeOptions = {
           backgroundColor: 'transparent',
           borderRadius,
           '&.Mui-error': {
-            backgroundColor: alpha(COLOR.scarlet, 0.2),
+            backgroundColor: 'rgb(var(--mui-palette-error-mainChannel) / 0.1)',
             '.MuiSvgIcon-root': {
-              color: COLOR.scarlet,
+              color: 'var(--mui-palette-error-main)',
             },
           },
           '&.Mui-focused:not(.Mui-error)': {
@@ -467,12 +441,12 @@ const THEME: ThemeOptions = {
             transition: `color ${DURATION.short}ms ${EASING.out}`,
           },
           '@media (hover: hover)': {
-            '&:hover': {
+            '&:hover:not(.Mui-error)': {
               backgroundColor: 'transparent',
             },
           },
           '@media (hover: none)': {
-            '&:active': {
+            '&:active:not(.Mui-error)': {
               backgroundColor: 'transparent',
             },
           },
@@ -483,7 +457,7 @@ const THEME: ThemeOptions = {
       styleOverrides: {
         root: {
           '&.Mui-focused:not(.Mui-error)': {
-            color: COLOR.greenDark,
+            color: 'rgb(var(--accent-green-ink-channel))',
           },
         },
       },
@@ -491,7 +465,7 @@ const THEME: ThemeOptions = {
     MuiInputAdornment: {
       styleOverrides: {
         root: {
-          color: COLOR.neutral,
+          color: 'var(--mui-palette-neutral-main)',
         },
       },
     },
@@ -519,11 +493,6 @@ const THEME: ThemeOptions = {
     },
     MuiCircularProgress: {
       defaultProps: {thickness: 3},
-      styleOverrides: {
-        root: {
-          color: COLOR.white,
-        },
-      },
     },
     MuiSnackbar: {
       defaultProps: {
@@ -538,7 +507,8 @@ const THEME: ThemeOptions = {
     MuiSnackbarContent: {
       styleOverrides: {
         root: {
-          backgroundColor: COLOR.scarlet,
+          backgroundColor: 'var(--mui-palette-error-main)',
+          color: 'var(--mui-palette-error-contrastText)',
         },
       },
     },

@@ -18,9 +18,12 @@
 }
 
 .Pagination-Link {
-  color: white;
-  background-color: rgba(white, 0.1);
-  @include m.hover {
-    background-color: rgba(white, 0.2);
+  &.MuiButton-root {
+    @include m.accentControl(
+      var(--mui-palette-section-contrastText),
+      var(--mui-palette-section-contrastTextChannel)
+    );
+    --accent-fill-weight: 10%;
+    --accent-hover-weight: 20%;
   }
 }

@@ -46,6 +46,7 @@ $timeline-padding-inline: min(f.spacing(3), 12%);
 }
 
 .Timeline-Text {
+  color: var(--mui-palette-text-secondary);
   padding-top: f.spacing(1);
   margin-bottom: f.spacing(3);
   &_last {
@@ -54,11 +55,12 @@ $timeline-padding-inline: min(f.spacing(3), 12%);
   }
 }
 
-.Timeline-Button {
-  color: var(--mui-palette-violet-dark);
-  background-color: rgb(var(--mui-palette-violet-mainChannel) / 0.2);
+.Timeline-Button:enabled {
+  @include m.accentControl(
+    var(--mui-palette-violet-main),
+    var(--accent-violet-ink-channel)
+  );
   @include m.hover {
-    background-color: rgb(var(--mui-palette-violet-mainChannel) / 0.4);
     .Timeline-ButtonIcon {
       transform: rotate(90deg);
       &_refresh {

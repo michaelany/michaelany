@@ -6,10 +6,10 @@ import {useStore} from '#components/base/StoreProvider'
 import {FilterTabs} from '#components/common'
 import {QUERY_BREAKPOINT} from '#utils/constants'
 import VideoLink from './VideoLink'
-import type {IWidth, TLng, IVideo, TVideoSort} from '#utils/types'
+import type {IWidth, IVideo, TVideoSort} from '#utils/types'
 
 export default function Videos() {
-  const {t, i18n} = useTranslation()
+  const {t} = useTranslation()
   const [sort, setSort] = useStore().videoSort
   const width: IWidth = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
@@ -33,7 +33,6 @@ export default function Videos() {
           <VideoLink
             key={`${video.name}-${sort}`}
             t={t}
-            lng={i18n.language as TLng}
             width={width}
             index={index}
             video={video}

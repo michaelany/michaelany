@@ -1,5 +1,6 @@
 .Job {
   overflow: hidden;
+  background: transparent;
   &.Mui-expanded {
     margin-top: 0;
     margin-bottom: 0;
@@ -10,7 +11,7 @@
   &:not(:last-child)::after {
     @include m.pseudo;
     bottom: 0;
-    background-color: rgba(black, 0.12);
+    background-color: var(--mui-palette-divider);
     height: 1px;
     width: 100%;
   }
@@ -98,7 +99,8 @@
   position: relative;
   top: 0.25rem;
   transform: rotate(-90deg);
-  color: var(--mui-palette-neutral-light);
+  color: var(--mui-palette-text-tertiary);
+  opacity: v.$content-icon-opacity;
 }
 
 .Job-Block {
@@ -113,7 +115,7 @@
   display: inline-flex;
   align-items: center;
   & > svg {
-    color: rgb(var(--mui-palette-violet-darkChannel) / v.$dark-alfa);
+    color: rgb(var(--accent-violet-ink-channel) / v.$content-icon-opacity);
   }
 }
 
@@ -122,6 +124,7 @@
 }
 
 .Job-Items {
+  color: var(--mui-palette-text-secondary);
   list-style: disc;
   padding-left: f.spacing(2.5);
 }
@@ -133,9 +136,9 @@
 }
 
 .Job-Count {
-  border-color: rgb(var(--mui-palette-violet-darkChannel) / v.$dark-alfa);
+  --chip-avatar-background: transparent;
+
   .MuiAvatar-root {
-    background-color: transparent;
-    color: var(--mui-palette-violet-dark);
+    color: rgb(var(--control-ink-channel));
   }
 }

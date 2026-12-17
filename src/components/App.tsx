@@ -35,13 +35,13 @@ export default function App() {
   const isStacked = useMediaQuery(stackedLayoutQuery)
 
   const path = getPagePath(location.pathname)
-  const color = PATH_COLOR[path] ?? 'white'
+  const color = PATH_COLOR[path]
   const backgroundColor = PATH_BACKGROUND_COLOR[path]
   const appClassName = cn(
     'App',
     isStacked && 'App_stacked',
-    `App_color_${color}`,
-    color !== 'white' && color !== 'alternate' && 'App_color_accent',
+    color && `App_color_${color}`,
+    color && color !== 'alternate' && 'App_color_accent',
     backgroundColor && `App_hasBackground App_background_${backgroundColor}`
   )
 

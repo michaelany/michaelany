@@ -48,6 +48,11 @@ interface IOccupationsProps {
   occupations: TKey[]
 }
 
+interface IFeaturesProps {
+  t: TFunction
+  features: IJobFeature[]
+}
+
 interface IProjectsProps {
   t: TFunction
   companyName: string
@@ -64,17 +69,10 @@ interface IBlockProps {
   items: TKey[]
 }
 
-interface IFeaturesProps {
-  t: TFunction
-  features: IJobFeature[]
-}
-
 export default function Job({job, t, expanded, onExpand}: IJobProps) {
   const handleExpandToggle = () => onExpand(job.name)
 
-  const showProjects = job.name !== 'mVideo' && job.name !== 'goRentals'
-
-  const showTools = job.name !== 'mVideo'
+  const hasProjects = job.name !== 'mVideo' && job.name !== 'goRentals'
 
   return (
     <Accordion
@@ -95,93 +93,88 @@ export default function Job({job, t, expanded, onExpand}: IJobProps) {
           occupations={job.occupations}
         />
         <Features t={t} features={job.features} />
-        {showProjects && <Projects t={t} companyName={job.name} />}
-        {job.duties && <Block t={t} isDuties items={job.duties} />}
+        {hasProjects && <Projects t={t} companyName={job.name} />}
+        {job.duties && <Block isDuties t={t} items={job.duties} />}
         {job.achievements && <Block t={t} items={job.achievements} />}
-        {showTools && <Tools t={t} tools={job.tools!} />}
+        {job.tools && <Tools t={t} tools={job.tools} />}
       </AccordionDetails>
     </Accordion>
   )
 }
 
-const Occupations = ({t, current, occupations}: IOccupationsProps) => (
-  <div className="Job-Occupations">
-    {occupations.map((occupation: TKey, index: number) => {
-      const last = index === 0
-      const lastCurrent = last && current
-      return (
-        <Fragment key={index}>
-          <h3
-            className={cn(
-              'Job-Occupation',
-              last && 'Job-Occupation_last',
-              lastCurrent && 'Job-Occupation_current'
-            )}
-          >
-            <span>
-              {t(`experience.occupation.${occupation}`)}
-              {lastCurrent && (
-                <Tooltip title={t('experience.current')} enterDelay={0}>
-                  <span className="Job-Badge" />
-                </Tooltip>
-              )}
-            </span>
-          </h3>
-          {index < occupations.length - 1 && (
-            <ForwardIcon className="Job-UpIcon" />
-          )}
-        </Fragment>
-      )
-    })}
-  </div>
-)
+const Occupations = ({t, current, occupations}: IOccupationsProps) => {
+  const renderOccupation = (occupation: TKey, index: number) => {
+    const isLatest = index === 0
+    const isCurrent = isLatest && current
 
-const Features = ({t, features}: IFeaturesProps) => {
+    return (
+      <Fragment key={index}>
+        <h3
+          className={cn(
+            'Job-Occupation',
+            isLatest && 'Job-Occupation_last',
+            isCurrent && 'Job-Occupation_current'
+          )}
+        >
+          <span>
+            {t(`experience.occupation.${occupation}`)}
+            {isCurrent && (
+              <Tooltip title={t('experience.current')} enterDelay={0}>
+                <span className="Job-Badge" />
+              </Tooltip>
+            )}
+          </span>
+        </h3>
+        {index < occupations.length - 1 && (
+          <ForwardIcon className="Job-UpIcon" />
+        )}
+      </Fragment>
+    )
+  }
+
   return (
-    <Stack
-      component="ul"
-      sx={{
-        justifyContent: 'center',
-        mb: 3,
-      }}
-    >
-      {features.map(({Icon, ...feature}, index) => (
-        <Chip
-          key={index}
-          component="li"
-          className="Chip Chip_color_violet"
-          icon={<Icon />}
-          label={
-            feature.period ? (
-              <>
-                <time dateTime={getPeriodDateTime(feature.period.from)}>
-                  {tPeriodPart(t, feature.period.from)}
-                </time>{' '}
-                —{' '}
-                {feature.period.to ? (
-                  <time dateTime={getPeriodDateTime(feature.period.to)}>
-                    {tPeriodPart(t, feature.period.to)}
-                  </time>
-                ) : (
-                  '...'
-                )}
-              </>
-            ) : (
-              t(`experience.job.feature.${feature.tKey}`)
-            )
-          }
-        />
-      ))}
-    </Stack>
+    <div className="Job-Occupations">{occupations.map(renderOccupation)}</div>
   )
 }
+
+const Features = ({t, features}: IFeaturesProps) => (
+  <Stack component="ul" sx={{justifyContent: 'center', mb: 3}}>
+    {features.map(({Icon, ...feature}, index) => (
+      <Chip
+        key={index}
+        component="li"
+        className="Chip Chip_color_violet"
+        icon={<Icon />}
+        label={
+          feature.period ? (
+            <>
+              <time dateTime={getPeriodDateTime(feature.period.from)}>
+                {tPeriodPart(t, feature.period.from)}
+              </time>{' '}
+              —{' '}
+              {feature.period.to ? (
+                <time dateTime={getPeriodDateTime(feature.period.to)}>
+                  {tPeriodPart(t, feature.period.to)}
+                </time>
+              ) : (
+                '...'
+              )}
+            </>
+          ) : (
+            t(`experience.job.feature.${feature.tKey}`)
+          )
+        }
+      />
+    ))}
+  </Stack>
+)
 
 const Projects = ({t, companyName}: IProjectsProps) => {
   const projects = PROJECTS.filter(
     project => project.companyName === companyName
   )
 
-  const privateAndOteherProjectsCount =
+  const otherProjectsCount =
     PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT[companyName]
 
   return (
@@ -194,9 +187,9 @@ const Projects = ({t, companyName}: IProjectsProps) => {
         {projects.map(project => (
           <li key={project.name}>
             <Chip
-              clickable
               component={Link}
               className={`Chip Chip_color_${project.color}`}
+              clickable
               variant="filled"
               avatar={
                 <Avatar src={project.images.logo[0]} alt={project.name} />
@@ -208,13 +201,13 @@ const Projects = ({t, companyName}: IProjectsProps) => {
             />
           </li>
         ))}
-        {privateAndOteherProjectsCount && (
+        {otherProjectsCount && (
           <li>
             <Chip
-              className="Job-Count Chip"
+              className="Job-Count Chip Chip_color_violet"
               avatar={
                 <Avatar>
-                  <strong>+{privateAndOteherProjectsCount}</strong>
+                  <strong>+{otherProjectsCount}</strong>
                 </Avatar>
               }
               label={`NDA/${t('experience.other')}`}

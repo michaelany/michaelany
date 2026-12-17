@@ -1,8 +1,8 @@
-import {VIDEO_COLORS} from './contentColors'
+import {VIDEO_COLOR} from './contentColors'
 import type {IVideo} from '#utils/types'
 
 const videoDetails: Record<
-  keyof typeof VIDEO_COLORS,
+  keyof typeof VIDEO_COLOR,
   Omit<IVideo, 'name' | 'color'>
 > = {
   'day-in-a-life-montenegro': {
@@ -29,7 +29,7 @@ const VIDEOS: IVideo[] = (
   Object.keys(videoDetails) as (keyof typeof videoDetails)[]
 ).map(name => ({
   name,
-  color: VIDEO_COLORS[name],
+  color: VIDEO_COLOR[name],
   ...videoDetails[name],
 }))
 

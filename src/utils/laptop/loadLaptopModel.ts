@@ -43,21 +43,21 @@ const batchStaticMeshes = (
 
       const material = object.material as TLaptopMaterial
       if (material.transparent) continue
-      const group = groups.get(material) ?? []
-      group.push(object)
-      groups.set(material, group)
+      const meshes = groups.get(material) ?? []
+      meshes.push(object)
+      groups.set(material, meshes)
     }
     for (const [material, meshes] of groups) {
       if (meshes.length < 2) continue
-      const transformed: BufferGeometry[] = []
+      const transformedGeometries: BufferGeometry[] = []
       try {
         for (const mesh of meshes) {
           mesh.updateMatrix()
           const geometry = mesh.geometry.clone()
-          transformed.push(geometry)
+          transformedGeometries.push(geometry)
           geometry.applyMatrix4(mesh.matrix)
         }
-        const geometry = mergeGeometries(transformed)
+        const geometry = mergeGeometries(transformedGeometries)
         if (!geometry) continue
         geometries.add(geometry)
         geometry.computeBoundingBox()
@@ -67,7 +67,7 @@ const batchStaticMeshes = (
         parent.remove(...meshes)
         parent.add(batch)
       } finally {
-        transformed.forEach(geometry => geometry.dispose())
+        transformedGeometries.forEach(geometry => geometry.dispose())
       }
     }
   }

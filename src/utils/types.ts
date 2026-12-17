@@ -1,6 +1,8 @@
 import {SvgIcon} from '@mui/material'
 import type {ReactNode, FunctionComponent, SVGProps} from 'react'
 
+import type COLOR from '#styles/colors'
+
 export type TLng = 'ru' | 'en'
 
 type TSvgIcon = typeof SvgIcon
@@ -14,10 +16,9 @@ export type TRoute =
   | '/blog'
   | '/contact'
 
-export type TColor =
-  'neutral' | 'blue' | 'green' | 'grass' | 'red' | 'yellow' | 'violet'
+export type TColor = keyof typeof COLOR.accent
 
-export type TPageColor = TColor | 'white' | 'alternate'
+export type TPageColor = TColor | 'alternate'
 
 export type TEffect =
   | 'plain'

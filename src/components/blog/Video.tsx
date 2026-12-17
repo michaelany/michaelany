@@ -6,26 +6,25 @@ import {Panel, Animate, Section} from '#components/common'
 import VIDEOS from '#data/videos'
 import {ROUTE} from '#utils/constants'
 import VideoDate from './VideoDate'
-import type {TLng} from '#utils/types'
 
 export default function Video() {
-  const params = useParams()
-  const {t, i18n} = useTranslation()
+  const {video: videoName} = useParams()
+  const {t} = useTranslation()
 
-  const video = VIDEOS.find(video => video.name === params.video)
+  const video = VIDEOS.find(video => video.name === videoName)
 
-  if (!video) return <Navigate to={ROUTE.blog} replace={true} />
+  if (!video) return <Navigate replace to={ROUTE.blog} />
 
   const videoKey = `blog.video.${video.name}`
 
   return (
     <Section prevTo={ROUTE.blog}>
-      <div className="Video-Content">
+      <div>
         <div className="Video-Player">
           <Panel className="Video-Panel">
             <iframe
-              allowFullScreen
               className="Video-Frame"
+              allowFullScreen
               src={video.src}
               title="YouTube video player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
@@ -43,7 +42,7 @@ export default function Video() {
           .
         </Animate>
         <Animate>
-          <VideoDate withIcon date={video.date} lng={i18n.language as TLng} />
+          <VideoDate withIcon date={video.date} />
         </Animate>
       </div>
     </Section>

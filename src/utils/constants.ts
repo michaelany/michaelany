@@ -1,7 +1,7 @@
 import {differenceInYears, format} from 'date-fns'
 
 import {BREAKPOINT, toRem} from '#styles/tokens'
-import {PROJECT_COLORS, VIDEO_COLORS} from '#data/contentColors'
+import {PROJECT_COLOR, VIDEO_COLOR} from '#data/contentColors'
 import type {
   TRoute,
   TColor,
@@ -86,7 +86,7 @@ export const PATH_COLOR: Partial<Record<string, TPageColor>> = {
   [ROUTE.skills]: 'blue',
   [ROUTE.experience]: 'violet',
   ...Object.fromEntries(
-    Object.entries(PROJECT_COLORS).map(([slug, color]) => [
+    Object.entries(PROJECT_COLOR).map(([slug, color]) => [
       `${ROUTE.portfolio}/${slug}`,
       color,
     ])
@@ -98,7 +98,7 @@ export const PATH_BACKGROUND_COLOR: Partial<Record<string, TColor>> = {
   [ROUTE.blog]: 'red',
   [ROUTE.contact]: 'green',
   ...Object.fromEntries(
-    Object.entries(VIDEO_COLORS).map(([slug, color]) => [
+    Object.entries(VIDEO_COLOR).map(([slug, color]) => [
       `${ROUTE.blog}/${slug}`,
       color,
     ])

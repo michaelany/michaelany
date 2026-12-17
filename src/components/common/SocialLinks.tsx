@@ -30,7 +30,7 @@ export default function SocialLinks({links, about}: ISocialLinksProps) {
             <Fab
               {...BLANK_LINK_PROPS}
               component="a"
-              className={cn('Button', about && 'Button_color_white')}
+              className="Button Button_contrast"
               href={link.href}
               aria-label={link.title}
             >

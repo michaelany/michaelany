@@ -18,7 +18,7 @@ export default function Contact() {
         <Section prevTo={ROUTE.home}>
           <div>
             <h1 className="Title">{t('title.contact')}</h1>
-            <p className="MainText MainText_dark">
+            <p className="MainText MainText_inherit">
               <Trans
                 i18nKey="contact.text.part1"
                 components={transComponents}

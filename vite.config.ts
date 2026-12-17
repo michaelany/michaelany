@@ -1,12 +1,35 @@
+import {readFileSync} from 'node:fs'
 import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import {VitePWA} from 'vite-plugin-pwa'
 
+import COLOR from './src/styles/colors.ts'
+
+const logo = new URL('./src/assets/images/logo.svg', import.meta.url)
+const accentColors = JSON.stringify(Object.keys(COLOR.accent))
+
 export default defineConfig({
   plugins: [
     react(),
     svgr(),
+    {
+      name: 'preloader',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: html =>
+          html
+            .replace('<!-- preloader-logo -->', () =>
+              readFileSync(logo, 'utf8')
+            )
+            .replaceAll('__BRAND_COLOR__', COLOR.brand)
+            .replaceAll('__WHITE_COLOR__', COLOR.white)
+            .replaceAll(
+              '__GRAPHITE_COLOR__',
+              COLOR.palette.dark.background.default
+            ),
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
@@ -26,8 +49,8 @@ export default defineConfig({
         start_url: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: COLOR.white,
+        background_color: COLOR.white,
         icons: [
           {
             src: 'assets/pwa-192x192.png',
@@ -64,7 +87,7 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @use 'styles/variables' as v;
+          @use 'styles/variables' as v with ($accent-colors: ${accentColors});
           @use 'styles/functions' as f;
           @use 'styles/mixins' as m;
         `,

@@ -14,13 +14,19 @@
   border: v.$header_border-width solid
     color-mix(in srgb, var(--page-accent-color) 50%, transparent);
   border-radius: v.$header_height;
-  background-color: rgb(var(--page-background-channel, 255 255 255) / 0.75);
-  backdrop-filter: blur(0.375rem);
+  background-color: color-mix(
+    in srgb,
+    var(--page-background-color, var(--mui-palette-background-default)) 55%,
+    transparent
+  );
+  backdrop-filter: blur(1rem) saturate(150%);
   transition: background-color var(--mui-duration-standard)
     var(--mui-easing-inOut);
 }
 
-.Header-Menu.MuiIconButton-root {
-  font-size: 2em;
-  padding: 0.375em;
+.Header-Menu {
+  &.MuiIconButton-root {
+    font-size: 2em;
+    padding: 0.375em;
+  }
 }

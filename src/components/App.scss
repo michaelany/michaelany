@@ -1,11 +1,18 @@
+@property --section-background-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .App {
   position: relative;
   display: flex;
   background-color: var(--page-background-color);
   transition: background-color var(--mui-duration-standard)
     var(--mui-easing-inOut);
-  &_color_white {
-    --page-accent-color: white;
+  &_hasBackground {
+    --page-accent-color: var(--mui-palette-section-contrastText);
+    --page-accent-channel: var(--mui-palette-section-contrastTextChannel);
   }
   &_color_accent {
     ::selection {
@@ -14,6 +21,8 @@
   }
   &_color_alternate {
     --page-accent-color: currentColor;
+    --section-background-color: var(--mui-palette-section-blue);
+
     color: var(--mui-palette-blue-main);
     animation: alternateColor var(--mui-duration-alternate) linear infinite;
 
@@ -38,25 +47,19 @@
       background-color: rgb(var(--mui-palette-neutral-mainChannel) / 0.4);
     }
   }
-  &_color_white .MuiBackdrop-root,
+  &_hasBackground .MuiBackdrop-root,
   &_color_accent .MuiBackdrop-root {
-    background-color: rgb(
-      var(--page-accent-channel, 255 255 255) / v.$backdrop-opacity
-    );
-  }
-  &_hasBackground::before {
-    @include m.pseudoGradient;
+    background-color: rgb(var(--page-accent-channel) / v.$backdrop-opacity);
   }
   @each $color in v.$accent-colors {
     &_color_#{$color} {
+      --section-background-color: var(--mui-palette-section-#{$color});
       --page-accent-color: var(--mui-palette-#{$color}-main);
       --page-accent-channel: var(--mui-palette-#{$color}-mainChannel);
-      --page-accent-dark-color: var(--mui-palette-#{$color}-dark);
-      --page-accent-dark-channel: var(--mui-palette-#{$color}-darkChannel);
+      --page-ink-channel: var(--accent-#{$color}-ink-channel);
     }
     &_background_#{$color} {
-      --page-background-color: var(--mui-palette-#{$color}-main);
-      --page-background-channel: var(--mui-palette-#{$color}-mainChannel);
+      --page-background-color: var(--mui-palette-section-#{$color});
     }
   }
 }

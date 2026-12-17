@@ -4,58 +4,45 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
 
 ## Project Layout
 
-- `src/components/` groups components and styles by page or domain. Use
-  `base/` for the app shell and `common/` for components shared across domains.
-- `src/data/` holds static content and shared data. Keep page-specific
-  configuration with its page.
-- Keep [interface icons](icons.md) in `src/assets/icons/` and bundled images
-  in `src/assets/images/`, including the laptop logos in `main-technologies/`.
-- `src/translations/` holds the English and Russian dictionaries.
-- `src/styles/` holds global styles and shared Sass. Define shared design values in
-  `tokens.ts` and configure MUI component defaults in `theme.ts`.
-- `src/utils/` holds helpers, constants, i18n setup and types. Group domain helpers
-  in folders such as `laptop/` and reuse shared types from `types.ts`.
-- `tests/` holds Playwright tests. `public/` holds assets served from the site root.
+- Group components and styles by page or domain in `src/components/`. Use `base/`
+  for the app shell and `common/` for shared components.
+- Define routes in `src/components/App.tsx`, lazy-load pages and use the import
+  aliases in `tsconfig.json`.
+- Keep shared data in `src/data/` and page-specific configuration with its page.
+  Update both dictionaries in `src/translations/` (`en.ts` and `ru.ts`) together.
+- Keep i18n setup, constants and shared types (`types.ts`) in `src/utils/`.
+  Group helpers by domain, as in `laptop/`.
+- Keep [icons](icons.md) in `src/assets/icons/` and bundled images in
+  `src/assets/images/`, including laptop logos in `main-technologies/`.
+  `public/` serves assets from the site root. Playwright tests live in `tests/`.
 
-Declare routes in `src/components/App.tsx` and lazy-load page components. Use
-the import aliases in `tsconfig.json`.
+## Components and State
 
-## Components
+- Extract components with distinct structure, logic or state.
+  Reuse `Section`, `Sections`, `Animate`, `Panel` and `ExpandAction`. Prefer MUI
+  props, states and transitions. Use `Stack` for rows and columns, `Grid` for
+  grids, semantic HTML for text and local SCSS for custom layouts.
+- Render repeated UI with `map`. Keep state local and pass props explicitly.
+  Form drafts and laptop controls belong to their pages.
+- `StoreProvider` retains the project filter, video sort order, expanded sections
+  and timeline step across routes until reload. A valid portfolio URL hash
+  overrides the stored filter.
+- The sidebar and drawer share vertical `Navigation` tabs. Filters and sorting
+  use horizontal `FilterTabs`. Both use MUI Tabs with custom animated indicators.
+- On return to Home, defer laptop setup until the navigation animation finishes.
+  Use the same WebP poster during loading and when the scene is unavailable.
 
-- Extract components that own meaningful structure, logic, state or behaviour.
-- Reuse building blocks such as `Section`, `Sections`, `Animate`, `Panel` and
-  `ExpandAction`. Prefer built-in MUI components, props, states and transitions.
-- Use MUI `Stack` for rows and columns and `Grid` for grids when their layout
-  props suffice. Use semantic HTML for simple text and headings, and local
-  SCSS for custom elements and layouts.
-- Render repeated UI from data with `map`. Use local state and explicit
-  props until a feature needs shared state.
-- Keep project filters, video sorting, expanded sections and the timeline step
-  in `StoreProvider` so they survive route changes until the tab reloads.
-  A portfolio link with a valid filter hash takes precedence over the stored
-  filter. Keep form drafts and the 3D model's controls local to their pages.
-- The sidebar and mobile drawer share the vertical `Navigation` tabs.
-  Project filters and video sorting use the horizontal `FilterTabs` component.
-  Both use MUI Tabs with their own animated indicator.
-- Defer laptop scene setup when navigating back to Home so the navigation
-  animation can finish. Use the same WebP poster while the laptop loads and
-  when the scene is unavailable.
+## Styles and Layout
 
-## Styles
-
-- Use the shared `medium` duration and `inOut` easing for the preloader exit
-  and content reveal animations.
-- Balance line breaks on `h1`–`h4` headings in `base.scss`.
-- Keep native link and image interactions in the base styles. Disable image
-  dragging on carousel slides so it does not compete with swiping.
-- Use `partials.scss` for reusable opt-in classes that style a single element.
-  Give repeated markup with styled children its own component. Keep component
-  and child styles in a matching SCSS file beside the component and import it there.
-- Apply component-specific MUI overrides where the component is used.
-- Animate `color` on `App` so navigation and page content can follow the same
-  accent through `currentColor`.
+- In `src/styles/`, define [colors](colors.md) in `colors.ts`, other tokens in
+  `tokens.ts` and MUI defaults in `theme.ts`. Apply local MUI overrides at the
+  point of use.
+- Keep heading balance (`h1`–`h4`) and native link and image behaviour in
+  `base.scss`. Disable image dragging on swipeable slides.
+- Use `partials.scss` for reusable single-element classes. Extract repeated
+  markup with styled children into a component with its own adjacent SCSS file.
+- Use `medium` duration and `inOut` easing for preloader exit and content reveal.
 - Use `Sections` for split pages. When two `28rem` columns no longer fit beside
-  the sidebar, `App` stacks the sections and switches to the header. Portfolio
-  and blog lists use `.Cards` with a minimum column width in `rem`.
-- The contact form switches its first row between one and two columns based
-  on the width of the form container.
+  the sidebar, `App` stacks them and switches to the header.
+- Set minimum column widths in `rem` for portfolio and blog `.Cards`. The contact
+  form switches to two columns based on its container width.

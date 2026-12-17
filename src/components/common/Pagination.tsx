@@ -32,30 +32,30 @@ export default function Pagination({
         'Actions'
       )}
     >
-      <Grid container className="Pagination-Links" spacing={2}>
+      <Grid className="Pagination-Links" container spacing={2}>
         {prevTo && (
           <Grid size={{xs: 12, sm: 6}}>
             <Button
-              fullWidth
-              className="Pagination-Link"
               component={Link}
+              className="Pagination-Link"
+              fullWidth
               to={prevTo}
               startIcon={<ChevronLeftIcon />}
             >
-              {t(`title.${pathKeys[prevTo]}`)}
+              {t(`title.${pathKey[prevTo]}`)}
             </Button>
           </Grid>
         )}
         {nextTo && (
           <Grid size={{xs: 12, sm: 6}}>
             <Button
-              fullWidth
-              className="Pagination-Link"
               component={Link}
+              className="Pagination-Link"
+              fullWidth
               to={nextTo}
               endIcon={<ChevronRightIcon />}
             >
-              {t(`title.${pathKeys[nextTo]}`)}
+              {t(`title.${pathKey[nextTo]}`)}
             </Button>
           </Grid>
         )}
@@ -64,7 +64,7 @@ export default function Pagination({
   )
 }
 
-const pathKeys = {
+const pathKey = {
   [ROUTE.home]: 'home',
   [ROUTE.about]: 'about',
   [ROUTE.skills]: 'skills',

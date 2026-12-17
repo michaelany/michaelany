@@ -1,6 +1,19 @@
 @use 'styles/mixins' as m;
+@use 'styles/variables' as v;
+
+@each $color in v.$accent-colors {
+  :root {
+    --accent-#{$color}-ink-channel: var(--mui-palette-#{$color}-darkChannel);
+  }
+  :root.dark {
+    --accent-#{$color}-ink-channel: var(--mui-palette-#{$color}-mainChannel);
+  }
+}
 
 :root {
+  --accent-fill-weight: 14%;
+  --accent-hover-weight: 23%;
+  --popup-border: 1px solid currentColor;
   --font-size-compact: 0;
   font-size: 100%;
   font-synthesis: none;

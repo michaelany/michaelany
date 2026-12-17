@@ -1,4 +1,4 @@
-import {useRef} from 'react'
+import {useEffect, useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink, type ButtonBaseActions} from '@mui/material'
 import {
@@ -31,12 +31,26 @@ import {BLANK_LINK_PROPS, PROJECT_FILTERS, ROUTE} from '#utils/constants'
 import {CONTACT_LINK, FEATURE} from '#data/common'
 import {TECHNOLOGY_TITLE, TECHNOLOGY_GROUPS} from '#data/technologies'
 import Technologies from './Technologies'
-import type {IFeature, ITechnologyGroup} from '#utils/types'
+import type {IFeature} from '#utils/types'
 
 export default function Skills() {
   const [expanded, setExpanded] = useStore().expandedSkills
   const sectionRef = useRef<HTMLElement | null>(null)
   const firstTechnologyActionRef = useRef<ButtonBaseActions | null>(null)
+  const shouldFocusFirstTechnology = useRef(false)
+
+  useEffect(() => {
+    if (!shouldFocusFirstTechnology.current) return
+    shouldFocusFirstTechnology.current = false
+    firstTechnologyActionRef.current?.focusVisible()
+    if (sectionRef.current) scrollToView(sectionRef.current)
+  }, [expanded])
+
+  const handleShowTechnologies = () => {
+    shouldFocusFirstTechnology.current = true
+    setExpanded(TECHNOLOGY_GROUPS.map(group => group.tKey))
+  }
+
   const featuresRef = useRef<IFeature[]>([
     {
       tKey: 'interface',
@@ -83,13 +97,7 @@ export default function Skills() {
         <MuiLink
           component="button"
           className="Link"
-          onClick={() => {
-            setExpanded(
-              TECHNOLOGY_GROUPS.map((group: ITechnologyGroup) => group.tKey)
-            )
-            scrollToView(sectionRef.current as HTMLElement)
-            firstTechnologyActionRef.current?.focusVisible()
-          }}
+          onClick={handleShowTechnologies}
         />,
       ],
     },

@@ -1,4 +1,4 @@
-import {PROJECT_COLORS} from './contentColors'
+import {PROJECT_COLOR} from './contentColors'
 import {PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT} from './projectCounts'
 import {publicImg} from '#utils/helpers'
 import {COMPANY, FEATURE} from '#data/common'
@@ -59,7 +59,7 @@ const commonLogo = {
 }
 
 const projectDetails: Record<
-  keyof typeof PROJECT_COLORS,
+  keyof typeof PROJECT_COLOR,
   Omit<IProject, 'name' | 'color'>
 > = {
   'go-rentals': {
@@ -2571,7 +2571,7 @@ const PROJECTS: IProject[] = (
   Object.keys(projectDetails) as (keyof typeof projectDetails)[]
 ).map(name => ({
   name,
-  color: PROJECT_COLORS[name],
+  color: PROJECT_COLOR[name],
   ...projectDetails[name],
 }))
 

@@ -1,4 +1,5 @@
-import {format, differenceInDays, differenceInMonths} from 'date-fns'
+import {useTranslation} from 'react-i18next'
+import {format, differenceInCalendarDays, differenceInMonths} from 'date-fns'
 import cn from 'clsx'
 import {EventRounded as EventIcon} from '@mui/icons-material'
 
@@ -9,15 +10,16 @@ interface IVideoDateProps {
   className?: string
   withIcon?: boolean
   date: Date
-  lng: TLng
 }
 
 export default function VideoDate({
   className,
   withIcon,
   date,
-  lng,
 }: IVideoDateProps) {
+  const {i18n} = useTranslation()
+  const lng = i18n.resolvedLanguage === 'ru' ? 'ru' : 'en'
+
   return (
     <p className={cn(className, 'VideoDate')}>
       {withIcon && <EventIcon className="VideoDate-Icon" />}
@@ -29,23 +31,21 @@ export default function VideoDate({
 }
 
 const getTimeSince = (date: Date, lng: TLng): string => {
-  const currentDate = new Date()
-  const months = differenceInMonths(currentDate, date)
-  if (months >= 12) {
-    return relativeTimeFormatters[lng].format(-Math.floor(months / 12), 'year')
-  }
-  if (months > 0) {
-    return relativeTimeFormatters[lng].format(-months, 'month')
-  }
-  const days = differenceInDays(currentDate, date)
-  return days > 0
-    ? relativeTimeFormatters[lng].format(-days, 'day')
-    : lng === 'ru'
-      ? 'Сегодня'
-      : 'Today'
+  const now = new Date()
+  const formatter = relativeTimeFormatter[lng]
+  const months = differenceInMonths(now, date)
+
+  if (months >= 12) return formatter.format(-Math.floor(months / 12), 'year')
+  if (months > 0) return formatter.format(-months, 'month')
+
+  const days = differenceInCalendarDays(now, date)
+
+  if (days > 0) return formatter.format(-days, 'day')
+
+  return lng === 'ru' ? 'Сегодня' : 'Today'
 }
 
-const relativeTimeFormatters: Record<TLng, Intl.RelativeTimeFormat> = {
+const relativeTimeFormatter: Record<TLng, Intl.RelativeTimeFormat> = {
   en: new Intl.RelativeTimeFormat('en'),
   ru: new Intl.RelativeTimeFormat('ru'),
 }

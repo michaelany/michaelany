@@ -34,15 +34,15 @@ export default function Timeline() {
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
   const sectionRef = useRef<HTMLElement | null>(null)
-  const [step = steps.length - 1, changeStep] = useStore().timelineStep
+  const [step = steps.length - 1, setStep] = useStore().timelineStep
 
-  const handleNext = () => changeStep(step + 1)
+  const handleNext = () => setStep(step + 1)
 
-  const handleBack = () => changeStep(step - 1)
+  const handleBack = () => setStep(step - 1)
 
   const handleReset = () => {
-    changeStep(0)
-    scrollToView(sectionRef.current as HTMLElement)
+    setStep(0)
+    if (sectionRef.current) scrollToView(sectionRef.current)
   }
 
   return (
@@ -58,8 +58,11 @@ export default function Timeline() {
         duration={md ? undefined : 'long'}
       >
         <Paper className="Timeline">
-          <Stack className="Timeline-Title" component="h2">
-            <WorkHistoryIcon className="DarkAccentColor" fontSize="small" />
+          <Stack component="h2" className="Timeline-Title">
+            <WorkHistoryIcon
+              className="Colorful Colorful_muted"
+              fontSize="small"
+            />
             {t('experience.subtitle')}
           </Stack>
           <Stepper

@@ -7,11 +7,11 @@ import ProjectDetails from './ProjectDetails'
 import ProjectAssets from './ProjectAssets'
 
 export default function Project() {
-  const params = useParams()
+  const {project: projectName} = useParams()
 
-  const project = PROJECTS.find(project => project.name === params.project)
+  const project = PROJECTS.find(project => project.name === projectName)
 
-  if (!project) return <Navigate to={ROUTE.portfolio} replace={true} />
+  if (!project) return <Navigate replace to={ROUTE.portfolio} />
 
   return (
     <Sections

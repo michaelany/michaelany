@@ -30,14 +30,14 @@ export default function Work() {
   const {t} = useTranslation()
   const [expanded = [jobs[0].name], setExpanded] = useStore().expandedCompanies
 
+  const isAllExpanded = jobs.every(job => expanded.includes(job.name))
+
   const handleExpand = (companyName: TCompanyName) =>
     setExpanded(
       expanded.includes(companyName)
         ? expanded.filter(name => name !== companyName)
         : [...expanded, companyName]
     )
-
-  const isAllExpanded = jobs.every(job => expanded.includes(job.name))
 
   const handleExpandAll = () => {
     setExpanded(isAllExpanded ? [] : jobs.map(job => job.name))

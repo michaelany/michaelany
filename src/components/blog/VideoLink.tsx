@@ -4,23 +4,16 @@ import './VideoLink.scss'
 import CardLink from '#components/common/CardLink'
 import {ROUTE} from '#utils/constants'
 import VideoDate from './VideoDate'
-import type {IWidth, TLng, IVideo} from '#utils/types'
+import type {IWidth, IVideo} from '#utils/types'
 
 interface IVideoLinkProps {
   t: TFunction
-  lng: TLng
   index: number
   width: IWidth
   video: IVideo
 }
 
-export default function VideoLink({
-  t,
-  lng,
-  index,
-  width,
-  video,
-}: IVideoLinkProps) {
+export default function VideoLink({t, index, width, video}: IVideoLinkProps) {
   return (
     <CardLink
       to={`${ROUTE.blog}/${video.name}`}
@@ -30,7 +23,7 @@ export default function VideoLink({
       width={width}
       viewClassName={`VideoLink-View VideoLink-View_name_${video.name}`}
     >
-      <VideoDate className="VideoLink-Date" date={video.date} lng={lng} />
+      <VideoDate className="VideoLink-Date" date={video.date} />
     </CardLink>
   )
 }

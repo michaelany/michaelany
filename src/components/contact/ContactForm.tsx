@@ -46,9 +46,9 @@ export default function ContactForm() {
     message: '',
   })
   const [loading, setLoading] = useState<boolean>(false)
-  const [values, changeValues] = useState<typeof initialValues>(initialValues)
+  const [values, setValues] = useState<typeof initialValues>(initialValues)
   const [errors, setErrors] = useState<typeof initialErrors>(initialErrors)
-  const fieldElements: Record<string, RefObject<HTMLInputElement | null>> = {
+  const fieldRefs: Record<string, RefObject<HTMLInputElement | null>> = {
     [field.name]: useRef(null),
     [field.email]: useRef(null),
     [field.message]: useRef(null),
@@ -67,16 +67,10 @@ export default function ContactForm() {
         newErrors[name] = true
       }
     })
-    if (Object.values(newErrors).includes(true)) {
-      Object.keys(newErrors).some(key => {
-        if (newErrors[key]) {
-          const inputElement = fieldElements[key].current as HTMLInputElement
-          inputElement.focus()
-          return true
-        }
-        return false
-      })
-      setErrors({...errors, ...newErrors})
+    const [firstError] = Object.keys(newErrors)
+    if (firstError) {
+      fieldRefs[firstError].current?.focus()
+      setErrors(newErrors)
       return
     }
     setLoading(true)
@@ -92,7 +86,7 @@ export default function ContactForm() {
         import.meta.env.VITE_EMAIL_JS_USER_ID
       )
       setSuccessDialogOpen(true)
-      changeValues(initialValues)
+      setValues(initialValues)
     } catch (error: any) {
       setSnackbar({open: true, message: error?.text || t('other.error')})
     } finally {
@@ -103,7 +97,7 @@ export default function ContactForm() {
   const handleChange = ({
     target: {name, value},
   }: ChangeEvent<HTMLInputElement>) => {
-    changeValues({
+    setValues({
       ...values,
       [name]: value,
     })
@@ -129,9 +123,9 @@ export default function ContactForm() {
   return (
     <>
       <Animate
+        el="form"
         className="ContactForm"
         noValidate
-        el="form"
         effect="bottom"
         onSubmit={handleSubmit}
       >
@@ -147,7 +141,7 @@ export default function ContactForm() {
                 input: inputProps[field.name],
                 htmlInput: {
                   className: 'ContactForm-Value',
-                  ref: fieldElements[field.name],
+                  ref: fieldRefs[field.name],
                 },
               }}
               value={values.name}
@@ -165,7 +159,7 @@ export default function ContactForm() {
                 input: inputProps[field.email],
                 htmlInput: {
                   className: 'ContactForm-Value',
-                  ref: fieldElements[field.email],
+                  ref: fieldRefs[field.email],
                 },
               }}
               value={values.email}
@@ -183,7 +177,7 @@ export default function ContactForm() {
             slotProps={{
               inputLabel: inputLabelProps,
               input: inputProps[field.message],
-              htmlInput: {ref: fieldElements[field.message]},
+              htmlInput: {ref: fieldRefs[field.message]},
             }}
             value={values.message}
             error={errors.message}
@@ -192,8 +186,8 @@ export default function ContactForm() {
           <p>This site is protected by reCAPTCHA.</p>
         </div>
         <Button
+          className="ContactForm-Submit Button Button_contrast"
           fullWidth
-          className="ContactForm-Submit Button"
           type="submit"
           size="large"
           endIcon={<SendIcon />}
@@ -203,8 +197,8 @@ export default function ContactForm() {
           <Fade in={loading}>
             <div className="ContactForm-Loader">
               <CircularProgress
-                size="2.25rem"
                 className="ContactForm-Progress"
+                size="2.25rem"
               />
             </div>
           </Fade>

@@ -23,6 +23,12 @@ const common = {
 
 const EN = {
   title: common.title,
+  theme: {
+    light: 'Light',
+    dark: 'Dark',
+    switchToLight: 'Switch to light theme',
+    switchToDark: 'Switch to dark theme',
+  },
   month: {
     january: 'january',
     february: 'february',

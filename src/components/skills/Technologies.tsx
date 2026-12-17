@@ -34,16 +34,12 @@ export default function Technologies({
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
-  const handleExpand =
-    (tKey: TKey): (() => void) =>
-    () =>
-      setExpanded((state: TKey[]) =>
-        state.includes(tKey)
-          ? state.filter(item => item !== tKey)
-          : [...state, tKey]
-      )
-
   const isAllExpanded = expanded.length === TECHNOLOGY_GROUPS.length
+
+  const handleExpand = (tKey: TKey) => () =>
+    setExpanded(keys =>
+      keys.includes(tKey) ? keys.filter(key => key !== tKey) : [...keys, tKey]
+    )
 
   const handleExpandAll = () => {
     setExpanded(isAllExpanded ? [] : TECHNOLOGY_GROUPS.map(group => group.tKey))
@@ -74,8 +70,11 @@ export default function Technologies({
                 onChange={handleExpand(tKey)}
               >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                  <Stack className="Technologies-Title" component="h3">
-                    <Icon className="DarkAccentColor" fontSize="small" />
+                  <Stack component="h3" className="Technologies-Title">
+                    <Icon
+                      className="Colorful Colorful_muted"
+                      fontSize="small"
+                    />
                     {t(`skills.technologyGroup.${tKey}`)}
                   </Stack>
                 </AccordionSummary>

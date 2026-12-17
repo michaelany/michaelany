@@ -2,6 +2,7 @@ $max-content-width: 62.5rem;
 
 .Section {
   --section-panel-radius: calc(var(--mui-shape-borderRadius) * 2);
+  --section-ink-channel: var(--page-ink-channel);
 
   position: relative;
   padding: f.spacing(10) 10% f.spacing(18);
@@ -16,14 +17,14 @@ $max-content-width: 62.5rem;
   &_hasFooter {
     padding-bottom: f.spacing(4);
   }
+  .App_hasBackground &,
   &_colorful {
-    &::before {
-      @include m.pseudoGradient;
-    }
-    .App_color_accent &,
-    .App_color_alternate & {
-      background-color: var(--page-accent-color);
-    }
+    --section-ink-channel: var(--mui-palette-section-contrastTextChannel);
+
+    color: var(--mui-palette-section-contrastText);
+  }
+  &_colorful {
+    background-color: var(--section-background-color);
   }
   @include m.md {
     padding-inline: 7.5%;
@@ -64,5 +65,6 @@ $max-content-width: 62.5rem;
 
 .Section-Footer {
   display: grid;
+  color: var(--mui-palette-section-contrastText);
   gap: min(f.spacing(7), 10vh);
 }

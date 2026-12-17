@@ -8,6 +8,7 @@ import {
   SpaceDashboardRounded as AdminIcon,
   PhoneIphoneRounded as MobileAppIcon,
 } from '@mui/icons-material'
+import type {TFunction} from 'i18next'
 
 import './ProjectDetails.scss'
 import {Company, Section, Animate} from '#components/common'
@@ -15,10 +16,16 @@ import {COMPANY} from '#data/common'
 import TECHNOLOGIES from '#data/technologies'
 import {BLANK_LINK_PROPS} from '#utils/constants'
 import ProjectActions from './ProjectActions'
-import type {IProject, ITechnology} from '#utils/types'
+import type {IProject, TProjectType, ITechnology} from '#utils/types'
 
 interface IProjectDetailsProps {
   project: IProject
+}
+
+interface IProjectTypeChipProps {
+  project: IProject
+  type: TProjectType
+  t: TFunction
 }
 
 export default function ProjectDetails({project}: IProjectDetailsProps) {
@@ -53,25 +60,9 @@ export default function ProjectDetails({project}: IProjectDetailsProps) {
           icon={<CalendarIcon />}
           label={<time dateTime={`${project.year}`}>{project.year}</time>}
         />
-        {project.types.map(type => {
-          const Icon = project.mobileApp
-            ? MobileAppIcon
-            : PROJECT_TYPE_ICONS[type]
-
-          return (
-            <Chip
-              key={type}
-              component="li"
-              className={`Chip Chip_color_${project.color}`}
-              icon={<Icon />}
-              label={
-                project.mobileApp
-                  ? t('portfolio.mobileApp')
-                  : t(`portfolio.filter.${type}`)
-              }
-            />
-          )
-        })}
+        {project.types.map(type => (
+          <ProjectTypeChip key={type} project={project} type={type} t={t} />
+        ))}
       </Stack>
       <Animate el="p" className="ProjectDetails-Text">
         {t(`${projectKey}.description`, {
@@ -104,7 +95,23 @@ export default function ProjectDetails({project}: IProjectDetailsProps) {
   )
 }
 
-const PROJECT_TYPE_ICONS = {
+const ProjectTypeChip = ({project, type, t}: IProjectTypeChipProps) => {
+  const Icon = project.mobileApp ? MobileAppIcon : projectTypeIcon[type]
+  const label = project.mobileApp
+    ? t('portfolio.mobileApp')
+    : t(`portfolio.filter.${type}`)
+
+  return (
+    <Chip
+      component="li"
+      className={`Chip Chip_color_${project.color}`}
+      icon={<Icon />}
+      label={label}
+    />
+  )
+}
+
+const projectTypeIcon = {
   site: WebRoundedIcon,
   landing: LandingIcon,
   app: AppIcon,

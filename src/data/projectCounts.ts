@@ -1,4 +1,4 @@
-import {PROJECT_COLORS} from './contentColors'
+import {PROJECT_COLOR} from './contentColors'
 
 export const PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT = {
   goRentals: ['GO Rentals', 'TanGO', 'TanGO New'].length,
@@ -8,4 +8,4 @@ export const PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT = {
 
 export const PROJECTS_COUNT = Object.values(
   PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT
-).reduce((sum, count) => sum + count, Object.keys(PROJECT_COLORS).length)
+).reduce((sum, count) => sum + count, Object.keys(PROJECT_COLOR).length)

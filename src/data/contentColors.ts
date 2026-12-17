@@ -1,6 +1,6 @@
 import type {TColor} from '#utils/types'
 
-export const PROJECT_COLORS = {
+export const PROJECT_COLOR = {
   'go-rentals': 'red',
   'madfit-2': 'green',
   'best-me': 'red',
@@ -47,7 +47,7 @@ export const PROJECT_COLORS = {
   msp: 'blue',
 } satisfies Record<string, TColor>
 
-export const VIDEO_COLORS = {
+export const VIDEO_COLOR = {
   'day-in-a-life-montenegro': 'yellow',
   'my-dreamdesk': 'neutral',
   'day-in-a-life-new-zealand': 'blue',

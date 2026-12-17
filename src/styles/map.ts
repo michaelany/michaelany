@@ -1,11 +1,11 @@
-import {COLOR} from './tokens'
+import COLOR from './colors'
 
 const STYLES = [
   {
     elementType: 'geometry',
     stylers: [
       {
-        hue: COLOR.red,
+        hue: COLOR.accent.red,
       },
       {
         visibility: 'simplified',
@@ -25,7 +25,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: COLOR.grey,
+        color: COLOR.palette.light.text.tertiary,
       },
     ],
   },
@@ -43,7 +43,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: COLOR.grey,
+        color: COLOR.palette.light.text.tertiary,
       },
       {
         visibility: 'on',
@@ -76,7 +76,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: COLOR.grey,
+        color: COLOR.palette.light.text.tertiary,
       },
       {
         visibility: 'on',
@@ -100,7 +100,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
       {
         visibility: 'on',
@@ -112,7 +112,7 @@ const STYLES = [
     elementType: 'labels.text.stroke',
     stylers: [
       {
-        color: COLOR.green,
+        color: COLOR.accent.green,
       },
       {
         visibility: 'on',
@@ -127,7 +127,7 @@ const STYLES = [
     elementType: 'geometry',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
     ],
   },
@@ -144,7 +144,7 @@ const STYLES = [
     elementType: 'geometry',
     stylers: [
       {
-        color: COLOR.grey,
+        color: COLOR.gray[50],
       },
     ],
   },
@@ -153,7 +153,7 @@ const STYLES = [
     elementType: 'geometry.fill',
     stylers: [
       {
-        color: '#d8d8d8',
+        color: COLOR.gray[15],
       },
       {
         visibility: 'on',
@@ -174,7 +174,7 @@ const STYLES = [
     elementType: 'labels',
     stylers: [
       {
-        color: COLOR.yellow,
+        color: COLOR.accent.yellow,
       },
       {
         visibility: 'on',
@@ -195,7 +195,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: COLOR.green,
+        color: COLOR.accent.green,
       },
     ],
   },
@@ -204,7 +204,7 @@ const STYLES = [
     elementType: 'labels.text.stroke',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
       {
         visibility: 'on',
@@ -219,7 +219,7 @@ const STYLES = [
     elementType: 'geometry.stroke',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
       {
         visibility: 'on',
@@ -231,7 +231,7 @@ const STYLES = [
     elementType: 'geometry.fill',
     stylers: [
       {
-        color: COLOR.green,
+        color: COLOR.accent.green,
       },
       {
         visibility: 'on',
@@ -243,7 +243,7 @@ const STYLES = [
     elementType: 'geometry.stroke',
     stylers: [
       {
-        color: COLOR.green,
+        color: COLOR.accent.green,
       },
       {
         visibility: 'on',
@@ -255,7 +255,7 @@ const STYLES = [
     elementType: 'labels.text',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
     ],
   },
@@ -264,7 +264,7 @@ const STYLES = [
     elementType: 'labels.text.fill',
     stylers: [
       {
-        color: '#ffffff',
+        color: COLOR.white,
       },
     ],
   },
@@ -273,7 +273,7 @@ const STYLES = [
     elementType: 'labels.text.stroke',
     stylers: [
       {
-        color: COLOR.green,
+        color: COLOR.accent.green,
       },
       {
         visibility: 'on',
@@ -317,12 +317,42 @@ const STYLES = [
     elementType: 'geometry.fill',
     stylers: [
       {
-        color: '#efefef',
+        color: COLOR.map.light.water,
       },
       {
         visibility: 'on',
       },
     ],
+  },
+]
+
+export const DARK_MAP_STYLES = [
+  {
+    elementType: 'geometry',
+    stylers: [{color: COLOR.palette.dark.background.default}],
+  },
+  {
+    elementType: 'labels.text.fill',
+    stylers: [{color: COLOR.palette.dark.text.secondary}],
+  },
+  {
+    elementType: 'labels.text.stroke',
+    stylers: [{color: COLOR.palette.dark.background.default}],
+  },
+  {
+    featureType: 'road',
+    elementType: 'geometry',
+    stylers: [{color: COLOR.gray[60]}],
+  },
+  {
+    featureType: 'poi.park',
+    elementType: 'geometry',
+    stylers: [{color: COLOR.map.dark.park}],
+  },
+  {
+    featureType: 'water',
+    elementType: 'geometry',
+    stylers: [{color: COLOR.map.dark.water}],
   },
 ]
 

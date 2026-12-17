@@ -15,6 +15,12 @@ const common = {
 
 const RU = {
   title: common.title,
+  theme: {
+    light: 'Светлая',
+    dark: 'Тёмная',
+    switchToLight: 'Включить светлую тему',
+    switchToDark: 'Включить тёмную тему',
+  },
   month: {
     january: 'январь',
     february: 'февраль',

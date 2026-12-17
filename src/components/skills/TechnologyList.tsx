@@ -16,7 +16,7 @@ export default function TechnologyList({
   firstTechnologyActionRef,
 }: ITechnologyListProps) {
   return (
-    <Grid container component="ul">
+    <Grid component="ul" container>
       {technologies.map((technology, index) => (
         <Grid
           key={index}
@@ -26,9 +26,9 @@ export default function TechnologyList({
           <Tooltip title={technology.label}>
             <ButtonBase
               {...BLANK_LINK_PROPS}
-              focusRipple
               component="a"
-              className={`Technologies-Item ColorInteract ColorInteract_color_${technology.color}`}
+              className={`Technologies-Item ColorInteract ColorInteract_highlight ColorInteract_color_${technology.color}`}
+              focusRipple
               href={technology.href}
               aria-label={technology.label}
               action={index === 0 ? firstTechnologyActionRef : undefined}

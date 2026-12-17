@@ -5,8 +5,7 @@
 .CardLink {
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  background-color: white;
-  border-radius: var(--mui-shape-borderRadius);
+  background-color: var(--mui-palette-background-paper);
   transform-style: preserve-3d;
   &.MuiButtonBase-root {
     display: grid;
@@ -63,5 +62,7 @@
   padding-top: f.spacing(0.5);
   font-size: f.toRem(22);
   line-height: 1.2;
-  color: var(--card-accent-dark-color);
+  .ColorInteract_color_neutral & {
+    color: rgb(var(--accent-neutral-ink-channel));
+  }
 }

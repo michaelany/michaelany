@@ -4,119 +4,114 @@ Apply these conventions to new and changed code.
 
 ## React
 
-- Derive values from props and state during render when possible. Use
-  `memo`, `useMemo` and `useCallback` for a concrete performance or identity need.
-- Keep hooks unconditional. Return early for whole-component branches. When
-  only the content changes, share markup and transitions. Group elements
-  under the same condition, use ternaries for short alternatives and `&&` for
-  optional content.
-- Keep JSX focused on the rendered structure. Define named event handlers and
-  prepare derived lists or multi-line style objects before the return. Keep
-  short prop expressions and straightforward list rendering inline when they
-  are easy to read at the call site.
-- Preserve semantic HTML, using MUI's `component` prop where appropriate.
-  Keep keyboard navigation, focus states and responsive behaviour intact.
-- Pass `t: TFunction` to presentational children when the parent already
-  supplies translations. Independent components can use `useTranslation`.
+- Derive values during render. Use `memo`, `useMemo` and `useCallback` for
+  specific performance or identity needs.
+- Call hooks unconditionally. Return early for whole-component branches.
+  Otherwise share markup and transitions, group related conditions and use
+  ternaries for short alternatives or `&&` for optional content.
+- Prepare named handlers, derived lists and multi-line styles before returning
+  JSX. Keep simple prop expressions inline.
+- Use implicit returns for inline JSX callbacks, including `map`. If a callback
+  needs local variables or multiple statements, extract a local component for
+  rendering or a named function for the logic.
+- Preserve semantic HTML, keyboard navigation, focus and responsive behaviour.
+  Use MUI’s `component` prop where appropriate.
+- When the parent already has `t`, pass a translated string for a single label
+  or `t: TFunction` for multiple translations in a presentational child.
+  Independent components and those that need `i18n` can call `useTranslation`.
 
 ## Component Files
 
-- List third-party imports first. After a blank line, start project imports
-  with the component's SCSS file, if present.
-- Within a file, order imports, local types, the main component, local helpers
-  and module constants. Declare dependencies before use at module initialisation.
-- Export components with an inline function declaration. Assign wrapped
-  components to a `const` and export them at the bottom. Define JSX helpers
-  as arrow functions below the main component when they belong in the same file.
-  Give independently useful or shared components their own files.
-- Inside a component, put state, refs and other hooks before effects, followed
-  by handlers and render values. Move dependencies before the hooks that use
-  them, including refs that initialise state.
-- Use blank lines between groups and between adjacent functions and handlers.
-  Leave a blank line between local declarations and the component's JSX return.
-- Put common props such as `children`, `ref` and `className` near the start of
-  prop interfaces and destructuring. Group related props and put callbacks and
-  event handlers last.
-- Order JSX props as `key`, `ref`, `id`, `className`, shorthand booleans, other
-  props and handlers.
+- Import third-party modules first. After a blank line, start project imports
+  with the component’s SCSS file, if present.
+- Order local types, main component, helper functions and module constants
+  after imports. Declare dependencies before use at module initialisation.
+- Declare the main component’s prop types first, then helper components’ prop
+  types in component declaration order, followed by other local types.
+  Group interfaces and type aliases by purpose.
+- Export components as function declarations. Assign wrapped components to a
+  `const` and export them at the end. Define local JSX helpers as arrow functions
+  below the component. Give shared components their own files.
+- Order state, refs and other hooks before effects, then handlers and render
+  values. Initialise hook dependencies first.
+- Group related hook calls together. Do the same for related constants used
+  in rendering. Keep each group free of blank lines.
+- Treat each effect, function and event handler as a separate block. Leave
+  one blank line between groups and blocks, and before the final JSX return.
+- In prop types and destructuring, put `children`, `ref` and `className` near
+  the start, group related props and put callbacks last.
+- In JSX, order `key`, `ref`, `id`, the rendered element (`el` or `component`),
+  `className`, shorthand booleans, other props and handlers.
 
 ## Naming
 
-- Use the simplest clear name. Add a qualifier only to distinguish concepts
-  already in use.
-- Use consistent domain names in `camelCase`, singular names for collection
-  items and established short names such as `t`, `md` and `e`. Name related
-  helpers by action, as in `toRem` and `toResponsiveRem`.
-- Use `PascalCase` for components and match the `.tsx` filename to the main
-  component. Use contextual names for local helpers and include the domain
-  in separately used component names when it helps.
-- End ref names with `Ref` and name the referenced value after the entity, as
-  in `canvasRef` and `canvas`.
-- Name event parameters `e`, component handlers `handle<Action>` and callback
-  props `on<Action>`. Forward callbacks directly when no extra work is needed.
-  Keep handler names when passing them to props such as `onError`.
-- Start boolean variables with `is` and preserve names required by external
-  APIs. Name predicates for what they check, as in `hasError` or `canSubmit`.
-  Match state setters to their values, as in `[isOpen, setIsOpen]`, including
-  setters exposed by project APIs.
-- Use `I...` for interfaces, `I...Props` for props and `T...` for type aliases.
-  Keep import aliases that distinguish names, such as `MuiLink`.
-- Use `UPPER_SNAKE_CASE` for exported non-boolean data constants and
-  `camelCase` for unexported constants.
+- Use concise `camelCase` names and familiar abbreviations (`t`, `md`, `e`).
+  Name helpers by action, as in `toRem`.
+- Choose names by meaning. Prefer singular names for lookups
+  (`COLOR.accent`, `PROJECT_COLOR`) and individual items (`project`).
+  Use plurals for arrays (`PROJECTS`) and natural groups such as
+  `BLANK_LINK_PROPS`, `swiperOptions` and `project.images`. Within a group,
+  name members by role, as in `images.logo`, `images.desktop` and `images.mobile`.
+- Omit the entity name from local variables and props when the context makes
+  it clear. Use `expanded` and `setExpanded` in `Skills`. In the shared store,
+  use `expandedSkills` and `expandedCompanies` to distinguish the two lists.
+- Match the `.tsx` filename to the `PascalCase` component.
+- Use `IName` for interfaces, `INameProps` for props and `TName` for type aliases.
+  Keep distinguishing import aliases such as `MuiLink`.
+- Use `UPPER_SNAKE_CASE` for exported data constants, including boolean flags
+  such as `IS_NEW_YEAR_MODE`. Use `camelCase` for local constants.
+- Use `camelCase` for nested keys (`COLOR.palette.dark.background.paper`).
+  Keep component keys in `PascalCase` (`CONTACT_LINK.gitHub.Icon`) and preserve
+  keys required by data or external APIs.
+- Prefix local booleans with `is`, pair state and setters (`isOpen`, `setIsOpen`)
+  and name predicates by what they check (`hasError`, `canSubmit`).
+- Pair refs with their targets (`canvasRef`, `canvas`). Use `e` for events,
+  `handle<Action>` for handlers and `on<Action>` for callback props. Forward
+  callbacks directly when possible.
 
 ## SCSS
 
-- Keep the root font size at `100%`. Use `rem` text sizes that resolve to whole
-  CSS pixels at the default `16px` root. Define responsive sizes in typography
-  styles. Use unitless `line-height` in custom styles, allowing fractional results.
-- For gaps, margins and padding, use `theme.spacing()` or MUI spacing props in
-  React and `f.spacing()` in SCSS. One step is `0.5rem` (`8px` at the default
-  root). Let wide gutters adapt to available width.
-- Use `rem` for interface sizes, corner radii and layout breakpoints so they
-  follow the browser's base font size. Let text controls grow with their
-  content and wrap rows when the available space is too small.
-- Use `f.toRem()` when the whole-pixel value at the default root is easier to
-  read than the equivalent `rem` literal. Keep simple values such as `1.5rem`
-  inline.
-- Use `em` for sizes that should follow the local font, such as an inline icon
-  at `1em`. Use percentages and viewport units to constrain elements to the
-  available space. Use `px` for thin strokes, SVG coordinates and APIs that
-  require pixel values.
-- Use component-based block names with `.Block-Element` and
-  `.Block_modifier` for elements and modifiers.
-- Give each styled child its own component class and declare it at the top
-  level of the stylesheet. For library elements, assign
-  a slot class through the public API when possible. Otherwise scope descendant
-  selectors to the component and prefer documented library classes.
-- Put file-level variables after Sass imports, then functions, mixins and rules.
-  Keep related declarations and nested rules together. Separate top-level
-  blocks with a blank line.
-- Group modifiers that share a descendant rule. Use `&` for suffixes and
-  same-element selectors. Write descendant selectors directly.
-- Read theme values from MUI CSS variables. Define component-specific variables
-  in the owning stylesheet. Vite provides `v` for Sass tokens and breakpoints,
-  `f` for functions and `m` for mixins.
-- Put mixin calls first in a rule, with `m.hover` and breakpoint mixins last.
-- Use range syntax for custom width media queries, such as `(width <= 37.4375rem)`.
-- Follow existing responsive and retina image patterns. Use `m.retinaImg`
-  for decorative CSS backgrounds with standard and retina assets.
+- Vite provides `v` for Sass tokens and breakpoints, `f` for functions and `m`
+  for mixins. Read theme values from MUI CSS variables. Define local variables
+  in the owning stylesheet.
+- Keep the root font size at `100%`. Define responsive font sizes in the theme
+  or the relevant component styles.
+  Use `rem` font sizes that resolve to whole pixels at a `16px` root and unitless
+  line heights.
+- Use MUI spacing props or `theme.spacing()` in React and `f.spacing()` in SCSS
+  for gaps, margins and padding. One step is `0.5rem`. Adapt gutters to available
+  space and let controls grow or wrap.
+- Use `rem` for sizes, radii and breakpoints. Prefer `f.toRem()` when a pixel
+  value reads more clearly. Use `em` for font-relative sizes, percentages or
+  viewport units for constraints, and `px` for thin strokes, SVG and pixel APIs.
+- Keep `BREAKPOINT` in [tokens.ts](../src/styles/tokens.ts) and `$breakpoint_*`
+  in [_variables.scss](../src/styles/_variables.scss) in sync. Both define
+  inclusive upper bounds. Use range syntax such as `(width <= 37.4375rem)`.
+- Define `.Block-Element` classes at the top level and use `.Block_modifier`
+  for modifiers. Group modifiers with shared rules. Use `&` for suffixes.
+- Nest classes on the same element with `&`, as in
+  `.Header-Menu { &.MuiIconButton-root { … } }`. Keep grouped selectors
+  at the top level when they span different elements. Write descendants directly.
+- Prefer slot classes for library elements. Otherwise scope documented library
+  selectors to the component.
+- Order imports, variables, functions, mixins and rules. Separate top-level
+  blocks with blank lines. Put mixin calls first, except `m.hover` and
+  breakpoint mixins, which go last.
+- Follow existing responsive image patterns. Use `m.retinaImg` for decorative
+  backgrounds with standard and retina assets.
 
-## TypeScript and Content
+## TypeScript
 
-- Check the installed version and local type declarations before changing
-  third-party API usage. Use version-matched official docs as a secondary
-  source and other references as supplementary context. For MUI, use `mui-mcp`
-  when available and official MUI docs otherwise.
-- Follow the project's Prettier settings. Start comments with a lowercase
-  letter and omit the final period.
-- Group related module constants and order them from shared configuration to
-  component-specific values.
-- Put shorthand object properties first, preserving evaluation and override
-  order around spreads and computed keys. This also applies to JSX spreads.
-- Prefer `const`, clear inferred types and arrow functions for helpers and
-  callbacks. Use an expression body for a single operation when it preserves
-  the intended return value.
-- Handle the inputs and failures the feature supports today. Extract helpers
-  when they remove duplication or clarify responsibility.
-- Update both `src/translations/en.ts` and `src/translations/ru.ts` when adding
-  translatable text. Keep their keys aligned.
+- Use a default export when a file exports only the entity it is named for.
+  For data constants, put the export at the end, as in [colors.ts](../src/styles/colors.ts).
+- Before adding or changing library props or options, check the installed
+  version’s types and defaults, including project overrides. Omit settings
+  that repeat the effective default. Consult the implementation or matching
+  official docs when unclear. For MUI, prefer `mui-mcp` when available.
+- Follow Prettier settings. Start comments with a lowercase letter and omit
+  the final period.
+- Group constants from shared to specific. Put shorthand properties first
+  while preserving evaluation and override order for computed keys and spreads,
+  including JSX spreads.
+- Prefer `const`, inferred types and arrow functions for helpers and callbacks.
+  Use expression bodies for single operations when the return value is correct.

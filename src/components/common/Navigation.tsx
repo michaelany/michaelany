@@ -1,6 +1,7 @@
 import {useTranslation} from 'react-i18next'
 import {matchPath, NavLink, useLocation} from 'react-router-dom'
 import {Button, SvgIcon, Tab, Tabs} from '@mui/material'
+import {useColorScheme} from '@mui/material/styles'
 import {
   ArrowBackRounded as ArrowBackIcon,
   HomeRounded as HomeIcon,
@@ -10,12 +11,16 @@ import {
   WidgetsRounded as WidgetsIcon,
   SmartDisplayRounded as SmartDisplayIcon,
   MailRounded as MailIcon,
+  DarkModeRounded as DarkModeIcon,
+  LightModeRounded as LightModeIcon,
 } from '@mui/icons-material'
 import type {ComponentProps, CSSProperties} from 'react'
+import type {TFunction} from 'i18next'
 
 import './Navigation.scss'
+import EnIcon from '#assets/images/en.svg?react'
+import RuIcon from '#assets/images/ru.svg?react'
 import {ROUTE} from '#utils/constants'
-import LanguageButton from './LanguageButton'
 import Tooltip from './Tooltip'
 import type {TRoute} from '#utils/types'
 
@@ -23,17 +28,21 @@ interface INavigationProps {
   onClose?: () => void
 }
 
-interface INavLink {
-  tKey: string
-  to: TRoute
-  Icon: typeof SvgIcon
-}
-
 interface INavigationTabProps {
   value: TRoute
   title: string
   Icon: typeof SvgIcon
   onClick?: () => void
+}
+
+interface IThemeButtonProps {
+  t: TFunction
+}
+
+interface INavLink {
+  tKey: string
+  to: TRoute
+  Icon: typeof SvgIcon
 }
 
 export default function Navigation({onClose}: INavigationProps) {
@@ -77,6 +86,7 @@ export default function Navigation({onClose}: INavigationProps) {
         ))}
       </Tabs>
       <hr className="Navigation-Divider" />
+      <ThemeButton t={t} />
       <LanguageButton />
     </nav>
   )
@@ -86,8 +96,8 @@ const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
   <Tooltip title={title} placement="right">
     <Tab
       {...props}
-      className="Navigation-Button"
       component={NavLink}
+      className="Navigation-Button"
       nativeButton={false}
       to={props.value}
       icon={<Icon fontSize="inherit" />}
@@ -117,6 +127,56 @@ const NavigationIndicator = ({style}: ComponentProps<'span'>) => {
         />
       ))}
     </span>
+  )
+}
+
+const ThemeButton = ({t}: IThemeButtonProps) => {
+  const {colorScheme, setMode} = useColorScheme()
+
+  const isDark = colorScheme === 'dark'
+
+  const handleThemeSwitch = () => setMode(isDark ? 'light' : 'dark')
+
+  const Icon = isDark ? DarkModeIcon : LightModeIcon
+  const title = t(isDark ? 'theme.dark' : 'theme.light')
+  const label = t(isDark ? 'theme.switchToLight' : 'theme.switchToDark')
+
+  return (
+    <Tooltip title={title} placement="right">
+      <Button
+        className="Navigation-Button"
+        fullWidth
+        aria-label={label}
+        onClick={handleThemeSwitch}
+      >
+        <Icon fontSize="inherit" />
+      </Button>
+    </Tooltip>
+  )
+}
+
+const LanguageButton = () => {
+  const {t, i18n} = useTranslation()
+
+  const isRussian = i18n.resolvedLanguage === 'ru'
+
+  const handleLanguageSwitch = () =>
+    i18n.changeLanguage(isRussian ? 'en' : 'ru')
+
+  const Icon = isRussian ? RuIcon : EnIcon
+  const title = t('title.language')
+
+  return (
+    <Tooltip title={title} placement="right">
+      <Button
+        className="Navigation-Button"
+        fullWidth
+        aria-label={title}
+        onClick={handleLanguageSwitch}
+      >
+        <Icon className="Navigation-LanguageIcon" />
+      </Button>
+    </Tooltip>
   )
 }
 

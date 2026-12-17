@@ -30,7 +30,7 @@ export default function Copyright() {
         {t('copyright.crafted')}{' '}
         <Link
           {...BLANK_LINK_PROPS}
-          className="Link Link_white"
+          className="Link"
           href={CONTACT_LINK.gitHub.href}
         >
           {t('copyright.me')}

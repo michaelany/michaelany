@@ -1,8 +1,8 @@
 .Message {
   .MuiSnackbarContent-root {
-    background-color: white;
+    background-color: var(--mui-palette-background-paper);
     color: var(--mui-palette-text-primary);
-    border: 1px solid var(--mui-palette-text-primary);
+    border: var(--popup-border);
     padding: f.spacing(1) min(f.spacing(2), 5vw);
     min-width: min(f.toRem(330), 100%);
     @include m.xs {
@@ -19,12 +19,16 @@
   }
 }
 
-.Message-Close.MuiIconButton-root {
-  flex-shrink: 0;
-  margin-left: auto;
-  padding: min(f.spacing(1), 3vw);
+.Message-Close {
+  &.MuiIconButton-root {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: min(f.spacing(1), 3vw);
+  }
 }
 
-.Message-CloseIcon.MuiSvgIcon-root {
-  font-size: min(2rem, 8vw);
+.Message-CloseIcon {
+  &.MuiSvgIcon-root {
+    font-size: min(2rem, 8vw);
+  }
 }

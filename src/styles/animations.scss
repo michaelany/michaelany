@@ -1,11 +1,11 @@
 $effect_delta: 0.75rem;
 $alternate-colors: (
   from: blue,
-  16.66%: green,
-  33.33%: grass,
-  50%: red,
-  66.66%: yellow,
-  83.33%: violet,
+  14.5%: green,
+  27.5%: grass,
+  46.5%: yellow,
+  64.5%: red,
+  86.5%: violet,
   to: blue,
 );
 
@@ -63,6 +63,7 @@ $alternate-colors: (
 @keyframes alternateColor {
   @each $stop, $color in $alternate-colors {
     #{$stop} {
+      --section-background-color: var(--mui-palette-section-#{$color});
       color: var(--mui-palette-#{$color}-main);
     }
   }

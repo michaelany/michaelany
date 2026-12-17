@@ -1,7 +1,3 @@
-.Video-Content {
-  color: white;
-}
-
 .Video-Player {
   @include m.animation(fadeInZoomOutSm);
   background-color: black;

@@ -6,16 +6,6 @@
   position: $pos;
 }
 
-@mixin pseudoGradient() {
-  @include pseudo;
-  background-image: linear-gradient(180deg, rgba(black, 0), rgba(black, 0.1));
-  pointer-events: none;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-}
-
 @mixin retinaImg($path, $file, $basePath: '/src') {
   background-image: url('#{$basePath}/#{$path}.#{$file}');
   @media (min-resolution: 2dppx) {
@@ -33,6 +23,23 @@
     &:active {
       @content;
     }
+  }
+}
+
+@mixin accentControl($accent, $ink) {
+  --control-weight: var(--accent-fill-weight);
+
+  color: rgb($ink);
+  background-color: color-mix(
+    in srgb,
+    $accent var(--control-weight),
+    transparent
+  );
+  &.Mui-focusVisible {
+    --control-weight: var(--accent-hover-weight);
+  }
+  @include hover {
+    --control-weight: var(--accent-hover-weight);
   }
 }
 

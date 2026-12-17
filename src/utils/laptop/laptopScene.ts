@@ -21,7 +21,8 @@ import {TrackballControls} from 'three/addons/controls/TrackballControls.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 import {BANNER_IMAGES} from '#data/banner'
-import {COLOR, DURATION} from '#styles/tokens'
+import COLOR from '#styles/colors'
+import {DURATION} from '#styles/tokens'
 import {loadLaptopModel} from './loadLaptopModel'
 
 interface ILaptopSceneOptions {
@@ -111,7 +112,7 @@ const createScreen = () => {
     screenCanvas.width,
     screenCanvas.height
   )
-  screenBackground.addColorStop(0, COLOR.charcoal)
+  screenBackground.addColorStop(0, COLOR.gray[90])
   screenBackground.addColorStop(1, '#10151d')
   const texture = new CanvasTexture(screenCanvas)
   texture.colorSpace = SRGBColorSpace
@@ -237,16 +238,16 @@ export const createLaptopScene = async ({
 }: ILaptopSceneOptions) => {
   signal.throwIfAborted()
   const renderer = new WebGLRenderer({canvas, alpha: true, antialias: true})
-  const events = new AbortController()
-  const eventOptions = {signal: events.signal}
-  const pointerOptions = {capture: true, signal: events.signal}
+  const controller = new AbortController()
+  const eventOptions = {signal: controller.signal}
+  const pointerOptions = {capture: true, signal: controller.signal}
   const cleanups: (() => void)[] = []
   let isDisposed = false
   let frame = 0
   const dispose = () => {
     if (isDisposed) return
     isDisposed = true
-    events.abort()
+    controller.abort()
     cancelAnimationFrame(frame)
     cleanups.reverse().forEach(cleanup => cleanup())
     renderer.dispose()
@@ -256,7 +257,7 @@ export const createLaptopScene = async ({
   try {
     signal.addEventListener('abort', dispose, {
       once: true,
-      signal: events.signal,
+      signal: controller.signal,
     })
     const handleContextLoss = (e: Event) => {
       e.preventDefault()
@@ -282,10 +283,10 @@ export const createLaptopScene = async ({
     )
     cleanups.push(() => screen.texture.dispose())
 
-    const firstImage = loadImage(BANNER_IMAGES[0], events.signal)
-    const model = await loadLaptopModel(events.signal)
+    const firstImage = loadImage(BANNER_IMAGES[0], controller.signal)
+    const model = await loadLaptopModel(controller.signal)
     if (isDisposed) model.dispose()
-    events.signal.throwIfAborted()
+    controller.signal.throwIfAborted()
     cleanups.push(model.dispose)
     const {
       laptop,
@@ -316,7 +317,7 @@ export const createLaptopScene = async ({
       room.dispose()
       pmrem.dispose()
     }
-    scene.add(new HemisphereLight(COLOR.white, COLOR.charcoal, 2))
+    scene.add(new HemisphereLight(COLOR.white, COLOR.gray[90], 2))
     const light = new DirectionalLight(COLOR.white, 3)
     light.position.set(-3, 6, 5)
     scene.add(light)
@@ -831,7 +832,7 @@ export const createLaptopScene = async ({
       )
       resolutionQuery.addEventListener('change', watchPixelRatio, {
         once: true,
-        signal: events.signal,
+        signal: controller.signal,
       })
       resetFrameTiming()
       updateResolution()
@@ -879,13 +880,13 @@ export const createLaptopScene = async ({
     const loadRemainingImages = () => {
       Promise.all(
         BANNER_IMAGES.slice(firstImageIndex + 1).map(src =>
-          loadImage(src, events.signal, true)
+          loadImage(src, controller.signal, true)
         )
-      ).then(loaded => {
+      ).then(loadedImages => {
         if (isDisposed) return
-        const remaining = loaded.filter(image => image !== null)
-        if (!remaining.length) return
-        images.push(...remaining)
+        const remainingImages = loadedImages.filter(image => image !== null)
+        if (!remainingImages.length) return
+        images.push(...remainingImages)
         elapsed = 0
         slidesPauseAt = null
         invalidate()
@@ -1029,22 +1030,22 @@ export const createLaptopScene = async ({
 
     let loadedImage = await firstImage
     while (!loadedImage && ++firstImageIndex < BANNER_IMAGES.length) {
-      events.signal.throwIfAborted()
+      controller.signal.throwIfAborted()
       loadedImage = await loadImage(
         BANNER_IMAGES[firstImageIndex],
-        events.signal
+        controller.signal
       )
     }
-    events.signal.throwIfAborted()
+    controller.signal.throwIfAborted()
     if (!loadedImage) throw new Error('Laptop screen images are unavailable')
     images.push(loadedImage)
 
     drawScreen()
     await renderer.compileAsync(scene, camera)
-    events.signal.throwIfAborted()
+    controller.signal.throwIfAborted()
     renderer.render(scene, camera)
     updateHotspot(camera)
-    events.signal.throwIfAborted()
+    controller.signal.throwIfAborted()
 
     const visibilityObserver = new IntersectionObserver(entries => {
       isVisible = entries.some(entry => entry.isIntersecting)
@@ -1055,7 +1056,7 @@ export const createLaptopScene = async ({
     window.addEventListener('scroll', handleScroll, {
       passive: true,
       capture: true,
-      signal: events.signal,
+      signal: controller.signal,
     })
     cleanups.push(() => visibilityObserver.disconnect())
     return {

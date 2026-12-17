@@ -29,7 +29,10 @@ $icon-size: 2rem;
   border-radius: $button-size;
   .Drawer-Paper & {
     pointer-events: auto;
-    background-color: var(--page-background-color, white);
+    background-color: var(
+      --page-background-color,
+      var(--mui-palette-background-default)
+    );
     transition: background-color var(--mui-duration-standard)
       var(--mui-easing-inOut);
   }
@@ -54,8 +57,8 @@ $icon-size: 2rem;
   .App_color_alternate &.Colorful {
     transition-property: background-color;
   }
-  .App_color_white & {
-    color: rgba(white, v.$dark-alfa);
+  .App_hasBackground & {
+    color: var(--page-accent-color);
   }
   & > .MuiTouchRipple-root {
     z-index: 1;
@@ -101,7 +104,7 @@ $icon-size: 2rem;
 
 .Navigation-Button.Mui-selected > .MuiTouchRipple-root,
 .Navigation-IndicatorIcon {
-  color: var(--page-background-color, white);
+  color: var(--page-background-color, var(--mui-palette-background-default));
 }
 
 .Navigation-Divider {
@@ -112,4 +115,9 @@ $icon-size: 2rem;
   border-radius: 1px;
   color: inherit;
   background-color: var(--navigation-border-color);
+}
+
+.Navigation-LanguageIcon {
+  width: 1.75rem;
+  height: auto;
 }

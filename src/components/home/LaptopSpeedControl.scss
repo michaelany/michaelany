@@ -8,14 +8,16 @@ $control-size: 2.75rem;
   z-index: 3;
 }
 
-.LaptopSpeedControl-Panel.MuiPaper-root {
-  width: 18rem;
-  max-width: calc(100vw - min(f.spacing(4), 10vw));
-  max-height: calc(100dvh - min(f.spacing(4), 10vh));
-  padding: min(f.spacing(2), 5vw);
-  overflow: auto;
-  border: 1px solid var(--mui-palette-text-primary);
-  border-radius: var(--section-panel-radius);
+.LaptopSpeedControl-Panel {
+  &.MuiPaper-root {
+    width: 18rem;
+    max-width: calc(100vw - min(f.spacing(4), 10vw));
+    max-height: calc(100dvh - min(f.spacing(4), 10vh));
+    padding: min(f.spacing(2), 5vw);
+    overflow: auto;
+    border: var(--popup-border);
+    border-radius: var(--section-panel-radius);
+  }
 }
 
 .LaptopSpeedControl-Value {
@@ -27,25 +29,28 @@ $control-size: 2.75rem;
   font-variant-numeric: tabular-nums;
 }
 
-.LaptopSpeedControl-Row.MuiStack-root {
-  gap: min(f.spacing(2), 5vw);
-  > .MuiSlider-root {
-    flex: 1 1 2rem;
+.LaptopSpeedControl-Row {
+  &.MuiStack-root {
+    gap: min(f.spacing(2), 5vw);
+    > .MuiSlider-root {
+      flex: 1 1 2rem;
+    }
   }
 }
 
-.LaptopSpeedControl-Adjust.MuiFab-root {
-  flex-shrink: 0;
-  background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.06);
-  color: inherit;
-  &.Mui-focusVisible {
-    background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
-  }
-  &.Mui-disabled {
-    color: rgb(var(--mui-palette-text-primaryChannel) / 0.3);
-  }
-  @include m.hover {
-    background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
+.LaptopSpeedControl-Adjust {
+  &.MuiFab-root {
+    flex-shrink: 0;
+    &:enabled {
+      background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.06);
+      color: inherit;
+    }
+    &.Mui-focusVisible {
+      background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
+    }
+    @include m.hover {
+      background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
+    }
   }
 }
 
@@ -56,33 +61,35 @@ $control-size: 2.75rem;
   margin-top: f.spacing(1.5);
 }
 
-.LaptopSpeedControl-Preset.MuiButton-root {
-  flex: 1 0 auto;
-  min-width: $control-size;
-  min-height: $control-size;
-  padding: 0 f.spacing(0.5);
-  border-color: var(--mui-palette-neutral-light);
-  font-size: var(--mui-fontSize-small);
-  white-space: nowrap;
-  &::after {
-    @include m.pseudo;
-    z-index: 1;
-    inset: -1px;
-    border: 1px solid var(--mui-palette-text-primary);
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--mui-duration-short) var(--mui-easing-inOut);
-  }
-  &.Mui-focusVisible {
-    background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
+.LaptopSpeedControl-Preset {
+  &.MuiButton-root {
+    flex: 1 0 auto;
+    min-width: $control-size;
+    min-height: $control-size;
+    padding: 0 f.spacing(0.5);
+    border-color: var(--mui-palette-border-strong);
+    font-size: var(--mui-fontSize-small);
+    white-space: nowrap;
     &::after {
-      opacity: 1;
+      @include m.pseudo;
+      z-index: 1;
+      inset: -1px;
+      border: 1px solid var(--mui-palette-border-focus);
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--mui-duration-short) var(--mui-easing-inOut);
     }
-  }
-  @include m.hover {
-    &::after {
-      opacity: 1;
+    &.Mui-focusVisible {
+      background-color: rgb(var(--mui-palette-text-primaryChannel) / 0.12);
+      &::after {
+        opacity: 1;
+      }
+    }
+    @include m.hover {
+      &::after {
+        opacity: 1;
+      }
     }
   }
 }

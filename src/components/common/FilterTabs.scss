@@ -39,11 +39,11 @@
     width: max-content;
     gap: var(--tabs-gap);
     padding: var(--tabs-gap);
-    border: 1px solid rgba(white, 0.5);
+    border: 1px solid rgb(var(--page-accent-channel) / 0.5);
     border-radius: var(--tabs-radius);
   }
   .MuiTab-root {
-    color: rgba(white, v.$dark-alfa);
+    color: var(--page-accent-color);
     border-radius: var(--tabs-radius);
     transition: background-color var(--mui-duration-short)
       var(--mui-easing-inOut);
@@ -95,7 +95,7 @@
   padding-inline-start: var(--tabs-content-offset);
   pointer-events: none;
   color: var(--tabs-selected-color);
-  background-color: white;
+  background-color: var(--page-accent-color);
   clip-path: inset(
     0 calc(100% - var(--tabs-end)) 0 var(--tabs-start) round var(--tabs-radius)
   );
