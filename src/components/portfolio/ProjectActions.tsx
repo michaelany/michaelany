@@ -1,7 +1,7 @@
 import {useTranslation} from 'react-i18next'
 import {Button} from '@mui/material'
 import {VisibilityRounded as VisibilityIcon} from '@mui/icons-material'
-import type {ReactNode} from 'react'
+import type {ReactNode, ReactElement} from 'react'
 
 import './ProjectActions.scss'
 import SevenGlyphsIcon from '#assets/icons/7glyphs.svg?react'
@@ -11,12 +11,12 @@ import GooglePlayIcon from '#assets/icons/googleplay.svg?react'
 import {Animate} from '#components/common'
 import {FEATURE} from '#data/common'
 import {BLANK_LINK_PROPS} from '#utils/constants'
-import type {TCompanyName} from '#utils/types'
+import type {IProject, TCompanyName} from '#utils/types'
 
 interface IProjectActionsProps {
   url?: string
   details?: string
-  stores?: string[]
+  stores?: IProject['stores']
   companyName: TCompanyName
 }
 
@@ -31,7 +31,7 @@ export default function ProjectActions({
   details,
   stores,
   companyName,
-}: IProjectActionsProps) {
+}: IProjectActionsProps): ReactElement | null {
   const {t} = useTranslation()
 
   if (!url && !details && !stores) return null
@@ -65,7 +65,7 @@ export default function ProjectActions({
   )
 }
 
-const Link = ({children, href, icon}: ILinkProps) => (
+const Link = ({children, href, icon}: ILinkProps): ReactElement => (
   <Animate className="ProjectActions-Link">
     <Button
       {...BLANK_LINK_PROPS}

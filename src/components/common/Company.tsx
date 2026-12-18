@@ -1,6 +1,6 @@
 import cn from 'clsx'
 import {ButtonBase} from '@mui/material'
-import type {MouseEvent} from 'react'
+import type {MouseEvent, ReactElement} from 'react'
 
 import './Company.scss'
 import {BLANK_LINK_PROPS} from '#utils/constants'
@@ -17,7 +17,7 @@ export default function Company({
   color,
   href,
   image,
-}: ICompanyProps) {
+}: ICompanyProps): ReactElement {
   return (
     <Tooltip title={title}>
       <ButtonBase

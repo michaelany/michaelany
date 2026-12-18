@@ -1,6 +1,6 @@
 import {useTranslation} from 'react-i18next'
 import {matchPath, NavLink, useLocation} from 'react-router-dom'
-import {Button, SvgIcon, Tab, Tabs} from '@mui/material'
+import {Button, Tab, Tabs} from '@mui/material'
 import {useColorScheme} from '@mui/material/styles'
 import {
   ArrowBackRounded as ArrowBackIcon,
@@ -14,7 +14,7 @@ import {
   DarkModeRounded as DarkModeIcon,
   LightModeRounded as LightModeIcon,
 } from '@mui/icons-material'
-import type {ComponentProps, CSSProperties} from 'react'
+import type {ComponentProps, CSSProperties, ReactElement} from 'react'
 import type {TFunction} from 'i18next'
 
 import './Navigation.scss'
@@ -22,7 +22,7 @@ import EnIcon from '#assets/images/en.svg?react'
 import RuIcon from '#assets/images/ru.svg?react'
 import {ROUTE} from '#utils/constants'
 import Tooltip from './Tooltip'
-import type {TRoute} from '#utils/types'
+import type {TRoute, TSvgIcon} from '#utils/types'
 
 interface INavigationProps {
   onClose?: () => void
@@ -31,7 +31,7 @@ interface INavigationProps {
 interface INavigationTabProps {
   value: TRoute
   title: string
-  Icon: typeof SvgIcon
+  Icon: TSvgIcon
   onClick?: () => void
 }
 
@@ -40,12 +40,12 @@ interface IThemeButtonProps {
 }
 
 interface INavLink {
-  tKey: string
+  tKey: keyof typeof ROUTE
   to: TRoute
-  Icon: typeof SvgIcon
+  Icon: TSvgIcon
 }
 
-export default function Navigation({onClose}: INavigationProps) {
+export default function Navigation({onClose}: INavigationProps): ReactElement {
   const {t} = useTranslation()
   const {pathname} = useLocation()
 
@@ -92,7 +92,11 @@ export default function Navigation({onClose}: INavigationProps) {
   )
 }
 
-const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
+const NavigationTab = ({
+  title,
+  Icon,
+  ...props
+}: INavigationTabProps): ReactElement => (
   <Tooltip title={title} placement="right">
     <Tab
       {...props}
@@ -106,7 +110,9 @@ const NavigationTab = ({title, Icon, ...props}: INavigationTabProps) => (
   </Tooltip>
 )
 
-const NavigationIndicator = ({style}: ComponentProps<'span'>) => {
+const NavigationIndicator = ({
+  style,
+}: ComponentProps<'span'>): ReactElement | null => {
   const {top, height} = style ?? {}
 
   if (typeof top !== 'number' || typeof height !== 'number' || height <= 0) {
@@ -130,7 +136,7 @@ const NavigationIndicator = ({style}: ComponentProps<'span'>) => {
   )
 }
 
-const ThemeButton = ({t}: IThemeButtonProps) => {
+const ThemeButton = ({t}: IThemeButtonProps): ReactElement => {
   const {colorScheme, setMode} = useColorScheme()
 
   const isDark = colorScheme === 'dark'
@@ -155,12 +161,12 @@ const ThemeButton = ({t}: IThemeButtonProps) => {
   )
 }
 
-const LanguageButton = () => {
+const LanguageButton = (): ReactElement => {
   const {t, i18n} = useTranslation()
 
   const isRussian = i18n.resolvedLanguage === 'ru'
 
-  const handleLanguageSwitch = () =>
+  const handleLanguageSwitch = (): Promise<TFunction> =>
     i18n.changeLanguage(isRussian ? 'en' : 'ru')
 
   const Icon = isRussian ? RuIcon : EnIcon

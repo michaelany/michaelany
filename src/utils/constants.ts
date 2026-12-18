@@ -3,37 +3,9 @@ import {differenceInYears, format} from 'date-fns'
 import {BREAKPOINT, toRem} from '#styles/tokens'
 import PROJECT_META from '#data/projectMeta'
 import VIDEOS from '#data/videos'
-import type {
-  TRoute,
-  TColor,
-  TPageColor,
-  TProjectFilter,
-  TEffect,
-} from '#utils/types'
+import type {TColor, TPageColor, TProjectFilter, TEffect} from '#utils/types'
 
-interface IRoute {
-  home: TRoute
-  about: TRoute
-  skills: TRoute
-  experience: TRoute
-  portfolio: TRoute
-  blog: TRoute
-  contact: TRoute
-}
-
-interface IQueryBreakpoint {
-  xs: string
-  sm: string
-  md: string
-  lg: string
-}
-
-interface IBlankLinkProps {
-  target: string
-  rel: string
-}
-
-export const ROOT = document.getElementById('root') as HTMLElement
+export const ROOT = document.getElementById('root')!
 
 export const IS_MOBILE_DEVICE = [
   /Android/i,
@@ -43,7 +15,7 @@ export const IS_MOBILE_DEVICE = [
   /iPod/i,
   /BlackBerry/i,
   /Windows Phone/i,
-].some((device: RegExp) => navigator.userAgent.match(device))
+].some(device => navigator.userAgent.match(device))
 
 export const FIRST_WEBSITE_AGE = 13
 
@@ -63,7 +35,7 @@ export const YEARS_OF_EXPERIENCE =
 export const YEARS_OF_RELOCATION =
   differenceInYears(TODAY, CAREER_START_DATE) + 1
 
-export const ROUTE: IRoute = {
+export const ROUTE = {
   home: '/',
   about: '/about',
   skills: '/skills',
@@ -71,7 +43,7 @@ export const ROUTE: IRoute = {
   portfolio: '/portfolio',
   blog: '/blog',
   contact: '/contact',
-}
+} as const
 
 export const PROJECT_FILTERS: TProjectFilter[] = [
   'all',
@@ -103,14 +75,14 @@ export const PATH_BACKGROUND_COLOR: Partial<Record<string, TColor>> = {
   ),
 }
 
-export const QUERY_BREAKPOINT: IQueryBreakpoint = {
+export const QUERY_BREAKPOINT = {
   xs: `(width <= ${toRem(BREAKPOINT.xs)})`,
   sm: `(width <= ${toRem(BREAKPOINT.sm)})`,
   md: `(width <= ${toRem(BREAKPOINT.md)})`,
   lg: `(width <= ${toRem(BREAKPOINT.lg)})`,
 }
 
-export const BLANK_LINK_PROPS: IBlankLinkProps = {
+export const BLANK_LINK_PROPS = {
   target: '_blank',
   rel: 'noopener noreferrer',
 }

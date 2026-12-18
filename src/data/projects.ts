@@ -53,7 +53,7 @@ const commonLogo = {
     publicImg('logos/lazyaz.png'),
     publicImg('logos/lazyaz@2x.png'),
   ],
-}
+} satisfies Record<string, IProjectSummary['logo']>
 
 const projectSummaries: Record<
   TProjectName,

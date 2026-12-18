@@ -1,6 +1,6 @@
-import {useState} from 'react'
+import {useState, type ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
-import SwiperCore from 'swiper'
+import type SwiperCore from 'swiper'
 import {useMediaQuery} from '@mui/material'
 import type {TFunction} from 'i18next'
 
@@ -8,7 +8,7 @@ import './ProjectAssets.scss'
 import {Animate, Section} from '#components/common'
 import {ROUTE, QUERY_BREAKPOINT} from '#utils/constants'
 import Carousel from './Carousel'
-import type {IProject, IProjectImages} from '#utils/types'
+import type {IProject, IProjectImages, TProjectName} from '#utils/types'
 
 interface IProjectAssetsProps {
   project: IProject
@@ -17,11 +17,13 @@ interface IProjectAssetsProps {
 interface IScreenshotsProps {
   t: TFunction
   md: boolean
-  name: string
+  name: TProjectName
   images: IProjectImages
 }
 
-export default function ProjectAssets({project}: IProjectAssetsProps) {
+export default function ProjectAssets({
+  project,
+}: IProjectAssetsProps): ReactElement {
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
@@ -54,9 +56,14 @@ export default function ProjectAssets({project}: IProjectAssetsProps) {
   )
 }
 
-const Screenshots = ({t, md, name, images}: IScreenshotsProps) => {
-  const [firstSwiper, setFirstSwiper] = useState<SwiperCore>({} as SwiperCore)
-  const [secondSwiper, setSecondSwiper] = useState<SwiperCore>({} as SwiperCore)
+const Screenshots = ({
+  t,
+  md,
+  name,
+  images,
+}: IScreenshotsProps): ReactElement => {
+  const [firstSwiper, setFirstSwiper] = useState<SwiperCore | null>(null)
+  const [secondSwiper, setSecondSwiper] = useState<SwiperCore | null>(null)
 
   return (
     <>
@@ -67,7 +74,7 @@ const Screenshots = ({t, md, name, images}: IScreenshotsProps) => {
           name={name}
           images={images.desktop}
           swiper={secondSwiper}
-          setSwiper={setFirstSwiper}
+          onSwiper={setFirstSwiper}
         />
       )}
       {images.mobile && (
@@ -79,7 +86,7 @@ const Screenshots = ({t, md, name, images}: IScreenshotsProps) => {
           name={name}
           images={images.mobile}
           swiper={firstSwiper}
-          setSwiper={setSecondSwiper}
+          onSwiper={setSecondSwiper}
         />
       )}
     </>

@@ -1,4 +1,4 @@
-import {Fragment} from 'react'
+import {Fragment, type ReactElement} from 'react'
 import {Link} from 'react-router-dom'
 import cn from 'clsx'
 import {
@@ -22,16 +22,16 @@ import type {TFunction} from 'i18next'
 import './Job.scss'
 import {Tooltip, Company} from '#components/common'
 import {getPeriodDateTime, tPeriodPart} from '#utils/helpers'
-import TECHNOLOGIES from '#data/technologies'
+import {getTechnology} from '#data/technologies'
 import PROJECTS from '#data/projects'
 import {PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT} from '#data/projectCounts'
 import {ROUTE} from '#utils/constants'
 import type {
   IJob,
   IJobFeature,
-  ITechnology,
   TKey,
-  TKeyObject,
+  TOccupation,
+  TTechnologyName,
   TCompanyName,
 } from '#utils/types'
 
@@ -45,7 +45,7 @@ interface IJobProps {
 interface IOccupationsProps {
   t: TFunction
   current?: boolean
-  occupations: TKey[]
+  occupations: TOccupation[]
 }
 
 interface IFeaturesProps {
@@ -55,12 +55,12 @@ interface IFeaturesProps {
 
 interface IProjectsProps {
   t: TFunction
-  companyName: string
+  companyName: TCompanyName
 }
 
 interface IToolsProps {
   t: TFunction
-  tools: string[]
+  tools: TTechnologyName[]
 }
 
 interface IBlockProps {
@@ -69,7 +69,12 @@ interface IBlockProps {
   items: TKey[]
 }
 
-export default function Job({job, t, expanded, onExpand}: IJobProps) {
+export default function Job({
+  job,
+  t,
+  expanded,
+  onExpand,
+}: IJobProps): ReactElement {
   const handleExpandToggle = () => onExpand(job.name)
 
   const hasProjects = job.name !== 'mVideo' && job.name !== 'goRentals'
@@ -102,8 +107,15 @@ export default function Job({job, t, expanded, onExpand}: IJobProps) {
   )
 }
 
-const Occupations = ({t, current, occupations}: IOccupationsProps) => {
-  const renderOccupation = (occupation: TKey, index: number) => {
+const Occupations = ({
+  t,
+  current,
+  occupations,
+}: IOccupationsProps): ReactElement => {
+  const renderOccupation = (
+    occupation: TOccupation,
+    index: number
+  ): ReactElement => {
     const isLatest = index === 0
     const isCurrent = isLatest && current
 
@@ -137,7 +149,7 @@ const Occupations = ({t, current, occupations}: IOccupationsProps) => {
   )
 }
 
-const Features = ({t, features}: IFeaturesProps) => (
+const Features = ({t, features}: IFeaturesProps): ReactElement => (
   <Stack component="ul" sx={{justifyContent: 'center', mb: 3}}>
     {features.map(({Icon, ...feature}, index) => (
       <Chip
@@ -169,7 +181,7 @@ const Features = ({t, features}: IFeaturesProps) => (
   </Stack>
 )
 
-const Projects = ({t, companyName}: IProjectsProps) => {
+const Projects = ({t, companyName}: IProjectsProps): ReactElement => {
   const projects = PROJECTS.filter(
     project => project.companyName === companyName
   )
@@ -217,10 +229,8 @@ const Projects = ({t, companyName}: IProjectsProps) => {
   )
 }
 
-const Tools = ({t, tools}: IToolsProps) => {
-  const technologies: ITechnology[] = tools.map(
-    tool => TECHNOLOGIES.find(item => item.name === tool) as ITechnology
-  )
+const Tools = ({t, tools}: IToolsProps): ReactElement => {
+  const technologies = tools.map(getTechnology)
 
   return (
     <div className="Job-Block">
@@ -245,7 +255,7 @@ const Tools = ({t, tools}: IToolsProps) => {
   )
 }
 
-const Block = ({t, isDuties, items}: IBlockProps) => (
+const Block = ({t, isDuties, items}: IBlockProps): ReactElement => (
   <div className="Job-Block">
     <h4 className="Job-SubTitle">
       {isDuties ? <BusinessCenterIcon /> : <EmojiEventsIcon />}
@@ -258,7 +268,7 @@ const Block = ({t, isDuties, items}: IBlockProps) => (
         <li key={index} className="Job-Item">
           {t(
             `experience.job.${isDuties ? 'duty' : 'achievement'}.${
-              (item as TKeyObject).tKey ?? item
+              typeof item === 'string' ? item : item.tKey
             }`,
             typeof item === 'object' ? {replace: item.values} : undefined
           )}

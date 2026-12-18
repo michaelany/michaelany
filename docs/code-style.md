@@ -113,5 +113,23 @@ Apply these conventions to new and changed code.
 - Group constants from shared to specific. Put shorthand properties first
   while preserving evaluation and override order for computed keys and spreads,
   including JSX spreads.
-- Prefer `const`, inferred types and arrow functions for helpers and callbacks.
-  Use expression bodies for single operations when the return value is correct.
+- Prefer `const` and inferred variable types. Use arrow functions for helpers
+  and callbacks. Use expression bodies for single operations when the return
+  value is correct.
+- Declare return types for named functions and methods, including arrow
+  functions assigned to variables, hooks and React components. Include
+  `null` or `undefined` when only some branches return a value, as in
+  `ReactElement | null`. Use `Promise<T>` for async results.
+- Return annotations are optional for functions that only return `void`,
+  `undefined` or `null`, including their async equivalents. Let TypeScript
+  infer inline callback types and avoid repeating an existing function signature.
+- Use `import type` or inline `type` for type-only imports. Derive key unions
+  from existing data with `keyof typeof`.
+- When checking an object or array against a type, prefer a `:` annotation.
+  Use `satisfies` only when callers rely on more precise inferred types,
+  such as the keys of `PROJECT_META`. Use `as const` to preserve literal values
+  and combine it with `satisfies` when the data also needs a shape check,
+  as in `ABOUT_FEATURES`.
+- Keep strict type checking enabled. Narrow unknown values before use.
+  Use `ReactNode` for renderable content and `ReactElement` when a prop
+  requires an element.

@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {GoogleMap, LoadScript, Marker} from '@react-google-maps/api'
@@ -8,12 +9,12 @@ import markerIconUrl from '#assets/images/marker.svg'
 import {ROUTE} from '#utils/constants'
 import MAP_STYLES, {DARK_MAP_STYLES} from '#styles/map'
 
-export default function Map() {
+export default function Map(): ReactElement {
   const {t, i18n} = useTranslation()
   const navigate = useNavigate()
   const {colorScheme} = useColorScheme()
 
-  const handleMarkerClick = () => navigate(ROUTE.about)
+  const handleMarkerClick = (): void | Promise<void> => navigate(ROUTE.about)
 
   const mapOptions = {
     disableDefaultUI: true,

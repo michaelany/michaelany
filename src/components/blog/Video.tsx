@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {Navigate, useParams} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 
@@ -7,7 +8,7 @@ import VIDEOS from '#data/videos'
 import {ROUTE} from '#utils/constants'
 import VideoDate from './VideoDate'
 
-export default function Video() {
+export default function Video(): ReactElement {
   const {video: videoName} = useParams()
   const {t} = useTranslation()
 

@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import cn from 'clsx'
 import {useMediaQuery} from '@mui/material'
 
@@ -8,7 +9,7 @@ interface IGarlandProps {
   isHeader?: boolean
 }
 
-export default function Garland({isHeader}: IGarlandProps) {
+export default function Garland({isHeader}: IGarlandProps): ReactElement {
   const lg = useMediaQuery(QUERY_BREAKPOINT.lg)
 
   return (
@@ -19,7 +20,7 @@ export default function Garland({isHeader}: IGarlandProps) {
   )
 }
 
-const GarlandItem = () => (
+const GarlandItem = (): ReactElement => (
   <svg
     className="Garland-Item"
     xmlns="http://www.w3.org/2000/svg"

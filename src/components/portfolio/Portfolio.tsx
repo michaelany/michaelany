@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Tooltip} from '@mui/material'
 import {ChatRounded as ChatIcon} from '@mui/icons-material'
@@ -7,7 +8,7 @@ import {ROUTE} from '#utils/constants'
 import {DURATION} from '#styles/tokens'
 import Projects from './Projects'
 
-export default function Portfolio() {
+export default function Portfolio(): ReactElement {
   const {t} = useTranslation()
 
   return (

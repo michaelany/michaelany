@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useState} from 'react'
+import {lazy, Suspense, useEffect, useState, type ReactElement} from 'react'
 import {Routes, Route, Navigate, useLocation} from 'react-router-dom'
 import cn from 'clsx'
 import {useMediaQuery} from '@mui/material'
@@ -29,7 +29,7 @@ const Contact = lazy(() => import('./contact/Contact'))
 
 const stackedLayoutQuery = `(width < calc(56rem + ${toRem(SIDEBAR_WIDTH)}))`
 
-export default function App() {
+export default function App(): ReactElement {
   const location = useLocation()
   const [initialLocation] = useState(location)
   const isStacked = useMediaQuery(stackedLayoutQuery)
@@ -93,7 +93,7 @@ const LazyRouteLoaded = () => {
   return null
 }
 
-const getPagePath = (pathname: string) => {
+const getPagePath = (pathname: string): string => {
   let path = pathname
   try {
     path = decodeURI(pathname)

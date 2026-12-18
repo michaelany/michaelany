@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react'
+import type {ReactNode, ReactElement} from 'react'
 import {Link} from 'react-router-dom'
 import {ButtonBase} from '@mui/material'
 
@@ -30,7 +30,7 @@ export default function CardLink({
   width,
   viewClassName,
   logo,
-}: ICardLinkProps) {
+}: ICardLinkProps): ReactElement {
   return (
     <li>
       <Animate

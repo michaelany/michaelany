@@ -4,6 +4,7 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   type BufferGeometry,
+  type Group,
   type Object3D,
   type Texture,
 } from 'three'
@@ -12,6 +13,17 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 import modelUrl from '#assets/models/macbook.glb?url'
+
+interface ILaptopModel {
+  laptop: Group
+  chassis: Object3D
+  lid: Object3D
+  hinge: Object3D
+  lidCamera: Object3D
+  screenMaterial: MeshBasicMaterial
+  appleMaterial: MeshStandardMaterial
+  dispose: () => void
+}
 
 type TLaptopMaterial = MeshBasicMaterial | MeshStandardMaterial
 
@@ -73,7 +85,9 @@ const batchStaticMeshes = (
   }
 }
 
-export const loadLaptopModel = async (signal: AbortSignal) => {
+export const loadLaptopModel = async (
+  signal: AbortSignal
+): Promise<ILaptopModel> => {
   const response = await fetch(modelUrl, {signal})
   if (!response.ok) throw new Error(`MacBook model: HTTP ${response.status}`)
   const buffer = await response.arrayBuffer()

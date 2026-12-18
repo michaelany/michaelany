@@ -1,5 +1,5 @@
 import cn from 'clsx'
-import type {ReactNode, RefObject} from 'react'
+import type {ReactNode, RefObject, ReactElement} from 'react'
 
 import './Section.scss'
 import Snowfall from '#components/base/Snowfall'
@@ -9,7 +9,7 @@ import type {TRoute} from '#utils/types'
 
 interface ISectionProps {
   children: ReactNode
-  sectionRef?: RefObject<any>
+  sectionRef?: RefObject<HTMLElement | null>
   className?: string
   centeredContent?: boolean
   aside?: boolean
@@ -29,7 +29,7 @@ export default function Section({
   colorful,
   prevTo,
   nextTo,
-}: ISectionProps) {
+}: ISectionProps): ReactElement {
   const isFooter = prevTo || nextTo
 
   return (

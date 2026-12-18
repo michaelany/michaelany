@@ -2,9 +2,10 @@ import {MY_NAME, CONTACT_LINK} from '#data/common'
 import {DURATION} from '#styles/tokens'
 
 export const handleAppLoaded = () => {
-  const preloader = document.getElementById('preloader') as HTMLElement
+  const preloader = document.getElementById('preloader')
   // keep the document as the scroll container for sticky sections
   document.body.style.overflow = 'visible'
+  if (!preloader) return
   preloader.classList.remove('Preloader_show')
   setTimeout(() => preloader.remove(), DURATION.medium)
 }

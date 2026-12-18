@@ -1,4 +1,4 @@
-import {memo} from 'react'
+import {memo, type ReactElement} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 
 import {Section} from '#components/common'
@@ -7,17 +7,17 @@ import {scrollToView} from '#utils/helpers'
 import {ROOT} from '#utils/constants'
 import Features from './Features'
 import ExpandAction from './ExpandAction'
-import type {IFeature} from '#utils/types'
+import type {IFeature, TInfoType} from '#utils/types'
 
 interface IInfoProps {
-  type: 'about' | 'skills'
-  features: IFeature[]
-  transComponents: any[]
+  type: TInfoType
   textValues?: (string | number)[]
+  transComponents: ReactElement[]
+  features: IFeature[]
 }
 
 const Info = memo(
-  ({type, textValues, transComponents, features}: IInfoProps) => {
+  ({type, textValues, transComponents, features}: IInfoProps): ReactElement => {
     const {t} = useTranslation()
     const [isExpanded, setExpanded] = useStore().expandedDetails[type]
 

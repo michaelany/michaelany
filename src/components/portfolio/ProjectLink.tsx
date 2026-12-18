@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import type {TFunction} from 'i18next'
 
 import './ProjectLink.scss'
@@ -18,7 +19,7 @@ export default function ProjectLink({
   index,
   width,
   project,
-}: IProjectLinkProps) {
+}: IProjectLinkProps): ReactElement {
   const projectTitle =
     project.title ?? t(`portfolio.project.${project.name}.title`)
 

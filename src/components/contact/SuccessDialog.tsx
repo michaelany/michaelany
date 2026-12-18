@@ -1,11 +1,10 @@
-import {forwardRef} from 'react'
+import type {ReactElement} from 'react'
 import {Dialog, Button, Grow} from '@mui/material'
 import {
   MarkEmailReadRounded as MessageSentIcon,
   ThumbUpRounded as ThumbUpIcon,
 } from '@mui/icons-material'
 import type {TFunction} from 'i18next'
-import type {TransitionProps} from '@mui/material/transitions'
 
 import './SuccessDialog.scss'
 
@@ -15,12 +14,16 @@ interface ISuccessDialogProps {
   onClose: () => void
 }
 
-export default function SuccessDialog({t, open, onClose}: ISuccessDialogProps) {
+export default function SuccessDialog({
+  t,
+  open,
+  onClose,
+}: ISuccessDialogProps): ReactElement {
   return (
     <Dialog
       open={open}
       maxWidth={false}
-      slots={{transition: Transition}}
+      slots={{transition: Grow}}
       slotProps={{paper: {className: 'SuccessDialog-Paper'}}}
       onClose={onClose}
     >
@@ -42,10 +45,3 @@ export default function SuccessDialog({t, open, onClose}: ISuccessDialogProps) {
     </Dialog>
   )
 }
-
-const Transition = forwardRef(function Transition(
-  props: TransitionProps & {children: React.ReactElement<any, any>},
-  ref: React.Ref<unknown>
-) {
-  return <Grow ref={ref} {...props} />
-})

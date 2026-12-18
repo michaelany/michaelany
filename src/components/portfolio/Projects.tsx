@@ -1,4 +1,4 @@
-import {useEffect} from 'react'
+import {useEffect, type ReactElement} from 'react'
 import {useLocation, useNavigate} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {useMediaQuery} from '@mui/material'
@@ -8,14 +8,14 @@ import {FilterTabs} from '#components/common'
 import {useStore} from '#components/base/StoreProvider'
 import PROJECTS from '#data/projects'
 import ProjectLink from './ProjectLink'
-import type {TProjectFilter, IWidth} from '#utils/types'
+import type {TProjectFilter} from '#utils/types'
 
-export default function Projects() {
+export default function Projects(): ReactElement {
   const {pathname, search, hash} = useLocation()
   const navigate = useNavigate()
   const [savedFilter, setFilter] = useStore().projectFilter
   const {t} = useTranslation()
-  const width: IWidth = {
+  const width = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
     md: useMediaQuery(QUERY_BREAKPOINT.md),
     sm: useMediaQuery(QUERY_BREAKPOINT.sm),

@@ -14,7 +14,7 @@ import {
 
 import {publicImg} from '#utils/helpers'
 import {TECHNOLOGY_TITLE, MAIN_TECHNOLOGY_LINK} from './technologyMeta'
-import type {ITechnologyGroup, ITechnology} from '#utils/types'
+import type {ITechnologyGroup, ITechnology, TTechnologyName} from '#utils/types'
 
 const commonTechnologyImages = {
   react: [
@@ -25,9 +25,9 @@ const commonTechnologyImages = {
     publicImg('technologies/laravel.png'),
     publicImg('technologies/laravel@2x.png'),
   ],
-}
+} satisfies Record<string, ITechnology['images']>
 
-export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
+const TECHNOLOGY_GROUPS = [
   {
     tKey: 'logic',
     Icon: DataObjectIcon,
@@ -1399,10 +1399,13 @@ export const TECHNOLOGY_GROUPS: ITechnologyGroup[] = [
       },
     ],
   },
-]
+] satisfies ITechnologyGroup[]
 
-const TECHNOLOGIES: ITechnology[] = TECHNOLOGY_GROUPS.map(
+const technologies = TECHNOLOGY_GROUPS.flatMap<ITechnology>(
   group => group.technologies
-).flat()
+)
 
-export default TECHNOLOGIES
+const getTechnology = (name: TTechnologyName): ITechnology =>
+  technologies.find(item => item.name === name)!
+
+export {TECHNOLOGY_GROUPS, getTechnology}

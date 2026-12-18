@@ -2,8 +2,8 @@ import {
   useState,
   useRef,
   type ChangeEvent,
-  type SyntheticEvent,
-  type RefObject,
+  type SubmitEvent,
+  type ReactElement,
 } from 'react'
 import {useTranslation} from 'react-i18next'
 import ReCAPTCHA from 'react-google-recaptcha'
@@ -27,47 +27,32 @@ import './ContactForm.scss'
 import {Animate} from '#components/common'
 import SuccessDialog from './SuccessDialog'
 
-interface IField {
-  name: string
-  email: string
-  message: string
-}
+type TFieldName = keyof typeof field
 
-interface ISnackbarContent {
-  open: boolean
-  message: string
-}
-
-export default function ContactForm() {
+export default function ContactForm(): ReactElement {
   const {t} = useTranslation()
-  const [successDialogOpen, setSuccessDialogOpen] = useState<boolean>(false)
-  const [snackbar, setSnackbar] = useState<ISnackbarContent>({
+  const [successDialogOpen, setSuccessDialogOpen] = useState(false)
+  const [snackbar, setSnackbar] = useState({
     open: false,
     message: '',
   })
-  const [loading, setLoading] = useState<boolean>(false)
-  const [values, setValues] = useState<typeof initialValues>(initialValues)
-  const [errors, setErrors] = useState<typeof initialErrors>(initialErrors)
-  const fieldRefs: Record<string, RefObject<HTMLInputElement | null>> = {
-    [field.name]: useRef(null),
-    [field.email]: useRef(null),
-    [field.message]: useRef(null),
+  const [loading, setLoading] = useState(false)
+  const [values, setValues] = useState(initialValues)
+  const [errors, setErrors] = useState(initialErrors)
+  const fieldRefs = {
+    name: useRef<HTMLInputElement>(null),
+    email: useRef<HTMLInputElement>(null),
+    message: useRef<HTMLTextAreaElement>(null),
   }
-  const recaptchaRef = useRef(null) as RefObject<ReCAPTCHA | null>
+  const recaptchaRef = useRef<ReCAPTCHA>(null)
 
-  const handleSubmit = async (e: SyntheticEvent): Promise<void> => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const newErrors: typeof initialErrors = {}
-    Object.keys(values).forEach((name: string) => {
-      if (
-        (name === field.email &&
-          (!values[name].trim() || !emailRegExp.test(values[name]))) ||
-        (name !== field.email && !values[name].trim())
-      ) {
-        newErrors[name] = true
-      }
-    })
-    const [firstError] = Object.keys(newErrors)
+    const newErrors = {...initialErrors}
+    for (const name of fieldNames) {
+      newErrors[name] = !isFieldValid(name, values[name])
+    }
+    const firstError = fieldNames.find(name => newErrors[name])
     if (firstError) {
       fieldRefs[firstError].current?.focus()
       setErrors(newErrors)
@@ -87,28 +72,29 @@ export default function ContactForm() {
       )
       setSuccessDialogOpen(true)
       setValues(initialValues)
-    } catch (error: any) {
-      setSnackbar({open: true, message: error?.text || t('other.error')})
+    } catch (error) {
+      const message =
+        error &&
+        typeof error === 'object' &&
+        'text' in error &&
+        typeof error.text === 'string'
+          ? error.text
+          : undefined
+      setSnackbar({open: true, message: message || t('other.error')})
     } finally {
       setLoading(false)
     }
   }
 
-  const handleChange = ({
-    target: {name, value},
-  }: ChangeEvent<HTMLInputElement>) => {
-    setValues({
-      ...values,
-      [name]: value,
-    })
-    if (
-      (name === field.email && value.trim() && emailRegExp.test(value)) ||
-      (name !== field.email && value.trim() && errors[name])
-    ) {
-      setErrors({
-        ...errors,
-        [name]: false,
-      })
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const {name, value} = e.target
+    if (!isFieldName(name)) return
+
+    setValues({...values, [name]: value})
+    if (errors[name] && isFieldValid(name, value)) {
+      setErrors({...errors, [name]: false})
     }
   }
 
@@ -138,10 +124,10 @@ export default function ContactForm() {
               variant="filled"
               slotProps={{
                 inputLabel: inputLabelProps,
-                input: inputProps[field.name],
+                input: inputProps.name,
                 htmlInput: {
                   className: 'ContactForm-Value',
-                  ref: fieldRefs[field.name],
+                  ref: fieldRefs.name,
                 },
               }}
               value={values.name}
@@ -156,10 +142,10 @@ export default function ContactForm() {
               variant="filled"
               slotProps={{
                 inputLabel: inputLabelProps,
-                input: inputProps[field.email],
+                input: inputProps.email,
                 htmlInput: {
                   className: 'ContactForm-Value',
-                  ref: fieldRefs[field.email],
+                  ref: fieldRefs.email,
                 },
               }}
               value={values.email}
@@ -176,8 +162,8 @@ export default function ContactForm() {
             variant="filled"
             slotProps={{
               inputLabel: inputLabelProps,
-              input: inputProps[field.message],
-              htmlInput: {ref: fieldRefs[field.message]},
+              input: inputProps.message,
+              htmlInput: {ref: fieldRefs.message},
             }}
             value={values.message}
             error={errors.message}
@@ -223,14 +209,33 @@ export default function ContactForm() {
   )
 }
 
-const getInitialData = (value: any): Record<string, any> =>
-  Object.fromEntries(Object.entries(field).map(([key]) => [key, value]))
+const isFieldName = (name: string): name is TFieldName =>
+  Object.hasOwn(field, name)
 
-const field: IField = {
+const isFieldValid = (name: TFieldName, value: string): boolean =>
+  Boolean(value.trim()) && (name !== field.email || emailRegExp.test(value))
+
+const field = {
   name: 'name',
   email: 'email',
   message: 'message',
+} as const
+
+const fieldNames = Object.values(field)
+
+const initialValues: Record<TFieldName, string> = {
+  name: '',
+  email: '',
+  message: '',
 }
+
+const initialErrors: Record<TFieldName, boolean> = {
+  name: false,
+  email: false,
+  message: false,
+}
+
+const emailRegExp = /.+@.+\..+/i
 
 const inputLabelProps = {className: 'ContactForm-Label'}
 
@@ -239,8 +244,8 @@ const filledInputProps = {
   disableUnderline: true,
 }
 
-const inputProps: Record<string, InputProps> = {
-  [field.name]: {
+const inputProps: Record<TFieldName, InputProps> = {
+  name: {
     ...filledInputProps,
     endAdornment: (
       <InputAdornment position="end">
@@ -248,7 +253,7 @@ const inputProps: Record<string, InputProps> = {
       </InputAdornment>
     ),
   },
-  [field.email]: {
+  email: {
     ...filledInputProps,
     endAdornment: (
       <InputAdornment position="end">
@@ -256,11 +261,5 @@ const inputProps: Record<string, InputProps> = {
       </InputAdornment>
     ),
   },
-  [field.message]: filledInputProps,
+  message: filledInputProps,
 }
-
-const initialValues: Record<string, string> = getInitialData('')
-
-const initialErrors: Record<string, boolean> = getInitialData(false)
-
-const emailRegExp = /.+@.+\..+/i

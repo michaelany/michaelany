@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useMediaQuery} from '@mui/material'
 
@@ -6,12 +7,12 @@ import {useStore} from '#components/base/StoreProvider'
 import {FilterTabs} from '#components/common'
 import {QUERY_BREAKPOINT} from '#utils/constants'
 import VideoLink from './VideoLink'
-import type {IWidth, IVideo, TVideoSort} from '#utils/types'
+import type {IVideo, TVideoSort} from '#utils/types'
 
-export default function Videos() {
+export default function Videos(): ReactElement {
   const {t} = useTranslation()
   const [sort, setSort] = useStore().videoSort
-  const width: IWidth = {
+  const width = {
     lg: useMediaQuery(QUERY_BREAKPOINT.lg),
     md: useMediaQuery(QUERY_BREAKPOINT.md),
     sm: useMediaQuery(QUERY_BREAKPOINT.sm),

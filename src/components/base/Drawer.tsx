@@ -1,4 +1,4 @@
-import {useEffect, useRef} from 'react'
+import {useEffect, useRef, type ReactElement} from 'react'
 import {Drawer as MuiDrawer} from '@mui/material'
 
 import './Drawer.scss'
@@ -10,7 +10,11 @@ interface IDrawerProps {
   onExited: () => void
 }
 
-export default function Drawer({open, onClose, onExited}: IDrawerProps) {
+export default function Drawer({
+  open,
+  onClose,
+  onExited,
+}: IDrawerProps): ReactElement {
   const paperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {

@@ -1,4 +1,10 @@
-import {useMemo, type ReactNode, type AllHTMLAttributes} from 'react'
+import {
+  useMemo,
+  type ReactNode,
+  type AllHTMLAttributes,
+  type ElementType,
+  type ReactElement,
+} from 'react'
 import cn from 'clsx'
 import {useInView} from 'react-intersection-observer'
 
@@ -9,7 +15,7 @@ import type {TEffect} from '#utils/types'
 
 interface IAnimateProps extends AllHTMLAttributes<HTMLElement> {
   children: ReactNode
-  el?: any
+  el?: ElementType
   effect?: TEffect | 'random'
   duration?: keyof typeof DURATION
   delay?: number
@@ -27,7 +33,7 @@ export default function Animate({
   easing = 'inOut',
   isAnimatedOnMount = false,
   ...props
-}: IAnimateProps) {
+}: IAnimateProps): ReactElement {
   const {ref: elementRef, inView: isInView} = useInView({
     triggerOnce: true,
     fallbackInView: true,

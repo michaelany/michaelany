@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import cn from 'clsx'
 import {Button} from '@mui/material'
@@ -20,7 +21,7 @@ export default function ExpandAction({
   animated = false,
   expanded,
   onToggle,
-}: IExpandActionProps) {
+}: IExpandActionProps): ReactElement {
   const {t} = useTranslation()
 
   const isFirstType = type === 'first'

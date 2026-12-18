@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {Link} from 'react-router-dom'
 import cn from 'clsx'
 import {useTranslation} from 'react-i18next'
@@ -21,7 +22,7 @@ export default function Pagination({
   halfWidth,
   prevTo,
   nextTo,
-}: IPaginationProps) {
+}: IPaginationProps): ReactElement {
   const {t} = useTranslation()
 
   return (

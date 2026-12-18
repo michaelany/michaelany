@@ -4,6 +4,7 @@ import {
   useState,
   type KeyboardEventHandler,
   type RefObject,
+  type ReactElement,
 } from 'react'
 import {useTranslation} from 'react-i18next'
 import type {TFunction} from 'i18next'
@@ -20,29 +21,29 @@ import './Laptop.scss'
 import FrameCorner from '#assets/images/frame-corner.svg?react'
 import {Tooltip} from '#components/common'
 import {DURATION} from '#styles/tokens'
-import type {TLaptopScene} from '#utils/laptop/laptopScene'
+import type {ILaptopScene} from '#utils/laptop/laptopScene'
 import LaptopSpeedControl from './LaptopSpeedControl'
-
-type TLaptopStatus = 'loading' | 'ready' | 'failed'
 
 interface ILaptopProps {
   deferScene: boolean
 }
 
 interface IStageProps {
+  canvasRef: RefObject<HTMLCanvasElement | null>
+  interactionRef: RefObject<HTMLDivElement | null>
+  lidHotspotRef: RefObject<HTMLButtonElement | null>
   t: TFunction
   status: TLaptopStatus
   isLidOpen: boolean
   isManualControlEnabled: boolean
-  canvasRef: RefObject<HTMLCanvasElement | null>
-  interactionRef: RefObject<HTMLDivElement | null>
-  lidHotspotRef: RefObject<HTMLButtonElement | null>
   onSceneEntered: () => void
   onInteractionKeyDown: KeyboardEventHandler<HTMLDivElement>
   onLidToggle: () => void
 }
 
-export default function Laptop({deferScene}: ILaptopProps) {
+type TLaptopStatus = 'loading' | 'ready' | 'failed'
+
+export default function Laptop({deferScene}: ILaptopProps): ReactElement {
   const {t} = useTranslation()
   const [status, setStatus] = useState<TLaptopStatus>('loading')
   const [canLoadScene, setCanLoadScene] = useState(!deferScene)
@@ -60,7 +61,7 @@ export default function Laptop({deferScene}: ILaptopProps) {
   const interactionRef = useRef<HTMLDivElement>(null)
   const lidHotspotRef = useRef<HTMLButtonElement>(null)
   const controlsRef = useRef<HTMLDivElement>(null)
-  const sceneRef = useRef<TLaptopScene | null>(null)
+  const sceneRef = useRef<ILaptopScene>(null)
 
   useEffect(() => {
     if (!deferScene) return
@@ -167,13 +168,13 @@ export default function Laptop({deferScene}: ILaptopProps) {
           </div>
         )}
         <Stage
+          canvasRef={canvasRef}
+          interactionRef={interactionRef}
+          lidHotspotRef={lidHotspotRef}
           t={t}
           status={status}
           isLidOpen={isLidOpen}
           isManualControlEnabled={isManualControlEnabled}
-          canvasRef={canvasRef}
-          interactionRef={interactionRef}
-          lidHotspotRef={lidHotspotRef}
           onSceneEntered={handleSceneEntered}
           onInteractionKeyDown={handleInteractionKeyDown}
           onLidToggle={handleLidToggle}
@@ -237,17 +238,17 @@ export default function Laptop({deferScene}: ILaptopProps) {
 }
 
 const Stage = ({
+  canvasRef,
+  interactionRef,
+  lidHotspotRef,
   t,
   status,
   isLidOpen,
   isManualControlEnabled,
-  canvasRef,
-  interactionRef,
-  lidHotspotRef,
   onSceneEntered,
   onInteractionKeyDown,
   onLidToggle,
-}: IStageProps) => {
+}: IStageProps): ReactElement | null => {
   if (status === 'failed') return null
 
   const isReady = status === 'ready'

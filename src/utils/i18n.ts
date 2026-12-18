@@ -3,9 +3,8 @@ import {initReactI18next} from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 
 import {EN, RU} from '#translations/index'
-import type {TLng} from '#utils/types'
 
-i18n.on('languageChanged', (lng: TLng) => {
+i18n.on('languageChanged', lng => {
   const isRU = lng === 'ru'
   document.documentElement.setAttribute('lang', lng)
   document.title = `Michael Any | ${isRU ? 'Фронтенд-разработчик' : 'Frontend Engineer'} | ${isRU ? 'Ютубер' : 'YouTuber'}`

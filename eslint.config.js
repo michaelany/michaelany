@@ -28,8 +28,6 @@ export default [
       'react-hooks': reactHooks,
     },
     rules: {
-      '@typescript-eslint/ban-ts-comment': 0,
-      '@typescript-eslint/no-explicit-any': 0,
       '@typescript-eslint/no-unused-vars': 0,
       'react-hooks/rules-of-hooks': 2,
       'react-hooks/exhaustive-deps': 1,

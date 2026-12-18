@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import cn from 'clsx'
 import {useMediaQuery, Fab} from '@mui/material'
 
@@ -13,7 +14,10 @@ interface ISocialLinksProps {
   about?: boolean
 }
 
-export default function SocialLinks({links, about}: ISocialLinksProps) {
+export default function SocialLinks({
+  links,
+  about,
+}: ISocialLinksProps): ReactElement {
   const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
 
   return (

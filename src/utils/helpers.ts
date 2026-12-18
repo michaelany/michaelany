@@ -21,7 +21,7 @@ export const tProjectTypes = (
 ): string => {
   if (mobileApp) return t('portfolio.mobileApp')
   return types
-    .map((type: TProjectType, index: number) => {
+    .map((type, index) => {
       const label = t(`portfolio.filter.${type}`)
       return index === 0 ? label : label.toLowerCase()
     })

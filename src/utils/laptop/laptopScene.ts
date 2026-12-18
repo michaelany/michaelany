@@ -16,6 +16,7 @@ import {
   SRGBColorSpace,
   Vector3,
   WebGLRenderer,
+  type WebGLRenderTarget,
 } from 'three'
 import {TrackballControls} from 'three/addons/controls/TrackballControls.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
@@ -34,7 +35,28 @@ interface ILaptopSceneOptions {
   onPlayingChange: (isPlaying: boolean) => void
 }
 
-export type TLaptopScene = Awaited<ReturnType<typeof createLaptopScene>>
+export interface ILaptopScene {
+  start: () => void
+  handleKey: (key: string) => boolean
+  setIsPlaying: (isPlaying: boolean) => void
+  setAnimationSpeed: (speed: number) => void
+  setIsManualControlEnabled: (isEnabled: boolean) => void
+  setIsLidOpen: (isLidOpen: boolean) => void
+}
+
+interface ICanvas {
+  canvas: HTMLCanvasElement
+  context: CanvasRenderingContext2D
+}
+
+interface IScreen {
+  texture: CanvasTexture<HTMLCanvasElement>
+  draw: (
+    images: HTMLImageElement[],
+    elapsed: number,
+    isReducedMotion: boolean
+  ) => boolean
+}
 
 const maxRenderPixels = 2_000_000
 const minRenderScale = 0.5
@@ -67,14 +89,14 @@ const logoReflectionPanes = [
   [0, -6, 0, -Math.PI / 2, 0],
 ] as const
 
-const smoothStep = (progress: number) =>
+const smoothStep = (progress: number): number =>
   progress * progress * (3 - 2 * progress)
 
 const loadImage = async (
   src: string,
   signal: AbortSignal,
   isBackgroundLoad = false
-) => {
+): Promise<HTMLImageElement | null> => {
   if (signal.aborted) return null
   const image = new Image()
   const handleAbort = () => image.removeAttribute('src')
@@ -92,7 +114,7 @@ const loadImage = async (
   }
 }
 
-const createCanvas = (width: number, height: number) => {
+const createCanvas = (width: number, height: number): ICanvas => {
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -101,7 +123,7 @@ const createCanvas = (width: number, height: number) => {
   return {canvas, context}
 }
 
-const createScreen = () => {
+const createScreen = (): IScreen => {
   const {canvas: screenCanvas, context} = createCanvas(
     screenWidth,
     Math.round((screenWidth * 2234) / 3456)
@@ -139,7 +161,7 @@ const createScreen = () => {
     images: HTMLImageElement[],
     elapsed: number,
     isReducedMotion: boolean
-  ) => {
+  ): boolean => {
     const count = images.length
     const current = Math.floor(elapsed / DURATION.longest) % count
     const phase = elapsed % DURATION.longest
@@ -161,7 +183,7 @@ const createScreen = () => {
   return {texture, draw: drawScreen}
 }
 
-const createLogoEnvironment = (pmrem: PMREMGenerator) => {
+const createLogoEnvironment = (pmrem: PMREMGenerator): WebGLRenderTarget => {
   const reflectionRoom = new Scene()
   reflectionRoom.background = new Color('#11151c')
   const {canvas: reflectionCanvas, context: reflectionContext} = createCanvas(
@@ -213,7 +235,7 @@ const createControls = (
   interaction: HTMLDivElement,
   target: Vector3,
   isEnabled: boolean
-) => {
+): TrackballControls => {
   const controls = new TrackballControls(camera, interaction)
   controls.enabled = isEnabled
   controls.target.copy(target)
@@ -235,7 +257,7 @@ export const createLaptopScene = async ({
   signal,
   onError,
   onPlayingChange,
-}: ILaptopSceneOptions) => {
+}: ILaptopSceneOptions): Promise<ILaptopScene> => {
   signal.throwIfAborted()
   const renderer = new WebGLRenderer({canvas, alpha: true, antialias: true})
   const controller = new AbortController()
@@ -496,7 +518,7 @@ export const createLaptopScene = async ({
       onPlayingChange(isPlaying)
       invalidate()
     }
-    const isLidMoving = () =>
+    const isLidMoving = (): boolean =>
       hinge.rotation.x !== lidTarget || lidVelocity !== 0
     const updateLid = (delta: number) => {
       if (!isLidMoving()) return
@@ -650,7 +672,7 @@ export const createLaptopScene = async ({
       invalidate()
     }
 
-    const getFitDistance = () => {
+    const getFitDistance = (): number => {
       const tangent = Math.tan((camera.fov * Math.PI) / 360)
       const closedProgress = Math.max(
         0,
@@ -979,7 +1001,7 @@ export const createLaptopScene = async ({
       invalidate()
     }
 
-    const handleKey = (key: string) => {
+    const handleKey = (key: string): boolean => {
       if (!isManualControlEnabled) return false
       if (key === ' ') {
         setIsPlaying(!isPlaying)

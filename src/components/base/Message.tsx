@@ -1,4 +1,4 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, type ReactElement} from 'react'
 import {Trans} from 'react-i18next'
 import {
   Snackbar,
@@ -12,8 +12,8 @@ import './Message.scss'
 import {QUERY_BREAKPOINT} from '#utils/constants'
 import {DURATION} from '#styles/tokens'
 
-export default function Message() {
-  const [open, setOpen] = useState<boolean>(false)
+export default function Message(): ReactElement {
+  const [open, setOpen] = useState(false)
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
   useEffect(() => {

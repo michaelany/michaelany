@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {Link} from 'react-router-dom'
 import {useTranslation} from 'react-i18next'
 import {getHours} from 'date-fns'
@@ -21,8 +22,9 @@ import {Section} from '#components/common'
 import HelloIcon from '#assets/images/hello.svg?react'
 import {CONTACT_LINK, MY_NAME} from '#data/common'
 import {ROUTE, QUERY_BREAKPOINT, BLANK_LINK_PROPS} from '#utils/constants'
+import type EN from '#translations/en'
 
-export default function Greeting() {
+export default function Greeting(): ReactElement {
   const {t} = useTranslation()
   const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
   const links = xs ? mobileLinks : desktopLinks
@@ -119,7 +121,7 @@ export default function Greeting() {
   )
 }
 
-const getDayTime = (): 'night' | 'morning' | 'afternoon' | 'evening' => {
+const getDayTime = (): keyof typeof EN.home.hi => {
   const hours = getHours(new Date())
   if (hours >= 0 && hours < 6) return 'night'
   if (hours >= 6 && hours < 12) return 'morning'
@@ -129,8 +131,8 @@ const getDayTime = (): 'night' | 'morning' | 'afternoon' | 'evening' => {
 
 const [firstName, lastName] = MY_NAME.split(' ')
 
-const portfolio = {key: 'portfolio', color: 'blue', Icon: WidgetsIcon}
-const contact = {key: 'contact', color: 'green', Icon: MailIcon}
-const blog = {key: 'blog', color: 'red', Icon: SmartDisplayIcon}
+const portfolio = {key: 'portfolio', color: 'blue', Icon: WidgetsIcon} as const
+const contact = {key: 'contact', color: 'green', Icon: MailIcon} as const
+const blog = {key: 'blog', color: 'red', Icon: SmartDisplayIcon} as const
 const desktopLinks = [portfolio, contact, blog]
 const mobileLinks = [portfolio, blog, contact]

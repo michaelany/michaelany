@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {Link} from '@mui/material'
 
@@ -8,7 +9,7 @@ import ContactForm from './ContactForm'
 import Map from './Map'
 import type {ISocialLink} from '#utils/types'
 
-export default function Contact() {
+export default function Contact(): ReactElement {
   const {t} = useTranslation()
 
   return (

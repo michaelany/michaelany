@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef} from 'react'
+import {useEffect, useMemo, useRef, type ReactElement} from 'react'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink, type ButtonBaseActions} from '@mui/material'
 
@@ -12,10 +12,10 @@ import {TECHNOLOGY_TITLE} from '#data/technologyMeta'
 import {TECHNOLOGY_GROUPS} from '#data/technologies'
 import Technologies from './Technologies'
 
-export default function Skills() {
+export default function Skills(): ReactElement {
   const [expanded, setExpanded] = useStore().expandedSkills
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const firstTechnologyActionRef = useRef<ButtonBaseActions | null>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const firstTechnologyActionRef = useRef<ButtonBaseActions>(null)
   const shouldFocusFirstTechnology = useRef(false)
 
   const features = useMemo(() => {

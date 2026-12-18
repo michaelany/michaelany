@@ -1,7 +1,7 @@
 import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink} from '@mui/material'
-import type {ReactNode} from 'react'
+import type {ReactElement, ReactNode} from 'react'
 
 import './About.scss'
 import {Sections, Info, Tooltip} from '#components/common'
@@ -16,7 +16,7 @@ interface ICountriesVisitedProps {
 
 type TFeatureKey = (typeof ABOUT_FEATURES)[number]['tKey']
 
-export default function About() {
+export default function About(): ReactElement {
   return (
     <Sections
       firstSection={
@@ -32,7 +32,7 @@ export default function About() {
   )
 }
 
-const CountriesVisited = ({children}: ICountriesVisitedProps) => {
+const CountriesVisited = ({children}: ICountriesVisitedProps): ReactElement => {
   const {t} = useTranslation()
 
   return (
@@ -75,7 +75,7 @@ const transComponents = [
   />,
 ]
 
-const featureLinks: Partial<Record<TFeatureKey, ReactNode[]>> = {
+const featureLinks: Partial<Record<TFeatureKey, ReactElement[]>> = {
   projects: [
     <MuiLink component={Link} className="Link" to={ROUTE.portfolio} />,
   ],

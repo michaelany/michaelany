@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink} from '@mui/material'
@@ -18,7 +19,7 @@ import JOBS from '#data/jobs'
 import Job from './Job'
 import type {TCompanyName} from '#utils/types'
 
-export default function Work() {
+export default function Work(): ReactElement {
   const {t} = useTranslation()
   const [expanded = [JOBS[0].name], setExpanded] = useStore().expandedCompanies
 

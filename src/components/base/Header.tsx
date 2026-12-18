@@ -1,4 +1,4 @@
-import {useState, useRef, memo} from 'react'
+import {useState, useRef, memo, type ReactElement} from 'react'
 import {useScrollTrigger, Slide, IconButton} from '@mui/material'
 import {MenuRounded as MenuIcon} from '@mui/icons-material'
 
@@ -8,8 +8,8 @@ import Drawer from './Drawer'
 import Garland from './Garland'
 import {IS_NEW_YEAR_MODE} from '#utils/constants'
 
-const Header = memo(() => {
-  const [open, setOpen] = useState<boolean>(false)
+const Header = memo((): ReactElement => {
+  const [open, setOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const trigger = useScrollTrigger()
 

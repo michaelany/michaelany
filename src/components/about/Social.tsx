@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import {useMediaQuery} from '@mui/material'
 
@@ -12,7 +13,7 @@ import {ROUTE, QUERY_BREAKPOINT} from '#utils/constants'
 import {MY_NAME, CONTACT_LINK} from '#data/common'
 import type {ISocialLink} from '#utils/types'
 
-export default function Social() {
+export default function Social(): ReactElement {
   const {t} = useTranslation()
 
   return (
@@ -26,7 +27,7 @@ export default function Social() {
   )
 }
 
-const Photo = () => {
+const Photo = (): ReactElement => {
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
   return (

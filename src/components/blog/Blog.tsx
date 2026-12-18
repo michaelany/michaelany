@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {Tooltip} from '@mui/material'
 import {ChatRounded as ChatIcon} from '@mui/icons-material'
@@ -7,7 +8,7 @@ import {ROUTE, YEARS_OF_EXPERIENCE} from '#utils/constants'
 import {DURATION} from '#styles/tokens'
 import Videos from './Videos'
 
-export default function Blog() {
+export default function Blog(): ReactElement {
   const {t} = useTranslation()
 
   return (

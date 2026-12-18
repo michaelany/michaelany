@@ -33,4 +33,4 @@ export const BORDER_RADIUS = 12
 
 export const SIDEBAR_WIDTH = 100
 
-export const toRem = (px: number) => `${px / HTML_FONT_SIZE}rem`
+export const toRem = (px: number): string => `${px / HTML_FONT_SIZE}rem`

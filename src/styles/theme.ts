@@ -1,5 +1,8 @@
 import type {ThemeOptions, Shadows} from '@mui/material'
-import type {SimplePaletteColorOptions} from '@mui/material/styles'
+import type {
+  ColorSystemOptions,
+  SimplePaletteColorOptions,
+} from '@mui/material/styles'
 
 import type {TColor} from '#utils/types'
 import COLOR from './colors'
@@ -34,7 +37,7 @@ declare module '@mui/material/styles' {
   }
 }
 
-const toResponsiveRem = (basePx: number, compactPx: number) =>
+const toResponsiveRem = (basePx: number, compactPx: number): string =>
   `calc(${toRem(basePx)} + ${toRem(compactPx - basePx)} * var(--font-size-compact))`
 
 const fontSize = {
@@ -68,7 +71,9 @@ const compactFabStyles = {
 const subtleControlBackground =
   'rgb(var(--mui-palette-text-primaryChannel) / 0.04)'
 
-const getPalette = (palette: typeof COLOR.palette.light) => ({
+const getPalette = (
+  palette: typeof COLOR.palette.light
+): NonNullable<ColorSystemOptions['palette']> => ({
   ...palette,
   primary: {...palette.blue, contrastText: palette.section.contrastText},
   secondary: {...palette.green, contrastText: palette.section.contrastText},

@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import type {TFunction} from 'i18next'
 
 import './VideoLink.scss'
@@ -13,7 +14,12 @@ interface IVideoLinkProps {
   video: IVideo
 }
 
-export default function VideoLink({t, index, width, video}: IVideoLinkProps) {
+export default function VideoLink({
+  t,
+  index,
+  width,
+  video,
+}: IVideoLinkProps): ReactElement {
   return (
     <CardLink
       to={`${ROUTE.blog}/${video.name}`}

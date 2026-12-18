@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 
 import './Banner.scss'
@@ -10,7 +11,10 @@ interface IBannerProps {
   deferLaptop: boolean
 }
 
-export default function Banner({isStacked, deferLaptop}: IBannerProps) {
+export default function Banner({
+  isStacked,
+  deferLaptop,
+}: IBannerProps): ReactElement {
   const {t} = useTranslation()
 
   return (

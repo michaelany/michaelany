@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import {Avatar, Chip, Link, Stack} from '@mui/material'
 import WebRoundedIcon from '@mui/icons-material/WebRounded'
@@ -13,10 +14,10 @@ import type {TFunction} from 'i18next'
 import './ProjectDetails.scss'
 import {Company, Section, Animate} from '#components/common'
 import {COMPANY} from '#data/common'
-import TECHNOLOGIES from '#data/technologies'
+import {getTechnology} from '#data/technologies'
 import {BLANK_LINK_PROPS} from '#utils/constants'
 import ProjectActions from './ProjectActions'
-import type {IProject, TProjectType, ITechnology} from '#utils/types'
+import type {IProject, TProjectType} from '#utils/types'
 
 interface IProjectDetailsProps {
   project: IProject
@@ -28,12 +29,12 @@ interface IProjectTypeChipProps {
   t: TFunction
 }
 
-export default function ProjectDetails({project}: IProjectDetailsProps) {
+export default function ProjectDetails({
+  project,
+}: IProjectDetailsProps): ReactElement {
   const {t} = useTranslation()
 
-  const technologies: ITechnology[] = project.tools.map(
-    tool => TECHNOLOGIES.find(item => item.name === tool) as ITechnology
-  )
+  const technologies = project.tools.map(getTechnology)
   const projectKey = `portfolio.project.${project.name}`
   const company = COMPANY[project.companyName]
 
@@ -95,7 +96,11 @@ export default function ProjectDetails({project}: IProjectDetailsProps) {
   )
 }
 
-const ProjectTypeChip = ({project, type, t}: IProjectTypeChipProps) => {
+const ProjectTypeChip = ({
+  project,
+  type,
+  t,
+}: IProjectTypeChipProps): ReactElement => {
   const Icon = project.mobileApp ? MobileAppIcon : projectTypeIcon[type]
   const label = project.mobileApp
     ? t('portfolio.mobileApp')

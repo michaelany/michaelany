@@ -1,21 +1,25 @@
-import {SvgIcon} from '@mui/material'
-import type {ReactNode, FunctionComponent, SVGProps} from 'react'
+import type {SvgIcon} from '@mui/material'
+import type {ReactElement, FunctionComponent, SVGProps} from 'react'
 
 import type COLOR from '#styles/colors'
 import type PROJECT_META from '#data/projectMeta'
+import type {TECHNOLOGY_GROUPS} from '#data/technologies'
+import type {TECHNOLOGY_TITLE} from '#data/technologyMeta'
+import type EN from '#translations/en'
+import type {ROUTE} from './constants'
 
 export type TLng = 'ru' | 'en'
 
-type TSvgIcon = typeof SvgIcon
+export type TSvgIcon = typeof SvgIcon
 
-export type TRoute =
-  | '/'
-  | '/about'
-  | '/skills'
-  | '/experience'
-  | '/portfolio'
-  | '/blog'
-  | '/contact'
+export type TRoute = (typeof ROUTE)[keyof typeof ROUTE]
+
+export type TTechnologyName =
+  (typeof TECHNOLOGY_GROUPS)[number]['technologies'][number]['name']
+
+export type TTechnologyGroupKey = keyof typeof EN.skills.technologyGroup
+
+export type TOccupation = keyof typeof EN.experience.occupation
 
 export type TColor = keyof typeof COLOR.accent
 
@@ -43,9 +47,11 @@ export type TProjectFilter = 'all' | TProjectType
 
 export type TVideoSort = 'new' | 'old'
 
-export type TKey = string | TKeyObject
+export type TInfoType = 'about' | 'skills'
 
-export interface TKeyObject {
+export type TKey = string | IKeyObject
+
+interface IKeyObject {
   tKey: string
   values?: (string | number)[]
 }
@@ -61,20 +67,19 @@ export interface IFeature {
   tKey: string
   labelValues?: (string | number)[]
   textValues?: (string | number)[]
-  links?: ReactNode[]
+  links?: ReactElement[]
 }
 
 export interface ITechnology {
-  disabled?: boolean
-  name: string
+  name: keyof typeof TECHNOLOGY_TITLE
   label: string
   color: TColor
-  images: any[]
+  images: [standard: string, retina: string]
   href: string
 }
 
 export interface ITechnologyGroup {
-  tKey: TKey
+  tKey: TTechnologyGroupKey
   Icon: TSvgIcon
   technologies: ITechnology[]
 }
@@ -101,15 +106,14 @@ export interface IJobFeature {
   tKey?: string
   period?: IPeriod
   Icon: TSvgIcon
-  disabled?: boolean
 }
 
 export interface IJob {
   name: TCompanyName
   current?: boolean
   company: ICompany
-  occupations: TKey[]
-  tools?: string[]
+  occupations: TOccupation[]
+  tools?: TTechnologyName[]
   duties?: TKey[]
   achievements?: TKey[]
   features: IJobFeature[]
@@ -125,20 +129,22 @@ export interface IProjectSummary extends IProjectMeta {
   title?: string
   types: TProjectType[]
   mobileApp?: boolean
-  logo: string[]
+  logo: [small: string, standard: string, retina: string]
 }
 
+export type TScreenshot = [standard: string, retina?: string]
+
 export interface IProjectImages {
-  desktop?: string[][]
-  mobile?: string[][]
+  desktop?: TScreenshot[]
+  mobile?: TScreenshot[]
 }
 
 export interface IProject extends IProjectSummary {
   private?: boolean
   url?: string
   details?: string
-  stores?: string[]
-  tools: string[]
+  stores?: [appStore: string, googlePlay: string]
+  tools: TTechnologyName[]
   year: number
   textValues?: (string | number)[]
   descriptionValues?: (string | number)[]

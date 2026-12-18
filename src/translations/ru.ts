@@ -1,3 +1,5 @@
+import type EN from './en'
+
 const common = {
   title: {
     navigation: 'Основная навигация',
@@ -13,7 +15,7 @@ const common = {
   occupationLead: 'Ведущий фронтенд-разработчик',
 }
 
-const RU = {
+const RU: typeof EN = {
   title: common.title,
   theme: {
     light: 'Светлая',

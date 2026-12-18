@@ -1,28 +1,29 @@
-import SwiperCore from 'swiper'
+import type {ReactElement} from 'react'
+import type SwiperCore from 'swiper'
 import {Swiper, SwiperSlide} from 'swiper/react'
 import {Autoplay, Controller} from 'swiper/modules'
-import type {Dispatch, SetStateAction} from 'react'
 import type {TFunction} from 'i18next'
-import type {SwiperModule, SwiperOptions} from 'swiper/types'
+import type {SwiperOptions} from 'swiper/types'
 import 'swiper/css'
 
 import './Carousel.scss'
 import PhoneSvg from '#assets/images/phone.svg?react'
 import {Animate, Panel} from '#components/common'
 import {DURATION} from '#styles/tokens'
+import type {TProjectName, TScreenshot} from '#utils/types'
 
 interface ICarouselProps {
   mobile?: boolean
   mobileOnly?: boolean
   t: TFunction
   md: boolean
-  name: string
-  images: string[][]
-  swiper: SwiperCore
-  setSwiper: Dispatch<SetStateAction<SwiperCore>>
+  name: TProjectName
+  images: TScreenshot[]
+  swiper: SwiperCore | null
+  onSwiper: (swiper: SwiperCore) => void
 }
 
-export default function Carousel(props: ICarouselProps) {
+export default function Carousel(props: ICarouselProps): ReactElement {
   if (props.mobile)
     return (
       <Animate className="Carousel Carousel_type_mobile">
@@ -55,8 +56,8 @@ const Content = ({
   name,
   images,
   swiper,
-  setSwiper,
-}: ICarouselProps) => {
+  onSwiper,
+}: ICarouselProps): ReactElement | ReactElement[] => {
   const autoplay = Boolean(!mobile || mobileOnly)
 
   const imageElements = images.map((image, index) => {
@@ -80,10 +81,10 @@ const Content = ({
   return images.length > 1 ? (
     <Swiper
       {...swiperOptions}
-      controller={swiper ? {control: swiper} : undefined}
+      controller={{control: swiper}}
       autoplay={autoplay ? autoplayOptions : undefined}
-      modules={getModules(swiper, autoplay)}
-      onSwiper={setSwiper}
+      modules={autoplay ? [Controller, Autoplay] : [Controller]}
+      onSwiper={onSwiper}
     >
       {imageElements}
     </Swiper>
@@ -92,14 +93,7 @@ const Content = ({
   )
 }
 
-const getModules = (swiper: SwiperCore, autoplay: boolean): SwiperModule[] => {
-  const modules: SwiperModule[] = []
-  if (swiper) modules.push(Controller)
-  if (autoplay) modules.push(Autoplay)
-  return modules
-}
-
-export const swiperOptions: SwiperOptions = {
+const swiperOptions: SwiperOptions = {
   grabCursor: true,
   loop: true,
   speed: 1500,

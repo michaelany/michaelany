@@ -7,29 +7,11 @@ import LinkedInIcon from '#assets/icons/linkedin.svg?react'
 import InstagramIcon from '#assets/icons/instagram.svg?react'
 import TelegramIcon from '#assets/icons/telegram.svg?react'
 import AirbnbIcon from '#assets/icons/airbnb.svg?react'
-import type {ISocialLink, ICompany} from '#utils/types'
-
-interface IContactLink {
-  gitHub: ISocialLink
-  linkedIn: ISocialLink
-  sevenGlyphs: ISocialLink
-  youTube: ISocialLink
-  instagram: ISocialLink
-  telegram: ISocialLink
-  airbnb: ISocialLink
-}
-
-interface ICompanyData {
-  goRentals: ICompany
-  sevenGlyphs: ICompany
-  t1: ICompany
-  everpoint: ICompany
-  mVideo: ICompany
-}
+import type {ISocialLink, ICompany, TCompanyName} from '#utils/types'
 
 export const MY_NAME = 'Michael Any'
 
-export const COMPANY: ICompanyData = {
+export const COMPANY: Record<TCompanyName, ICompany> = {
   goRentals: {
     title: 'GO Rentals',
     name: 'goRentals',
@@ -67,7 +49,7 @@ export const COMPANY: ICompanyData = {
   },
 }
 
-export const CONTACT_LINK: IContactLink = {
+export const CONTACT_LINK = {
   gitHub: {
     title: 'GitHub',
     href: 'https://github.com/michaelany',
@@ -103,7 +85,7 @@ export const CONTACT_LINK: IContactLink = {
     href: 'https://www.airbnb.co.nz/users/profile/1496122520349253877',
     Icon: AirbnbIcon,
   },
-}
+} satisfies Record<string, ISocialLink>
 
 export const FEATURE = {
   rest: 'REST API',

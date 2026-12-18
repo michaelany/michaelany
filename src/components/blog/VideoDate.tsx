@@ -1,3 +1,4 @@
+import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
 import {format, differenceInCalendarDays, differenceInMonths} from 'date-fns'
 import cn from 'clsx'
@@ -16,7 +17,7 @@ export default function VideoDate({
   className,
   withIcon,
   date,
-}: IVideoDateProps) {
+}: IVideoDateProps): ReactElement {
   const {i18n} = useTranslation()
   const lng = i18n.resolvedLanguage === 'ru' ? 'ru' : 'en'
 

@@ -1,23 +1,22 @@
 import ReactTilt from 'react-parallax-tilt'
-import type {AllHTMLAttributes, JSX} from 'react'
+import type {AllHTMLAttributes, ElementType, ReactElement} from 'react'
 
 import {IS_MOBILE_DEVICE} from '#utils/constants'
 import {DURATION} from '#styles/tokens'
 
 interface ITiltProps extends AllHTMLAttributes<HTMLElement> {
-  children: JSX.Element
-  el?: any
-  className?: string
+  children: ReactElement
+  el?: ElementType
   speed?: number
 }
 
 export default function Tilt({
   children,
-  el: Element,
   className,
+  el: Element,
   speed = DURATION.longest,
   ...props
-}: ITiltProps) {
+}: ITiltProps): ReactElement {
   const content = Element ? (
     <Element {...props} className={IS_MOBILE_DEVICE ? className : undefined}>
       {children}

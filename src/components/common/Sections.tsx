@@ -1,19 +1,19 @@
 import cn from 'clsx'
-import type {JSX} from 'react'
+import type {ReactElement} from 'react'
 
 import './Sections.scss'
 
 interface ISectionsProps {
   contact?: boolean
-  firstSection: JSX.Element
-  secondSection: JSX.Element
+  firstSection: ReactElement
+  secondSection: ReactElement
 }
 
 export default function Sections({
   contact,
   firstSection,
   secondSection,
-}: ISectionsProps) {
+}: ISectionsProps): ReactElement {
   return (
     <div className="Sections">
       <div

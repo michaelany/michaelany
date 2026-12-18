@@ -1,5 +1,5 @@
 import {useTranslation} from 'react-i18next'
-import type {Dispatch, SetStateAction, RefObject} from 'react'
+import type {Dispatch, SetStateAction, RefObject, ReactElement} from 'react'
 import {
   useMediaQuery,
   Accordion,
@@ -16,30 +16,32 @@ import {TECHNOLOGY_GROUPS} from '#data/technologies'
 import {ROOT, ROUTE, QUERY_BREAKPOINT} from '#utils/constants'
 import {scrollToView} from '#utils/helpers'
 import TechnologyList from './TechnologyList'
-import type {TKey} from '#utils/types'
+import type {TTechnologyGroupKey} from '#utils/types'
 
 interface ITechnologiesProps {
-  expanded: TKey[]
   sectionRef: RefObject<HTMLElement | null>
   firstTechnologyActionRef: RefObject<ButtonBaseActions | null>
-  setExpanded: Dispatch<SetStateAction<TKey[]>>
+  expanded: TTechnologyGroupKey[]
+  setExpanded: Dispatch<SetStateAction<TTechnologyGroupKey[]>>
 }
 
 export default function Technologies({
-  expanded,
   sectionRef,
   firstTechnologyActionRef,
+  expanded,
   setExpanded,
-}: ITechnologiesProps) {
+}: ITechnologiesProps): ReactElement {
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
   const isAllExpanded = expanded.length === TECHNOLOGY_GROUPS.length
 
-  const handleExpand = (tKey: TKey) => () =>
-    setExpanded(keys =>
-      keys.includes(tKey) ? keys.filter(key => key !== tKey) : [...keys, tKey]
-    )
+  const handleExpand =
+    (tKey: TTechnologyGroupKey): (() => void) =>
+    () =>
+      setExpanded(keys =>
+        keys.includes(tKey) ? keys.filter(key => key !== tKey) : [...keys, tKey]
+      )
 
   const handleExpandAll = () => {
     setExpanded(isAllExpanded ? [] : TECHNOLOGY_GROUPS.map(group => group.tKey))
@@ -64,7 +66,7 @@ export default function Technologies({
           <ul className="Technologies-Groups">
             {TECHNOLOGY_GROUPS.map(({tKey, Icon, technologies}, index) => (
               <Accordion
-                key={tKey as string}
+                key={tKey}
                 component="li"
                 expanded={expanded.includes(tKey)}
                 onChange={handleExpand(tKey)}

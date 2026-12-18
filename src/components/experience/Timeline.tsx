@@ -1,4 +1,4 @@
-import {useRef} from 'react'
+import {useRef, type ReactElement} from 'react'
 import {useTranslation, Trans} from 'react-i18next'
 import {
   useMediaQuery,
@@ -24,10 +24,10 @@ import {getPeriodDateTime, scrollToView, tPeriodPart} from '#utils/helpers'
 import {QUERY_BREAKPOINT, ROUTE} from '#utils/constants'
 import TIMELINE_STEPS from '#data/timeline'
 
-export default function Timeline() {
+export default function Timeline(): ReactElement {
   const {t} = useTranslation()
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
-  const sectionRef = useRef<HTMLElement | null>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const [step = TIMELINE_STEPS.length - 1, setStep] = useStore().timelineStep
 
   const handleNext = () => setStep(step + 1)

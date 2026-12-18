@@ -1,16 +1,17 @@
+import type {ReactElement} from 'react'
 import {useMediaQuery} from '@mui/material'
-
 import ReactSnowfall from 'react-snowfall'
+
 import {QUERY_BREAKPOINT} from '#utils/constants'
 import {BREAKPOINT} from '#styles/tokens'
 
 interface ISnowfallProps {
-  type?: TPositionType
+  type?: 'absolute' | 'fixed'
 }
 
-type TPositionType = 'absolute' | 'fixed'
-
-export default function Snowfall({type = 'fixed'}: ISnowfallProps) {
+export default function Snowfall({
+  type = 'fixed',
+}: ISnowfallProps): ReactElement {
   const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
   const sm = useMediaQuery(QUERY_BREAKPOINT.sm)
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
@@ -31,7 +32,7 @@ export default function Snowfall({type = 'fixed'}: ISnowfallProps) {
   const style =
     type === 'fixed'
       ? {
-          position: 'fixed' as TPositionType,
+          position: type,
           width: '100dvw',
           height: '100dvh',
         }

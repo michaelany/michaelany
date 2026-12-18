@@ -1,4 +1,9 @@
-import type {ComponentProps, CSSProperties, SyntheticEvent} from 'react'
+import type {
+  ComponentProps,
+  CSSProperties,
+  SyntheticEvent,
+  ReactElement,
+} from 'react'
 import {Tab, Tabs, Typography} from '@mui/material'
 
 import './FilterTabs.scss'
@@ -17,7 +22,7 @@ export default function FilterTabs<T extends string>({
   value,
   getLabel,
   onChange,
-}: IFilterTabsProps<T>) {
+}: IFilterTabsProps<T>): ReactElement {
   const handleChange = (_: SyntheticEvent, nextValue: T) => onChange(nextValue)
 
   const labels = values.map(option => (
@@ -47,7 +52,10 @@ export default function FilterTabs<T extends string>({
   )
 }
 
-const FilterTabsIndicator = ({children, style}: ComponentProps<'span'>) => {
+const FilterTabsIndicator = ({
+  children,
+  style,
+}: ComponentProps<'span'>): ReactElement | null => {
   const {left, width} = style ?? {}
   if (typeof left !== 'number' || typeof width !== 'number' || width <= 0)
     return null

@@ -1,4 +1,10 @@
-import {useEffect, useRef, useState, type RefObject} from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type RefObject,
+  type ReactElement,
+} from 'react'
 import type {TFunction} from 'i18next'
 import {
   Button,
@@ -41,7 +47,7 @@ export default function LaptopSpeedControl({
   isOpen,
   onOpenChange,
   onSpeedChange,
-}: ILaptopSpeedControlProps) {
+}: ILaptopSpeedControlProps): ReactElement {
   const [isTooltipOpen, setIsTooltipOpen] = useState(false)
   const speedPanelRef = useRef<HTMLDivElement>(null)
   const speedButtonRef = useRef<HTMLButtonElement>(null)
@@ -184,7 +190,7 @@ export default function LaptopSpeedControl({
   )
 }
 
-const formatSpeed = (speed: number) => `${speed.toFixed(2)}x`
+const formatSpeed = (speed: number): string => `${speed.toFixed(2)}x`
 
 const speedOptions = {
   min: 0.25,

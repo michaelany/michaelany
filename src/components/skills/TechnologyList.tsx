@@ -1,5 +1,5 @@
 import {Grid, ButtonBase, type ButtonBaseActions} from '@mui/material'
-import type {RefObject} from 'react'
+import type {RefObject, ReactElement} from 'react'
 
 import './TechnologyList.scss'
 import {Tooltip} from '#components/common'
@@ -7,14 +7,14 @@ import {BLANK_LINK_PROPS} from '#utils/constants'
 import type {ITechnology} from '#utils/types'
 
 interface ITechnologyListProps {
-  technologies: ITechnology[]
   firstTechnologyActionRef?: RefObject<ButtonBaseActions | null>
+  technologies: ITechnology[]
 }
 
 export default function TechnologyList({
-  technologies,
   firstTechnologyActionRef,
-}: ITechnologyListProps) {
+  technologies,
+}: ITechnologyListProps): ReactElement {
   return (
     <Grid component="ul" container>
       {technologies.map((technology, index) => (
