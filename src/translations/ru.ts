@@ -17,6 +17,7 @@ const common = {
 
 const RU: typeof EN = {
   title: common.title,
+  switchLanguage: 'Переключить на английский',
   theme: {
     light: 'Светлая',
     dark: 'Тёмная',

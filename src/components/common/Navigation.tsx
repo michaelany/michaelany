@@ -1,6 +1,6 @@
 import {useTranslation} from 'react-i18next'
 import {matchPath, NavLink, useLocation} from 'react-router-dom'
-import {Button, Tab, Tabs} from '@mui/material'
+import {Button, SvgIcon, Tab, Tabs} from '@mui/material'
 import {useColorScheme} from '@mui/material/styles'
 import {
   ArrowBackRounded as ArrowBackIcon,
@@ -18,8 +18,8 @@ import type {ComponentProps, CSSProperties, ReactElement} from 'react'
 import type {TFunction} from 'i18next'
 
 import './Navigation.scss'
-import EnIcon from '#assets/images/en.svg?react'
-import RuIcon from '#assets/images/ru.svg?react'
+import EnIcon from '#assets/icons/en.svg?react'
+import RuIcon from '#assets/icons/ru.svg?react'
 import {ROUTE} from '#utils/constants'
 import Tooltip from './Tooltip'
 import type {TRoute, TSvgIcon} from '#utils/types'
@@ -86,8 +86,8 @@ export default function Navigation({onClose}: INavigationProps): ReactElement {
         ))}
       </Tabs>
       <hr className="Navigation-Divider" />
-      <ThemeButton t={t} />
       <LanguageButton />
+      <ThemeButton t={t} />
     </nav>
   )
 }
@@ -171,16 +171,17 @@ const LanguageButton = (): ReactElement => {
 
   const Icon = isRussian ? RuIcon : EnIcon
   const title = t('title.language')
+  const label = t('switchLanguage')
 
   return (
     <Tooltip title={title} placement="right">
       <Button
         className="Navigation-Button"
         fullWidth
-        aria-label={title}
+        aria-label={label}
         onClick={handleLanguageSwitch}
       >
-        <Icon className="Navigation-LanguageIcon" />
+        <SvgIcon component={Icon} fontSize="inherit" />
       </Button>
     </Tooltip>
   )

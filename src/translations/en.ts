@@ -23,6 +23,7 @@ const common = {
 
 const EN = {
   title: common.title,
+  switchLanguage: 'Switch to Russian',
   theme: {
     light: 'Light',
     dark: 'Dark',

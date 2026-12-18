@@ -20,6 +20,7 @@ Sizes follow the original vector outlines and are rounded to two decimal places.
 | `7glyphs.svg`    | 18 × 18         | Height 18     |
 | `airbnb.svg`     | 18.62 × 20      | Height 20     |
 | `apple.svg`      | 14.66 × 18      | Height 18     |
+| `en.svg`         | 18 × 18         | Width 18      |
 | `everpoint.svg`  | 17.10 × 20      | Height 20     |
 | `github.svg`     | 20 × 19.51      | Width 20      |
 | `googleplay.svg` | 17.06 × 19      | Height 19     |
@@ -27,4 +28,5 @@ Sizes follow the original vector outlines and are rounded to two decimal places.
 | `linkedin.svg`   | 18 × 18         | Width 18      |
 | `mui.svg`        | 20 × 17.50      | Width 20      |
 | `react.svg`      | 20 × 17.97      | Width 20      |
+| `ru.svg`         | 18 × 18         | Width 18      |
 | `telegram.svg`   | 20 × 16.67      | Width 20      |
