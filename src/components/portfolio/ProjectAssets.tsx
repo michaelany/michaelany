@@ -37,8 +37,8 @@ export default function ProjectAssets({project}: IProjectAssetsProps) {
         >
           <img
             className="ProjectAssets-Logo"
-            src={project.images.logo[1]}
-            srcSet={`${project.images.logo[2]} 2x`}
+            src={project.logo[1]}
+            srcSet={`${project.logo[2]} 2x`}
             alt={project.title}
             loading="lazy"
           />

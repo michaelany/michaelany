@@ -1,45 +1,20 @@
-import {differenceInYears} from 'date-fns'
 import {useTranslation} from 'react-i18next'
 import {Link} from 'react-router-dom'
 import {Link as MuiLink} from '@mui/material'
 import type {ReactNode} from 'react'
-import {
-  SurfingRounded as SurfingIcon,
-  SchoolRounded as SchoolIcon,
-  CoffeeMakerRounded as CoffeeMakerIcon,
-  FavoriteRounded as FavoriteIcon,
-  DashboardCustomizeRounded as DashboardCustomizeIcon,
-  LogoDevRounded as LogoDevIcon,
-  AutoStoriesRounded as AutoStoriesIcon,
-  CodeRounded as CodeIcon,
-  SquareFootRounded as SquareFootIcon,
-  CenterFocusStrongRounded as CenterFocusStrongIcon,
-  BusinessCenterRounded as BusinessCenterIcon,
-  ExploreRounded as ExploreIcon,
-  VideoCameraFrontRounded as VideoCameraFrontIcon,
-  TheaterComedyRounded as TheaterComedyIcon,
-  PersonPinCircleRounded as PersonPinCircleIcon,
-  SportsEsportsRounded as SportsEsportsIcon,
-} from '@mui/icons-material'
 
 import './About.scss'
 import {Sections, Info, Tooltip} from '#components/common'
-import {PROJECTS_COUNT} from '#data/projectCounts'
+import {ABOUT_FEATURES, COUNTRIES_VISITED} from '#data/about'
 import {CONTACT_LINK} from '#data/common'
-import {TECHNOLOGY_TITLE} from '#data/technologies'
-import {
-  FIRST_WEBSITE_AGE,
-  YEARS_OF_EXPERIENCE,
-  TODAY,
-  ROUTE,
-  BLANK_LINK_PROPS,
-} from '#utils/constants'
+import {YEARS_OF_EXPERIENCE, ROUTE, BLANK_LINK_PROPS} from '#utils/constants'
 import Social from './Social'
-import type {IFeature} from '#utils/types'
 
 interface ICountriesVisitedProps {
   children?: ReactNode
 }
+
+type TFeatureKey = (typeof ABOUT_FEATURES)[number]['tKey']
 
 export default function About() {
   return (
@@ -71,7 +46,7 @@ const CountriesVisited = ({children}: ICountriesVisitedProps) => {
       }}
       title={
         <ul className="About-Countries">
-          {countriesVisited.map(({key, flag}) => (
+          {COUNTRIES_VISITED.map(({key, flag}) => (
             <li key={key}>
               {flag} {t(`about.country.${key}`)}
             </li>
@@ -100,150 +75,48 @@ const transComponents = [
   />,
 ]
 
-const countriesVisited = [
-  {key: 'abkhazia', flag: '🏳️'},
-  {key: 'albania', flag: '🇦🇱'},
-  {key: 'australia', flag: '🇦🇺'},
-  {key: 'belarus', flag: '🇧🇾'},
-  {key: 'bosniaHerzegovina', flag: '🇧🇦'},
-  {key: 'china', flag: '🇨🇳'},
-  {key: 'cyprus', flag: '🇨🇾'},
-  {key: 'czechRepublic', flag: '🇨🇿'},
-  {key: 'egypt', flag: '🇪🇬'},
-  {key: 'france', flag: '🇫🇷'},
-  {key: 'germany', flag: '🇩🇪'},
-  {key: 'greece', flag: '🇬🇷'},
-  {key: 'italy', flag: '🇮🇹'},
-  {key: 'japan', flag: '🇯🇵'},
-  {key: 'latvia', flag: '🇱🇻'},
-  {key: 'maldives', flag: '🇲🇻'},
-  {key: 'montenegro', flag: '🇲🇪'},
-  {key: 'newZealand', flag: '🇳🇿'},
-  {key: 'russia', flag: '🇷🇺'},
-  {key: 'serbia', flag: '🇷🇸'},
-  {key: 'spain', flag: '🇪🇸'},
-  {key: 'sriLanka', flag: '🇱🇰'},
-  {key: 'thailand', flag: '🇹🇭'},
-  {key: 'turkey', flag: '🇹🇷'},
-  {key: 'ukraine', flag: '🇺🇦'},
-  {key: 'vaticanCity', flag: '🇻🇦'},
-]
+const featureLinks: Partial<Record<TFeatureKey, ReactNode[]>> = {
+  projects: [
+    <MuiLink component={Link} className="Link" to={ROUTE.portfolio} />,
+  ],
+  position: [<MuiLink component={Link} className="Link" to={ROUTE.skills} />],
+  experience: [
+    <MuiLink component={Link} className="Link" to={ROUTE.experience} />,
+  ],
+  programming: [<MuiLink component={Link} className="Link" to={ROUTE.blog} />],
+  blogger: [
+    <MuiLink component={Link} className="Link" to={ROUTE.blog} />,
+    <MuiLink
+      {...BLANK_LINK_PROPS}
+      className="Link"
+      href={CONTACT_LINK.youTube.href}
+    />,
+  ],
+  actor: [
+    <MuiLink
+      component={Link}
+      className="Link"
+      to={`${ROUTE.blog}/how-i-became-software-engineer`}
+    />,
+  ],
+  geek: [
+    <MuiLink
+      component={Link}
+      className="Link"
+      to={`${ROUTE.blog}/my-dreamdesk`}
+    />,
+  ],
+  travel: [<CountriesVisited />],
+  love: [
+    <MuiLink
+      {...BLANK_LINK_PROPS}
+      className="Link"
+      href="https://instagram.com/kate_watermelon"
+    />,
+  ],
+}
 
-const features: IFeature[] = [
-  {
-    tKey: 'projects',
-    Icon: DashboardCustomizeIcon,
-    labelValues: [PROJECTS_COUNT],
-    textValues: ['title.portfolio'],
-    links: [<MuiLink component={Link} className="Link" to={ROUTE.portfolio} />],
-  },
-  {
-    tKey: 'position',
-    Icon: CodeIcon,
-    links: [<MuiLink component={Link} className="Link" to={ROUTE.skills} />],
-  },
-  {
-    tKey: 'experience',
-    Icon: BusinessCenterIcon,
-    labelValues: [YEARS_OF_EXPERIENCE],
-    textValues: [FIRST_WEBSITE_AGE],
-    links: [
-      <MuiLink component={Link} className="Link" to={ROUTE.experience} />,
-    ],
-  },
-  {
-    tKey: 'organizing',
-    Icon: CenterFocusStrongIcon,
-  },
-  {
-    tKey: 'programming',
-    Icon: LogoDevIcon,
-    textValues: [TECHNOLOGY_TITLE.js, TECHNOLOGY_TITLE.css],
-    links: [<MuiLink component={Link} className="Link" to={ROUTE.blog} />],
-  },
-  {
-    tKey: 'blogger',
-    Icon: VideoCameraFrontIcon,
-    labelValues: [CONTACT_LINK.youTube.title],
-    textValues: [CONTACT_LINK.youTube.title],
-    links: [
-      <MuiLink component={Link} className="Link" to={ROUTE.blog} />,
-      <MuiLink
-        {...BLANK_LINK_PROPS}
-        className="Link"
-        href={CONTACT_LINK.youTube.href}
-      />,
-    ],
-  },
-  {
-    tKey: 'growing',
-    Icon: AutoStoriesIcon,
-  },
-  {
-    tKey: 'perfect',
-    Icon: SquareFootIcon,
-  },
-  {
-    tKey: 'education',
-    Icon: SchoolIcon,
-  },
-  {
-    tKey: 'actor',
-    Icon: TheaterComedyIcon,
-    textValues: [TECHNOLOGY_TITLE.js],
-    links: [
-      <MuiLink
-        component={Link}
-        className="Link"
-        to={`${ROUTE.blog}/how-i-became-software-engineer`}
-      />,
-    ],
-  },
-  {
-    tKey: 'geek',
-    Icon: SportsEsportsIcon,
-    textValues: ['digital', 'Nintendo', 'Mario', 'Zelda'],
-    links: [
-      <MuiLink
-        component={Link}
-        className="Link"
-        to={`${ROUTE.blog}/my-dreamdesk`}
-      />,
-    ],
-  },
-  {
-    tKey: 'sport',
-    Icon: SurfingIcon,
-  },
-  {
-    tKey: 'resident',
-    Icon: PersonPinCircleIcon,
-    textValues: [
-      differenceInYears(TODAY, new Date(2023, 3)),
-      'Software Engineer',
-    ],
-  },
-  {
-    tKey: 'travel',
-    Icon: ExploreIcon,
-    textValues: [countriesVisited.length],
-    links: [<CountriesVisited />],
-  },
-  {
-    tKey: 'love',
-    Icon: FavoriteIcon,
-    textValues: [differenceInYears(TODAY, new Date(2013, 1))],
-    links: [
-      <MuiLink
-        {...BLANK_LINK_PROPS}
-        className="Link"
-        href="https://instagram.com/kate_watermelon"
-      />,
-    ],
-  },
-  {
-    tKey: 'coffee',
-    Icon: CoffeeMakerIcon,
-    textValues: [TECHNOLOGY_TITLE.coffee],
-  },
-]
+const features = ABOUT_FEATURES.map(item => ({
+  ...item,
+  links: featureLinks[item.tKey],
+}))

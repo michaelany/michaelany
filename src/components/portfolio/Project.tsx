@@ -3,15 +3,18 @@ import {Navigate, useParams} from 'react-router-dom'
 import {Sections} from '#components/common'
 import {ROUTE} from '#utils/constants'
 import PROJECTS from '#data/projects'
+import PROJECT_DETAILS from '#data/projectDetails'
 import ProjectDetails from './ProjectDetails'
 import ProjectAssets from './ProjectAssets'
 
 export default function Project() {
   const {project: projectName} = useParams()
 
-  const project = PROJECTS.find(project => project.name === projectName)
+  const summary = PROJECTS.find(project => project.name === projectName)
 
-  if (!project) return <Navigate replace to={ROUTE.portfolio} />
+  if (!summary) return <Navigate replace to={ROUTE.portfolio} />
+
+  const project = {...summary, ...PROJECT_DETAILS[summary.name]}
 
   return (
     <Sections

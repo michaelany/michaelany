@@ -191,9 +191,7 @@ const Projects = ({t, companyName}: IProjectsProps) => {
               className={`Chip Chip_color_${project.color}`}
               clickable
               variant="filled"
-              avatar={
-                <Avatar src={project.images.logo[0]} alt={project.name} />
-              }
+              avatar={<Avatar src={project.logo[0]} alt={project.name} />}
               label={
                 project.title ?? t(`portfolio.project.${project.name}.title`)
               }

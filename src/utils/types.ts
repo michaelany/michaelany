@@ -2,6 +2,7 @@ import {SvgIcon} from '@mui/material'
 import type {ReactNode, FunctionComponent, SVGProps} from 'react'
 
 import type COLOR from '#styles/colors'
+import type PROJECT_META from '#data/projectMeta'
 
 export type TLng = 'ru' | 'en'
 
@@ -33,6 +34,8 @@ export type TEffect =
 
 export type TCompanyName =
   't1' | 'sevenGlyphs' | 'everpoint' | 'mVideo' | 'goRentals'
+
+export type TProjectName = keyof typeof PROJECT_META
 
 export type TProjectType = 'app' | 'site' | 'landing' | 'admin'
 
@@ -112,20 +115,26 @@ export interface IJob {
   features: IJobFeature[]
 }
 
-export interface IProjectImages {
-  logo: any[]
-  desktop?: any[][]
-  mobile?: any[][]
+export interface IProjectMeta {
+  color: TColor
+  companyName: TCompanyName
 }
 
-export interface IProject {
-  name: string
-  color: TColor
+export interface IProjectSummary extends IProjectMeta {
+  name: TProjectName
   title?: string
   types: TProjectType[]
   mobileApp?: boolean
+  logo: string[]
+}
+
+export interface IProjectImages {
+  desktop?: string[][]
+  mobile?: string[][]
+}
+
+export interface IProject extends IProjectSummary {
   private?: boolean
-  companyName: TCompanyName
   url?: string
   details?: string
   stores?: string[]

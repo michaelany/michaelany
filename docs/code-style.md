@@ -48,10 +48,10 @@ Apply these conventions to new and changed code.
 - Use concise `camelCase` names and familiar abbreviations (`t`, `md`, `e`).
   Name helpers by action, as in `toRem`.
 - Choose names by meaning. Prefer singular names for lookups
-  (`COLOR.accent`, `PROJECT_COLOR`) and individual items (`project`).
+  (`COLOR.accent`, `PATH_COLOR`) and individual items (`project`).
   Use plurals for arrays (`PROJECTS`) and natural groups such as
   `BLANK_LINK_PROPS`, `swiperOptions` and `project.images`. Within a group,
-  name members by role, as in `images.logo`, `images.desktop` and `images.mobile`.
+  name members by role, as in `images.desktop` and `images.mobile`.
 - Omit the entity name from local variables and props when the context makes
   it clear. Use `expanded` and `setExpanded` in `Skills`. In the shared store,
   use `expandedSkills` and `expandedCompanies` to distinguish the two lists.

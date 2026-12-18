@@ -12,7 +12,7 @@ import MuiIcon from '#assets/icons/mui.svg?react'
 import {Tooltip} from '#components/common'
 import {TODAY, BLANK_LINK_PROPS} from '#utils/constants'
 import {CONTACT_LINK} from '#data/common'
-import {TECHNOLOGY_TITLE, MAIN_TECHNOLOGY_LINK} from '#data/technologies'
+import {TECHNOLOGY_TITLE, MAIN_TECHNOLOGY_LINK} from '#data/technologyMeta'
 
 interface ILink {
   title: string

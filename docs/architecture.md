@@ -8,13 +8,24 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
   for the app shell and `common/` for shared components.
 - Define routes in `src/components/App.tsx`, lazy-load pages and use the import
   aliases in `tsconfig.json`.
-- Keep shared data in `src/data/` and page-specific configuration with its page.
-  Update both dictionaries in `src/translations/` (`en.ts` and `ru.ts`) together.
+- Keep shared data and large content collections in `src/data/`. Keep page-specific
+  UI configuration, JSX and event handlers with the page.
+- Update both dictionaries in `src/translations/` (`en.ts` and `ru.ts`) together.
 - Keep i18n setup, constants and shared types (`types.ts`) in `src/utils/`.
   Group helpers by domain, as in `laptop/`.
 - Keep [icons](icons.md) in `src/assets/icons/` and bundled images in
   `src/assets/images/`, including laptop logos in `main-technologies/`.
   `public/` serves assets from the site root. Playwright tests live in `tests/`.
+
+## Portfolio and Technology Data
+
+- Define project slugs in display order with their colors and companies in
+  `projectMeta.ts`. Route colors and `projectCounts.ts` use this metadata.
+- Use the same slugs in `projects.ts` for titles, types and logos and in
+  `projectDetails.ts` for years, tools, links, translation values and screenshots.
+  Only the individual project page imports `projectDetails.ts`.
+- Import technology titles and shared links from `technologyMeta.ts`. Use
+  `technologies.ts` for the full catalog and groups.
 
 ## Components and State
 

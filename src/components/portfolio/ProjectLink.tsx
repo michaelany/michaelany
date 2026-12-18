@@ -4,13 +4,13 @@ import './ProjectLink.scss'
 import CardLink from '#components/common/CardLink'
 import {tProjectTypes} from '#utils/helpers'
 import {ROUTE} from '#utils/constants'
-import type {IWidth, IProject} from '#utils/types'
+import type {IWidth, IProjectSummary} from '#utils/types'
 
 interface IProjectLinkProps {
   t: TFunction
   index: number
   width: IWidth
-  project: IProject
+  project: IProjectSummary
 }
 
 export default function ProjectLink({
@@ -33,8 +33,8 @@ export default function ProjectLink({
       logo={
         <img
           className="ProjectLink-Logo"
-          src={project.images.logo[0]}
-          srcSet={`${project.images.logo[1]} 2x`}
+          src={project.logo[0]}
+          srcSet={`${project.logo[1]} 2x`}
           alt={projectTitle}
           loading="lazy"
         />
