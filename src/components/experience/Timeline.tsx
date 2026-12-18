@@ -41,7 +41,6 @@ export default function Timeline(): ReactElement {
 
   return (
     <Section
-      aside
       colorful
       sectionRef={sectionRef}
       prevTo={ROUTE.skills}

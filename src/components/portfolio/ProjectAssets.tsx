@@ -28,7 +28,7 @@ export default function ProjectAssets({
   const md = useMediaQuery(QUERY_BREAKPOINT.md)
 
   return (
-    <Section aside colorful prevTo={ROUTE.portfolio}>
+    <Section colorful prevTo={ROUTE.portfolio}>
       <h2 className="VisuallyHidden">{t('portfolio.subtitle')}</h2>
       <div>
         <Animate

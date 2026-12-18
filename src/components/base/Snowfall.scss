@@ -1,0 +1,14 @@
+.Snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  .Sections-Section & {
+    position: absolute;
+  }
+}
+
+.Snowfall-Area {
+  position: sticky;
+  top: 0;
+  height: min(100%, 100dvh);
+}

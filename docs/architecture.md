@@ -55,5 +55,11 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
 - Use `medium` duration and `inOut` easing for preloader exit and content reveal.
 - Use `Sections` for split pages. When two `28rem` columns no longer fit beside
   the sidebar, `App` stacks them and switches to the header.
+- In New Year mode, keep snow inside the colored section on split pages and
+  cover the viewport on full-color pages. Keep `ReactSnowfall` mounted while
+  the snow area is visible or within 150px above or below the viewport.
+  Limit the canvas to one viewport height. Use one snowflake per 2,500
+  square CSS pixels of canvas, rounded to the nearest ten and limited to
+  10–600 flakes.
 - Set minimum column widths in `rem` for portfolio and blog `.Cards`. The contact
   form switches to two columns based on its container width.

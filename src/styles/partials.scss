@@ -154,8 +154,6 @@
       var(--control-accent, var(--page-accent-color)),
       var(--control-ink-channel, var(--page-ink-channel))
     );
-    --accent-fill-weight: 24%;
-    --accent-hover-weight: 32%;
   }
   @include m.xs {
     &:where(.MuiButton-root) {

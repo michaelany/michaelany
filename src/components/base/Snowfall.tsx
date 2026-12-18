@@ -1,48 +1,45 @@
-import type {ReactElement} from 'react'
-import {useMediaQuery} from '@mui/material'
+import {useEffect, useRef, useState, type ReactElement} from 'react'
+import {useInView} from 'react-intersection-observer'
 import ReactSnowfall from 'react-snowfall'
 
-import {QUERY_BREAKPOINT} from '#utils/constants'
-import {BREAKPOINT} from '#styles/tokens'
+import './Snowfall.scss'
 
-interface ISnowfallProps {
-  type?: 'absolute' | 'fixed'
-}
+export default function Snowfall(): ReactElement {
+  const [snowflakeCount, setSnowflakeCount] = useState(0)
+  const areaRef = useRef<HTMLDivElement>(null)
+  const {ref: snowfallRef, inView: isInView} = useInView({
+    fallbackInView: true,
+    rootMargin: '150px 0px',
+  })
 
-export default function Snowfall({
-  type = 'fixed',
-}: ISnowfallProps): ReactElement {
-  const xs = useMediaQuery(QUERY_BREAKPOINT.xs)
-  const sm = useMediaQuery(QUERY_BREAKPOINT.sm)
-  const md = useMediaQuery(QUERY_BREAKPOINT.md)
-  const lg = useMediaQuery(QUERY_BREAKPOINT.lg)
+  useEffect(() => {
+    const area = areaRef.current
+    if (!area) return
 
-  const snowflakeCount = Math.round(
-    (xs
-      ? BREAKPOINT.xs
-      : sm
-        ? BREAKPOINT.sm
-        : md
-          ? BREAKPOINT.md
-          : lg
-            ? BREAKPOINT.lg
-            : 1600) / 4
-  )
-
-  const style =
-    type === 'fixed'
-      ? {
-          position: type,
-          width: '100dvw',
-          height: '100dvh',
-        }
-      : undefined
+    const observer = new ResizeObserver(([entry]) => {
+      const {width, height} = entry.contentRect
+      setSnowflakeCount(getSnowflakeCount(width, height))
+    })
+    observer.observe(area)
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <ReactSnowfall
-      snowflakeCount={snowflakeCount}
-      color="rgba(255, 255, 255, 0.75)"
-      style={style}
-    />
+    <div ref={snowfallRef} className="Snowfall" aria-hidden>
+      <div ref={areaRef} className="Snowfall-Area">
+        {isInView && snowflakeCount > 0 && (
+          <ReactSnowfall
+            snowflakeCount={snowflakeCount}
+            color="rgba(255, 255, 255, 0.75)"
+          />
+        )}
+      </div>
+    </div>
   )
+}
+
+const getSnowflakeCount = (width: number, height: number): number => {
+  if (!width || !height) return 0
+  const count = (width * height) / 2500
+  return Math.min(600, Math.max(10, Math.round(count / 10) * 10))
 }

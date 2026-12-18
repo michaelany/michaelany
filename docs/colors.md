@@ -76,14 +76,13 @@ with a custom dark paper shade slightly lighter than the page.
 The [accentControl mixin](../src/styles/_mixins.scss) changes only the fill
 opacity on hover, touch press and keyboard focus. Labels and action icons match.
 
-| Control                        | Fill color             | Rest | Interaction |
-| ------------------------------ | ---------------------- | ---- | ----------- |
-| Accent buttons                 | Accent main            | 24%  | 32%         |
-| Filled chips and timeline FABs | Accent main            | 14%  | 23%         |
-| Section pagination             | `section.contrastText` | 10%  | 20%         |
+| Control                                        | Fill color             | Rest | Interaction |
+| ---------------------------------------------- | ---------------------- | ---- | ----------- |
+| Accent buttons, filled chips and timeline FABs | Accent main            | 14%  | 23%         |
+| Section pagination                             | `section.contrastText` | 10%  | 20%         |
 
-- Set accent button fill weights in [`.Button`](../src/styles/partials.scss)
-  for all pages and both themes.
+- Set shared accent fill weights in [base.scss](../src/styles/base.scss) for
+  both themes.
 - Set pagination fill weights in [`.Pagination-Link`](../src/components/common/Pagination.scss).
   Use `section.contrastText` for pagination labels and arrows.
 - Use accent borders for navigation, filters and accent buttons. Invert foreground

@@ -17,7 +17,7 @@ export default function Social(): ReactElement {
   const {t} = useTranslation()
 
   return (
-    <Section aside colorful prevTo={ROUTE.home} nextTo={ROUTE.skills}>
+    <Section colorful prevTo={ROUTE.home} nextTo={ROUTE.skills}>
       <h2 className="VisuallyHidden">{t('about.subtitle')}</h2>
       <div className="Social-Content">
         <Photo />

@@ -12,7 +12,6 @@ interface ISectionProps {
   sectionRef?: RefObject<HTMLElement | null>
   className?: string
   centeredContent?: boolean
-  aside?: boolean
   wide?: boolean
   colorful?: boolean
   prevTo?: TRoute
@@ -24,7 +23,6 @@ export default function Section({
   sectionRef,
   className,
   centeredContent,
-  aside,
   wide,
   colorful,
   prevTo,
@@ -44,9 +42,7 @@ export default function Section({
         className
       )}
     >
-      {IS_NEW_YEAR_MODE && isFooter && (
-        <Snowfall type={aside ? 'absolute' : undefined} />
-      )}
+      {IS_NEW_YEAR_MODE && isFooter && <Snowfall />}
       <div
         className={cn('Section-Content', isFooter && 'Section-Content_footer')}
       >

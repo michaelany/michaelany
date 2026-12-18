@@ -18,7 +18,7 @@ export default function Banner({
   const {t} = useTranslation()
 
   return (
-    <Section className="Banner" aside colorful nextTo={ROUTE.about}>
+    <Section className="Banner" colorful nextTo={ROUTE.about}>
       <h2 className="VisuallyHidden">{t('home.subtitle')}</h2>
       <Animate
         className="Banner-Content"
