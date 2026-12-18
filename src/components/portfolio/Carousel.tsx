@@ -68,6 +68,8 @@ const Content = ({
       <SwiperSlide key={image[0]} tag="figure">
         <img
           className="Carousel-Image"
+          width={mobile ? 193 : 800}
+          height={mobile ? 335 : 500}
           src={image[0]}
           srcSet={image[1] && `${image[1]} 2x`}
           alt={`${caption} ${index + 1}`}

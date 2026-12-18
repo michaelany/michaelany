@@ -32,7 +32,14 @@ export default function Company({
         href={href}
         onClick={handleLinkClick}
       >
-        <img className="Company-Image" src={image} alt={title} loading="lazy" />
+        <img
+          className="Company-Image"
+          width={image.width}
+          height={36}
+          src={image.src}
+          alt={title}
+          loading="lazy"
+        />
       </ButtonBase>
     </Tooltip>
   )

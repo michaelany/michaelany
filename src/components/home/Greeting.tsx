@@ -100,17 +100,20 @@ export default function Greeting(): ReactElement {
       <picture>
         <source
           width={180}
+          height={244}
           media={QUERY_BREAKPOINT.xs}
           srcSet={`${meXsImg}, ${meXs2xImg} 2x`}
         />
         <source
           width={320}
+          height={433}
           media={QUERY_BREAKPOINT.lg}
           srcSet={`${meMdImg}, ${meMd2xImg} 2x`}
         />
         <img
           className="Greeting-Photo"
           width={480}
+          height={650}
           src={meImg}
           srcSet={`${me2xImg} 2x`}
           alt={MY_NAME}

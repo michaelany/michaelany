@@ -34,6 +34,8 @@ export default function ProjectLink({
       logo={
         <img
           className="ProjectLink-Logo"
+          width={40}
+          height={40}
           src={project.logo[0]}
           srcSet={`${project.logo[1]} 2x`}
           alt={projectTitle}

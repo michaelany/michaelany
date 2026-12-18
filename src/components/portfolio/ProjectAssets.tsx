@@ -39,6 +39,8 @@ export default function ProjectAssets({
         >
           <img
             className="ProjectAssets-Logo"
+            width={80}
+            height={80}
             src={project.logo[1]}
             srcSet={`${project.logo[2]} 2x`}
             alt={project.title}

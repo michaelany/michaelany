@@ -20,6 +20,7 @@ $img-height_sm: 1.875rem;
 }
 
 .Company-Image {
+  width: auto;
   height: $img-height_st;
   max-width: 100%;
   object-fit: contain;

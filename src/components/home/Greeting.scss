@@ -219,6 +219,7 @@ p.Greeting-Text,
   width: 42%;
   min-width: min(17.5rem, 100%);
   max-width: 30rem;
+  height: auto;
   @include m.lg {
     min-width: min(12.5rem, 100%);
     max-width: 20rem;
