@@ -96,6 +96,11 @@ opacity on hover, touch press and keyboard focus. Labels and action icons match.
 
 - The mobile header uses the page background at 55% opacity,
   `blur(1rem) saturate(150%)` and a 2px accent border.
+- Center the New Year garland over the main content on desktop. Use
+  `text.primary` at 60% opacity for the wire in both themes. In the header,
+  match the border color and leave `4.5rem` on each side for the menu and logo.
+  Align the SVG endpoints (0.33 of 12 units, or 2.75% of the height) with the
+  border centerline and clip at the inner edge to avoid overlapping strokes.
 - Use paper for Skills accordions, the timeline, the About photo border and pulse,
   project logo circles and project and video cards. Reveal cards without an accent
   overlay. Company and technology logos use `ColorInteract_highlight`.
@@ -105,7 +110,7 @@ opacity on hover, touch press and keyboard focus. Labels and action icons match.
   its fill and `text.primary` for its label and icon. The [map](../src/styles/map.ts)
   uses the palette for roads and labels and `COLOR.map` for water and parks.
 - Use paper and `--popup-border` in the primary text color for tooltips, laptop
-  speed controls, dialogs and neutral notifications. Preserve inner control
-  borders. Use the error palette for error notifications.
+  speed controls and dialogs. Preserve inner control borders. Use the error
+  palette for error notifications.
 - The laptop lid indicator uses pure white in light mode and `text.primary`
   in dark mode against the dark screen.

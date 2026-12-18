@@ -712,9 +712,6 @@ const EN = {
     see: 'See it live',
     error: 'Server connection error',
   },
-  message: {
-    newYear: '<0>Merry Christmas and Happy New Year!</0>',
-  },
 }
 
 export default EN

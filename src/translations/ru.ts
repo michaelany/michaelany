@@ -726,9 +726,6 @@ const RU: typeof EN = {
     see: 'Посмотреть',
     error: 'Ошибка соединения с сервером',
   },
-  message: {
-    newYear: '<0>С Новым Годом и Рождеством!</0>',
-  },
 }
 
 export default RU

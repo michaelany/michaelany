@@ -1,32 +1,30 @@
+$item-width: 29.75rem;
+$wire-offset: 2.75%;
+$border-center: calc(v.$header_border-width / 2);
+
 .Garland {
   position: fixed;
   display: flex;
+  pointer-events: none;
   z-index: 100;
   top: -0.1875rem;
-  left: calc(50% + 3rem);
+  left: calc(50% + var(--mui-sidebarWidth) / 2);
   transform: translateX(-50%);
   &_header {
     position: absolute;
-  }
-  @include m.md {
+    top: $border-center;
     left: 50%;
-  }
-  @include m.sm {
-    top: -0.125rem;
-  }
-  @include m.xs {
-    top: -0.0625rem;
+    width: min($item-width, 100% - 2 * f.spacing(9));
+    transform: translate(-50%, -$wire-offset);
+    clip-path: inset(calc($wire-offset + $border-center) 0 0);
   }
 }
 
 .Garland-Item {
-  width: min(29.75rem, 50vw);
+  width: $item-width;
   height: auto;
-  @include m.sm {
-    width: min(17rem, 100vw);
-  }
-  @include m.xs {
-    width: min(12.75rem, 100vw);
+  .Garland_header & {
+    width: 100%;
   }
 }
 
@@ -50,5 +48,8 @@
 }
 
 .Garland-Base {
-  stroke: var(--mui-palette-text-primary);
+  stroke: var(--header-border-color, var(--mui-palette-text-primary));
+  .App-Main & {
+    stroke-opacity: 0.6;
+  }
 }

@@ -13,7 +13,7 @@ export default function Garland({isHeader}: IGarlandProps): ReactElement {
   const lg = useMediaQuery(QUERY_BREAKPOINT.lg)
 
   return (
-    <div className={cn('Garland', isHeader && 'Garland_header')}>
+    <div className={cn('Garland', isHeader && 'Garland_header')} aria-hidden>
       {!lg && <GarlandItem />}
       <GarlandItem />
     </div>

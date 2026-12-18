@@ -6,7 +6,6 @@ import {useMediaQuery} from '@mui/material'
 import './App.scss'
 import Sidebar from './base/Sidebar'
 import Header from './base/Header'
-import Message from './base/Message'
 import Garland from './base/Garland'
 import {
   ROUTE,
@@ -46,42 +45,39 @@ export default function App(): ReactElement {
   )
 
   return (
-    <>
-      <div className={appClassName}>
-        {isStacked ? <Header /> : <Sidebar />}
-        <main className="App-Main">
-          {IS_NEW_YEAR_MODE && !isStacked && <Garland />}
-          <Suspense>
-            <Routes>
-              <Route
-                path={ROUTE.home}
-                element={
-                  <Home
-                    isStacked={isStacked}
-                    deferLaptop={location !== initialLocation}
-                  />
-                }
-              />
-              <Route path={ROUTE.about} element={<About />} />
-              <Route path={ROUTE.skills} element={<Skills />} />
-              <Route path={ROUTE.experience} element={<Experience />} />
-              <Route path={ROUTE.portfolio}>
-                <Route index element={<Portfolio />} />
-                <Route path=":project" element={<Project />} />
-              </Route>
-              <Route path={ROUTE.blog}>
-                <Route index element={<Blog />} />
-                <Route path=":video" element={<Video />} />
-              </Route>
-              <Route path={ROUTE.contact} element={<Contact />} />
-              <Route path="*" element={<Navigate replace to={ROUTE.home} />} />
-            </Routes>
-            <LazyRouteLoaded />
-          </Suspense>
-        </main>
-      </div>
-      {IS_NEW_YEAR_MODE && <Message />}
-    </>
+    <div className={appClassName}>
+      {isStacked ? <Header /> : <Sidebar />}
+      <main className="App-Main">
+        {IS_NEW_YEAR_MODE && !isStacked && <Garland />}
+        <Suspense>
+          <Routes>
+            <Route
+              path={ROUTE.home}
+              element={
+                <Home
+                  isStacked={isStacked}
+                  deferLaptop={location !== initialLocation}
+                />
+              }
+            />
+            <Route path={ROUTE.about} element={<About />} />
+            <Route path={ROUTE.skills} element={<Skills />} />
+            <Route path={ROUTE.experience} element={<Experience />} />
+            <Route path={ROUTE.portfolio}>
+              <Route index element={<Portfolio />} />
+              <Route path=":project" element={<Project />} />
+            </Route>
+            <Route path={ROUTE.blog}>
+              <Route index element={<Blog />} />
+              <Route path=":video" element={<Video />} />
+            </Route>
+            <Route path={ROUTE.contact} element={<Contact />} />
+            <Route path="*" element={<Navigate replace to={ROUTE.home} />} />
+          </Routes>
+          <LazyRouteLoaded />
+        </Suspense>
+      </main>
+    </div>
   )
 }
 

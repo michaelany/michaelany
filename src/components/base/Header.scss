@@ -1,4 +1,10 @@
 .Header {
+  --header-border-color: color-mix(
+    in srgb,
+    var(--page-accent-color) 50%,
+    transparent
+  );
+
   position: fixed;
   z-index: 100;
   inset: v.$header_inset v.$header_inline-inset auto;
@@ -11,8 +17,7 @@
   justify-content: space-between;
   font-size: min(1rem, 11.5vw);
   padding: v.$header_padding;
-  border: v.$header_border-width solid
-    color-mix(in srgb, var(--page-accent-color) 50%, transparent);
+  border: v.$header_border-width solid var(--header-border-color);
   border-radius: v.$header_height;
   background-color: color-mix(
     in srgb,
