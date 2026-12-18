@@ -85,8 +85,9 @@ opacity on hover, touch press and keyboard focus. Labels and action icons match.
   both themes.
 - Set pagination fill weights in [`.Pagination-Link`](../src/components/common/Pagination.scss).
   Use `section.contrastText` for pagination labels and arrows.
-- Use accent borders for navigation, filters and accent buttons. Invert foreground
-  and background on selected navigation tabs, filters and sort options.
+- Use 2px accent borders for navigation, filters and sorting, and 1px accent
+  borders for outlined buttons. Invert foreground and background on selected
+  navigation tabs, filters and sort options.
 - Use [`$content-icon-opacity`](../src/styles/_variables.scss) (80%) for decorative
   icons beside headings, labels and dates, in outlined chips and in the copyright
   line. Keep outlined chip borders at 70% and enabled action icons at 100%.

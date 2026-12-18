@@ -18,8 +18,9 @@
 
 .FilterTabs {
   @include m.animation(fadeIn);
+  --tabs-border-width: 2px;
   --tabs-gap: #{f.spacing(0.25)};
-  --tabs-inset: calc(1px + var(--tabs-gap));
+  --tabs-inset: calc(var(--tabs-border-width) + var(--tabs-gap));
   --tabs-gutter: var(--section-padding-inline, 0px);
   --tabs-content-offset: calc(var(--tabs-gutter) + var(--tabs-inset));
   --tabs-radius: 3rem;
@@ -39,7 +40,7 @@
     width: max-content;
     gap: var(--tabs-gap);
     padding: var(--tabs-gap);
-    border: 1px solid rgb(var(--page-accent-channel) / 0.5);
+    border: var(--tabs-border-width) solid rgb(var(--page-accent-channel) / 0.5);
     border-radius: var(--tabs-radius);
   }
   .MuiTab-root {
