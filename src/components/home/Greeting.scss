@@ -6,6 +6,7 @@ $content-start: 500ms;
 }
 
 .Greeting {
+  isolation: isolate;
   padding-bottom: f.spacing(20);
   @include m.lg {
     padding-bottom: f.spacing(10);
@@ -218,7 +219,7 @@ p.Greeting-Text,
   bottom: 0;
   width: 42%;
   min-width: min(17.5rem, 100%);
-  max-width: 30rem;
+  max-width: f.toRem(478);
   height: auto;
   @include m.lg {
     min-width: min(12.5rem, 100%);

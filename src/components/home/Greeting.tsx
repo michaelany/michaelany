@@ -18,10 +18,21 @@ import meMdImg from '#assets/images/me_md.webp'
 import meMd2xImg from '#assets/images/me_md@2x.webp'
 import meXsImg from '#assets/images/me_xs.webp'
 import meXs2xImg from '#assets/images/me_xs@2x.webp'
+import meSantaImg from '#assets/images/me-santa.webp'
+import meSanta2xImg from '#assets/images/me-santa@2x.webp'
+import meSantaMdImg from '#assets/images/me-santa_md.webp'
+import meSantaMd2xImg from '#assets/images/me-santa_md@2x.webp'
+import meSantaXsImg from '#assets/images/me-santa_xs.webp'
+import meSantaXs2xImg from '#assets/images/me-santa_xs@2x.webp'
 import {Section} from '#components/common'
 import HelloIcon from '#assets/images/hello.svg?react'
 import {CONTACT_LINK, MY_NAME} from '#data/common'
-import {ROUTE, QUERY_BREAKPOINT, BLANK_LINK_PROPS} from '#utils/constants'
+import {
+  ROUTE,
+  QUERY_BREAKPOINT,
+  BLANK_LINK_PROPS,
+  IS_NEW_YEAR_MODE,
+} from '#utils/constants'
 import type EN from '#translations/en'
 
 export default function Greeting(): ReactElement {
@@ -98,24 +109,12 @@ export default function Greeting(): ReactElement {
         ))}
       </div>
       <picture>
-        <source
-          width={180}
-          height={244}
-          media={QUERY_BREAKPOINT.xs}
-          srcSet={`${meXsImg}, ${meXs2xImg} 2x`}
-        />
-        <source
-          width={320}
-          height={433}
-          media={QUERY_BREAKPOINT.lg}
-          srcSet={`${meMdImg}, ${meMd2xImg} 2x`}
-        />
+        <source width={180} media={QUERY_BREAKPOINT.xs} {...photo.xs} />
+        <source width={320} media={QUERY_BREAKPOINT.lg} {...photo.md} />
         <img
           className="Greeting-Photo"
-          width={480}
-          height={650}
-          src={meImg}
-          srcSet={`${me2xImg} 2x`}
+          width={478}
+          {...photo.desktop}
           alt={MY_NAME}
           loading="lazy"
         />
@@ -133,6 +132,18 @@ const getDayTime = (): keyof typeof EN.home.hi => {
 }
 
 const [firstName, lastName] = MY_NAME.split(' ')
+
+const photo = IS_NEW_YEAR_MODE
+  ? {
+      xs: {height: 257, srcSet: `${meSantaXsImg}, ${meSantaXs2xImg} 2x`},
+      md: {height: 457, srcSet: `${meSantaMdImg}, ${meSantaMd2xImg} 2x`},
+      desktop: {height: 681, src: meSantaImg, srcSet: `${meSanta2xImg} 2x`},
+    }
+  : {
+      xs: {height: 245, srcSet: `${meXsImg}, ${meXs2xImg} 2x`},
+      md: {height: 436, srcSet: `${meMdImg}, ${meMd2xImg} 2x`},
+      desktop: {height: 649, src: meImg, srcSet: `${me2xImg} 2x`},
+    }
 
 const portfolio = {key: 'portfolio', color: 'blue', Icon: WidgetsIcon} as const
 const contact = {key: 'contact', color: 'green', Icon: MailIcon} as const
