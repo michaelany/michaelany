@@ -55,6 +55,8 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
 - Use `medium` duration and `inOut` easing for preloader exit and content reveal.
 - Use `Sections` for split pages. When two `28rem` columns no longer fit beside
   the sidebar, `App` stacks them and switches to the header.
+- Set `VITE_NEW_YEAR_MODE=true` before building to enable the garland, snow
+  and Santa portrait together. Set it to `false` or omit it to disable them.
 - In New Year mode, keep snow inside the colored section on split pages and
   cover the viewport on full-color pages. Keep `ReactSnowfall` mounted while
   the snow area is visible or within 150px above or below the viewport.

@@ -135,14 +135,14 @@ const [firstName, lastName] = MY_NAME.split(' ')
 
 const photo = IS_NEW_YEAR_MODE
   ? {
-      xs: {height: 257, srcSet: `${meSantaXsImg}, ${meSantaXs2xImg} 2x`},
-      md: {height: 457, srcSet: `${meSantaMdImg}, ${meSantaMd2xImg} 2x`},
-      desktop: {height: 681, src: meSantaImg, srcSet: `${meSanta2xImg} 2x`},
+      xs: {height: 258, srcSet: `${meSantaXsImg}, ${meSantaXs2xImg} 2x`},
+      md: {height: 459, srcSet: `${meSantaMdImg}, ${meSantaMd2xImg} 2x`},
+      desktop: {height: 684, src: meSantaImg, srcSet: `${meSanta2xImg} 2x`},
     }
   : {
       xs: {height: 245, srcSet: `${meXsImg}, ${meXs2xImg} 2x`},
-      md: {height: 436, srcSet: `${meMdImg}, ${meMd2xImg} 2x`},
-      desktop: {height: 649, src: meImg, srcSet: `${me2xImg} 2x`},
+      md: {height: 435, srcSet: `${meMdImg}, ${meMd2xImg} 2x`},
+      desktop: {height: 650, src: meImg, srcSet: `${me2xImg} 2x`},
     }
 
 const portfolio = {key: 'portfolio', color: 'blue', Icon: WidgetsIcon} as const
