@@ -1,6 +1,6 @@
 import type {ReactElement} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Avatar, Chip, Link, Stack} from '@mui/material'
+import {Chip, Link, Stack} from '@mui/material'
 import WebRoundedIcon from '@mui/icons-material/WebRounded'
 import {
   CalendarMonthRounded as CalendarIcon,
@@ -13,8 +13,8 @@ import type {TFunction} from 'i18next'
 
 import './ProjectDetails.scss'
 import {Company, Section, Animate} from '#components/common'
+import TechnologyChips from '#components/common/TechnologyChips'
 import {COMPANY} from '#data/common'
-import {getTechnology} from '#data/technologies'
 import {BLANK_LINK_PROPS} from '#utils/constants'
 import ProjectActions from './ProjectActions'
 import type {IProject, TProjectType} from '#utils/types'
@@ -34,7 +34,6 @@ export default function ProjectDetails({
 }: IProjectDetailsProps): ReactElement {
   const {t} = useTranslation()
 
-  const technologies = project.tools.map(getTechnology)
   const projectKey = `portfolio.project.${project.name}`
   const company = COMPANY[project.companyName]
 
@@ -72,19 +71,7 @@ export default function ProjectDetails({
         .
       </Animate>
       <Animate>
-        <Stack component="ul">
-          {technologies.map(technology => (
-            <Chip
-              key={technology.name}
-              component="li"
-              className={`Chip Chip_color_${technology.color}`}
-              avatar={
-                <Avatar src={technology.images[0]} alt={technology.label} />
-              }
-              label={technology.label}
-            />
-          ))}
-        </Stack>
+        <TechnologyChips tools={project.tools} />
       </Animate>
       <ProjectActions
         url={project.url}

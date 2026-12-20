@@ -70,11 +70,14 @@ export interface IFeature {
   links?: ReactElement[]
 }
 
+type TTechnologyImages = [standard: string, retina?: string]
+
 export interface ITechnology {
   name: keyof typeof TECHNOLOGY_TITLE
   label: string
   color: TColor
-  images: [standard: string, retina: string]
+  images: TTechnologyImages
+  darkImages?: TTechnologyImages
   href: string
 }
 

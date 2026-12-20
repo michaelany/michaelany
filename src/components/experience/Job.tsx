@@ -21,8 +21,8 @@ import type {TFunction} from 'i18next'
 
 import './Job.scss'
 import {Tooltip, Company} from '#components/common'
+import TechnologyChips from '#components/common/TechnologyChips'
 import {getPeriodDateTime, tPeriodPart} from '#utils/helpers'
-import {getTechnology} from '#data/technologies'
 import PROJECTS from '#data/projects'
 import {PRIVATE_AND_OTHER_COMPANY_PROJECTS_COUNT} from '#data/projectCounts'
 import {ROUTE} from '#utils/constants'
@@ -229,31 +229,15 @@ const Projects = ({t, companyName}: IProjectsProps): ReactElement => {
   )
 }
 
-const Tools = ({t, tools}: IToolsProps): ReactElement => {
-  const technologies = tools.map(getTechnology)
-
-  return (
-    <div className="Job-Block">
-      <h4 className="Job-SubTitle">
-        <ConstructionIcon />
-        <span className="Job-SubTitleText">{t('experience.tools')}</span>
-      </h4>
-      <Stack component="ul">
-        {technologies.map(technology => (
-          <Chip
-            key={technology.name}
-            component="li"
-            className={`Chip Chip_color_${technology.color}`}
-            avatar={
-              <Avatar src={technology.images[0]} alt={technology.label} />
-            }
-            label={technology.label}
-          />
-        ))}
-      </Stack>
-    </div>
-  )
-}
+const Tools = ({t, tools}: IToolsProps): ReactElement => (
+  <div className="Job-Block">
+    <h4 className="Job-SubTitle">
+      <ConstructionIcon />
+      <span className="Job-SubTitleText">{t('experience.tools')}</span>
+    </h4>
+    <TechnologyChips tools={tools} />
+  </div>
+)
 
 const Block = ({t, isDuties, items}: IBlockProps): ReactElement => (
   <div className="Job-Block">

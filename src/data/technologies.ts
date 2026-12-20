@@ -17,15 +17,17 @@ import {TECHNOLOGY_TITLE, MAIN_TECHNOLOGY_LINK} from './technologyMeta'
 import type {ITechnologyGroup, ITechnology, TTechnologyName} from '#utils/types'
 
 const commonTechnologyImages = {
-  react: [
-    publicImg('technologies/react.png'),
-    publicImg('technologies/react@2x.png'),
-  ],
-  laravel: [
-    publicImg('technologies/laravel.png'),
-    publicImg('technologies/laravel@2x.png'),
-  ],
-} satisfies Record<string, ITechnology['images']>
+  react: {
+    images: [publicImg('technologies/react.svg')],
+    darkImages: [publicImg('technologies/react-dark.svg')],
+  },
+  laravel: {
+    images: [
+      publicImg('technologies/laravel.png'),
+      publicImg('technologies/laravel@2x.png'),
+    ],
+  },
+} satisfies Record<string, Pick<ITechnology, 'images' | 'darkImages'>>
 
 const TECHNOLOGY_GROUPS = [
   {
@@ -36,37 +38,28 @@ const TECHNOLOGY_GROUPS = [
         name: 'js',
         label: TECHNOLOGY_TITLE.js,
         color: 'yellow',
-        images: [
-          publicImg('technologies/js.png'),
-          publicImg('technologies/js@2x.png'),
-        ],
+        images: [publicImg('technologies/js.svg')],
         href: 'https://ecma-international.org/publications/standards/Ecma-262.htm',
       },
       {
         name: 'ts',
         label: TECHNOLOGY_TITLE.ts,
         color: 'blue',
-        images: [
-          publicImg('technologies/ts.png'),
-          publicImg('technologies/ts@2x.png'),
-        ],
+        images: [publicImg('technologies/ts.svg')],
         href: 'https://typescriptlang.org',
       },
       {
         name: 'react',
         label: TECHNOLOGY_TITLE.react,
         color: 'blue',
-        images: commonTechnologyImages.react,
+        ...commonTechnologyImages.react,
         href: MAIN_TECHNOLOGY_LINK.react,
       },
       {
         name: 'vue',
         label: TECHNOLOGY_TITLE.vue,
         color: 'grass',
-        images: [
-          publicImg('technologies/vue.png'),
-          publicImg('technologies/vue@2x.png'),
-        ],
+        images: [publicImg('technologies/vue.svg')],
         href: 'https://vuejs.org',
       },
       {
@@ -199,7 +192,7 @@ const TECHNOLOGY_GROUPS = [
         name: 'jsx',
         label: TECHNOLOGY_TITLE.jsx,
         color: 'blue',
-        images: commonTechnologyImages.react,
+        ...commonTechnologyImages.react,
         href: 'https://react.dev/learn/writing-markup-with-jsx',
       },
       {
@@ -246,7 +239,7 @@ const TECHNOLOGY_GROUPS = [
         name: 'blade',
         label: TECHNOLOGY_TITLE.blade,
         color: 'red',
-        images: commonTechnologyImages.laravel,
+        ...commonTechnologyImages.laravel,
         href: 'https://laravel.com/docs/5.6/blade#introduction',
       },
     ],
@@ -965,7 +958,7 @@ const TECHNOLOGY_GROUPS = [
         name: 'reactnative',
         label: TECHNOLOGY_TITLE.reactnative,
         color: 'blue',
-        images: commonTechnologyImages.react,
+        ...commonTechnologyImages.react,
         href: 'https://reactnative.dev',
       },
       {
@@ -1002,7 +995,7 @@ const TECHNOLOGY_GROUPS = [
         name: 'laravel',
         label: TECHNOLOGY_TITLE.laravel,
         color: 'red',
-        images: commonTechnologyImages.laravel,
+        ...commonTechnologyImages.laravel,
         href: 'https://laravel.com',
       },
       {
@@ -1408,4 +1401,9 @@ const technologies = TECHNOLOGY_GROUPS.flatMap<ITechnology>(
 const getTechnology = (name: TTechnologyName): ITechnology =>
   technologies.find(item => item.name === name)!
 
-export {TECHNOLOGY_GROUPS, getTechnology}
+const getTechnologyImages = (
+  {images, darkImages}: ITechnology,
+  isDark: boolean
+): ITechnology['images'] => (isDark && darkImages ? darkImages : images)
+
+export {TECHNOLOGY_GROUPS, getTechnology, getTechnologyImages}

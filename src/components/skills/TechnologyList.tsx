@@ -1,14 +1,20 @@
 import {Grid, ButtonBase, type ButtonBaseActions} from '@mui/material'
+import {useColorScheme} from '@mui/material/styles'
 import type {RefObject, ReactElement} from 'react'
 
 import './TechnologyList.scss'
 import {Tooltip} from '#components/common'
+import {getTechnologyImages} from '#data/technologies'
 import {BLANK_LINK_PROPS} from '#utils/constants'
 import type {ITechnology} from '#utils/types'
 
 interface ITechnologyListProps {
   firstTechnologyActionRef?: RefObject<ButtonBaseActions | null>
   technologies: ITechnology[]
+}
+
+interface ITechnologyImageProps {
+  technology: ITechnology
 }
 
 export default function TechnologyList({
@@ -33,19 +39,30 @@ export default function TechnologyList({
               aria-label={technology.label}
               action={index === 0 ? firstTechnologyActionRef : undefined}
             >
-              <img
-                className="Technologies-Image"
-                width={100}
-                height={100}
-                src={technology.images[0]}
-                srcSet={`${technology.images[1]} 2x`}
-                alt={technology.label}
-                loading="lazy"
-              />
+              <TechnologyImage technology={technology} />
             </ButtonBase>
           </Tooltip>
         </Grid>
       ))}
     </Grid>
+  )
+}
+
+const TechnologyImage = ({technology}: ITechnologyImageProps): ReactElement => {
+  const {colorScheme} = useColorScheme()
+
+  const isDark = colorScheme === 'dark'
+  const [src, retina] = getTechnologyImages(technology, isDark)
+
+  return (
+    <img
+      className="Technologies-Image"
+      width={100}
+      height={100}
+      src={src}
+      srcSet={retina && `${retina} 2x`}
+      alt={technology.label}
+      loading="lazy"
+    />
   )
 }

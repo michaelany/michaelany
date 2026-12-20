@@ -30,8 +30,9 @@ Apply these conventions to new and changed code.
   types in component declaration order, followed by other local types.
   Group interfaces and type aliases by purpose.
 - Export components as function declarations. Assign wrapped components to a
-  `const` and export them at the end. Define local JSX helpers as arrow functions
-  below the component. Give shared components their own files.
+  `const` and export them at the end. Define helpers that return JSX as local
+  components using arrow functions below the main component. Render them with
+  JSX syntax (`<Item />`). Give shared components their own files.
 - Order state, refs and other hooks before effects, then handlers and render
   values. Initialise hook dependencies first.
 - Group related hook calls together. Do the same for related constants used
