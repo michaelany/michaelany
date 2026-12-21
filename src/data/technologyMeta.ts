@@ -11,11 +11,8 @@ const TECHNOLOGY_TITLE = {
   vue: 'Vue.js',
   svelte: 'Svelte',
   jquery: 'jQuery',
-  claudecode: 'Claude Code',
   codex: 'Codex',
-  gpt: 'ChatGPT',
-  claude: 'Claude',
-  gemini: 'Gemini',
+  claudecode: 'Claude Code',
   antigravity: 'Antigravity',
   cursor: 'Cursor',
   copilot: 'GitHub Copilot',
@@ -135,7 +132,7 @@ const TECHNOLOGY_TITLE = {
 
 const MAIN_TECHNOLOGY_LINK = {
   react: 'https://react.dev/',
-  mui: 'https://material-ui.com',
+  mui: 'https://mui.com/material-ui/',
 }
 
 export {TECHNOLOGY_TITLE, MAIN_TECHNOLOGY_LINK}
