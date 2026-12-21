@@ -26,10 +26,19 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
   Only the individual project page imports `projectDetails.ts`.
 - Import technology titles and shared links from `technologyMeta.ts`. Use
   `technologies.ts` for the full catalog and groups.
+- Include major technologies used throughout the portfolio owner’s career,
+  even if they are no longer popular. Omit small utility libraries.
+- When adding or updating a technology logo, follow any redirects and verify
+  that the catalog link opens the technology’s official homepage.
 - Keep catalog logos in `public/assets/technologies/`. For each new or updated
   logo, export one SVG or a pair of lossless WebP files for raster artwork
   (`logo.webp` and `logo@2x.webp`). When replacing a logo, remove its old files
   once no references remain.
+- Prefer official brand symbols without text when available. Set SVG width
+  and height to 100 and use `viewBox="0 0 100 100"`. Center the visible artwork
+  on both axes and scale it proportionally until its longer side fills the
+  canvas. Optimize with ImageOptim and compare the rendering before and after
+  optimization.
 - If a logo needs a dark theme variant, export it separately, even for
   monochrome logos. Use `logo-dark.svg` or both `logo-dark.webp` and
   `logo-dark@2x.webp`. In `technologies.ts`, list the default files in `images`

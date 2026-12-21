@@ -134,7 +134,7 @@ const TECHNOLOGY_TITLE = {
 }
 
 const MAIN_TECHNOLOGY_LINK = {
-  react: 'https://reactjs.org',
+  react: 'https://react.dev/',
   mui: 'https://material-ui.com',
 }
 
