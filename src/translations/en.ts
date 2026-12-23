@@ -269,7 +269,8 @@ const EN = {
       services: 'Services',
       misc: 'Misc',
       software: 'Software',
-      hardware: 'Hardware',
+      workspace: 'Workspace',
+      lifestyle: 'Lifestyle',
     },
   },
   experience: {

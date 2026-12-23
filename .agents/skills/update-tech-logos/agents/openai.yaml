@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Update Tech Logos'
+  short_description: 'Обновить логотипы, ссылки и цвета в каталоге технологий'
+  default_prompt: 'Используй $update-tech-logos, чтобы обновить выбранную технологию или раздел и показать результат в обеих темах.'

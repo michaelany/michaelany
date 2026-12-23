@@ -264,7 +264,8 @@ const RU: typeof EN = {
       services: 'Сервисы',
       misc: 'Разное',
       software: 'Программы',
-      hardware: 'Инструменты',
+      workspace: 'Рабочее место',
+      lifestyle: 'Образ жизни',
     },
   },
   experience: {

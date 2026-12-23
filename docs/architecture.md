@@ -28,8 +28,17 @@ Michael Any’s portfolio is a responsive, single-page PWA in English and Russia
   `technologies.ts` for the full catalog and groups.
 - Include major technologies used throughout the portfolio owner’s career,
   even if they are no longer popular. Omit small utility libraries.
+
+### Technology Logos
+
+Use the [update-tech-logos skill](../.agents/skills/update-tech-logos/SKILL.md)
+for the workflow and preview checks.
+
 - When adding or updating a technology logo, follow any redirects and verify
   that the catalog link opens the technology’s official homepage.
+- Check the hover highlight against the logo in both themes. Update the
+  technology’s `color` in `technologies.ts` if another [accent](colors.md#accents)
+  fits better. The same accent applies to technology chips.
 - Keep catalog logos in `public/assets/technologies/`. For each new or updated
   logo, export one SVG or a pair of lossless WebP files for raster artwork
   (`logo.webp` and `logo@2x.webp`). When replacing a logo, remove its old files

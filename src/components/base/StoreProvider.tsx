@@ -36,7 +36,7 @@ const useStoreValues = (): IStore => ({
     about: useState(false),
     skills: useState(false),
   },
-  expandedSkills: useState<TTechnologyGroupKey[]>(['logic', 'ai', 'hardware']),
+  expandedSkills: useState<TTechnologyGroupKey[]>(['logic', 'ai', 'workspace']),
   expandedCompanies: useState<TCompanyName[]>(),
   timelineStep: useState<number>(),
   projectFilter: useState<TProjectFilter>('all'),

@@ -7,4 +7,4 @@
 	Last update: build-time
  	Language: Russian | English
 	Components: TypeScript, React, Material UI, Sass, Vite
-	Software: Visual Studio Code, Chrome DevTools, Sketch, ImageOptim, macOS Tahoe
+	Software: Visual Studio Code, Chrome DevTools, Sketch, ImageOptim, macOS Golden Gate
