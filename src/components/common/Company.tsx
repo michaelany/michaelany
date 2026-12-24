@@ -1,5 +1,6 @@
 import cn from 'clsx'
 import {ButtonBase} from '@mui/material'
+import {useColorScheme} from '@mui/material/styles'
 import type {MouseEvent, ReactElement} from 'react'
 
 import './Company.scss'
@@ -18,6 +19,11 @@ export default function Company({
   href,
   image,
 }: ICompanyProps): ReactElement {
+  const {colorScheme} = useColorScheme()
+
+  const src =
+    colorScheme === 'dark' && image.darkSrc ? image.darkSrc : image.src
+
   return (
     <Tooltip title={title}>
       <ButtonBase
@@ -36,7 +42,7 @@ export default function Company({
           className="Company-Image"
           width={image.width}
           height={36}
-          src={image.src}
+          src={src}
           alt={title}
           loading="lazy"
         />

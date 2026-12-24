@@ -15,28 +15,44 @@ export const COMPANY: Record<TCompanyName, ICompany> = {
   goRentals: {
     title: 'GO Rentals',
     name: 'goRentals',
-    image: {src: publicImg('companies/gorentals.svg'), width: 248},
+    image: {
+      src: publicImg('companies/gorentals.svg'),
+      darkSrc: publicImg('companies/gorentals-dark.svg'),
+      width: 248,
+    },
     color: 'red',
     href: 'https://gorentals.co.nz',
   },
   sevenGlyphs: {
     title: '7 glyphs',
     name: 'sevenGlyphs',
-    image: {src: publicImg('companies/7glyphs.svg'), width: 170},
+    image: {
+      src: publicImg('companies/7glyphs.svg'),
+      darkSrc: publicImg('companies/7glyphs-dark.svg'),
+      width: 170,
+    },
     color: 'neutral',
     href: 'https://7glyphs.com',
   },
   t1: {
     title: 'T1',
     name: 't1',
-    image: {src: publicImg('companies/t1.svg'), width: 92},
+    image: {
+      src: publicImg('companies/t1.svg'),
+      darkSrc: publicImg('companies/t1-dark.svg'),
+      width: 92,
+    },
     color: 'blue',
     href: 'https://t1.ru',
   },
   everpoint: {
     title: 'Everpoint',
     name: 'everpoint',
-    image: {src: publicImg('companies/everpoint.svg'), width: 214},
+    image: {
+      src: publicImg('companies/everpoint.svg'),
+      darkSrc: publicImg('companies/everpoint-dark.svg'),
+      width: 214,
+    },
     color: 'grass',
     href: 'https://everpoint.ru',
   },
